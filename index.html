@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chave | Gestão de imóveis de temporada</title>
+<meta name="description" content="Calendário do Airbnb e do Booking num lugar só, despesas, financeiro, tarefas da limpeza, contrato e recibo. Chave, o painel de gestão para quem aluga por temporada.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Cpath d='M12 31 32 14l20 17' fill='none' stroke='%23e3b95f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='38' r='6' fill='none' stroke='%23e3b95f' stroke-width='4'/%3E%3Cpath d='M33 40l14 8m-6-4v6' fill='none' stroke='%23e3b95f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0b0f1a; --ink:#f4f1ea; --mute:#9aa3b5;
+  --gold:#e3b95f; --gold2:#b98a2f; --blue:#4f8cff; --line:rgba(255,255,255,.09);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+
+/* barra de vidro */
+.bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1120px,94vw);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;border-radius:18px;
+  background:rgba(14,18,30,.42);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.2px}
+.brand svg{width:30px;height:30px}
+.bar nav{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--mute)}
+.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1305;box-shadow:0 8px 28px rgba(227,185,95,.25)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(227,185,95,.38)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.bar .btn{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden;isolation:isolate}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;will-change:transform}
+.glow.g1{width:520px;height:520px;background:rgba(227,185,95,.20);top:-120px;left:-120px}
+.glow.g2{width:560px;height:560px;background:rgba(79,140,255,.20);bottom:-160px;right:-140px}
+.grid-bg{position:absolute;inset:-20% 0 0 0;z-index:-2;opacity:.5;will-change:transform;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6.2vw,84px);line-height:1.02;letter-spacing:-.5px}
+h1 em{font-style:italic;color:var(--gold)}
+.lead{margin:24px 0 34px;font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* maquete do painel */
+.mock{position:relative;will-change:transform;padding-bottom:40px}
+.panel{border-radius:22px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pt{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pt b{font-family:var(--serif);font-size:22px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .a::before{background:#ff5a6e}.legend .b::before{background:var(--blue)}.legend .d::before{background:var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}
+.cal .h{color:var(--mute);padding:4px 0}
+.cal .d{padding:9px 0;border-radius:9px;background:rgba(255,255,255,.04);color:#cfd5e2}
+.cal .d.a{background:rgba(255,90,110,.22);color:#ffd5db}
+.cal .d.b{background:rgba(79,140,255,.24);color:#d6e4ff}
+.cal .d.x{background:rgba(227,185,95,.24);color:#f6e2b2}
+.cal .d.m{opacity:.35}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.mini small{display:block;color:var(--mute);font-size:12px}
+.mini strong{font-size:15px;font-weight:600}
+.badge{position:absolute;right:14px;bottom:0;padding:12px 16px;border-radius:14px;font-size:13px;
+  background:rgba(14,18,30,.6);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.badge b{color:var(--gold)}
+
+/* seções */
+section{position:relative;padding:110px 0}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1.08;max-width:780px}
+.sub{color:var(--mute);margin-top:16px;max-width:620px;font-size:17px}
+.pain{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pain .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pain ul{list-style:none;display:grid;gap:14px}
+.pain li{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.pain li b{display:block;font-weight:600;margin-bottom:2px}
+.pain li span{color:var(--mute);font-size:15px}
+.ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(227,185,95,.12);border:1px solid rgba(227,185,95,.3);color:var(--gold)}
+.ic svg{width:20px;height:20px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.card{padding:28px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(227,185,95,.4)}
+.card .ic{margin-bottom:18px}
+.card h3{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15.5px}
+.card.big{grid-column:span 2;background:linear-gradient(135deg,rgba(227,185,95,.14),rgba(79,140,255,.10));border-color:rgba(227,185,95,.3)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;counter-reset:s}
+.step{padding:28px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-bottom:18px;font-family:var(--serif);font-size:22px;color:#1a1305;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.step h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15.5px}
+
+.price{background:var(--bg2);border-top:1px solid var(--line)}
+.pbox{margin-top:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:26px;overflow:hidden;border:1px solid rgba(227,185,95,.35);background:linear-gradient(135deg,rgba(227,185,95,.10),rgba(79,140,255,.06))}
+.pbox>div{padding:40px}
+.pbox ul{list-style:none;display:grid;gap:12px;margin-top:6px}
+.pbox li{display:flex;gap:10px;color:#dfe3ee}
+.pbox li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%231a1305' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pright{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);background:rgba(0,0,0,.18)}
+.pright small{color:var(--mute);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.amount{font-family:var(--serif);font-size:78px;line-height:1;margin:10px 0 4px;color:var(--gold)}
+.amount sup{font-size:30px;vertical-align:top;margin-right:4px;color:var(--ink)}
+.pright p{color:var(--mute);margin-bottom:24px}
+
+.final{text-align:center;overflow:hidden;isolation:isolate}
+.final h2{margin:0 auto}
+.final .sub{margin-left:auto;margin-right:auto}
+.final .cta{justify-content:center;margin-top:32px}
+.final .glow{background:rgba(227,185,95,.16);width:640px;height:640px;left:50%;top:50%;margin:-320px 0 0 -320px}
+footer{padding:36px 0 46px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .bar nav a.l{display:none}
+  .hero{padding-top:110px}
+  .hero .wrap,.pain .wrap{grid-template-columns:1fr;gap:44px}
+  .cards,.steps{grid-template-columns:1fr}
+  .card.big{grid-column:auto}
+  .pbox{grid-template-columns:1fr}
+  .pright{border-left:0;border-top:1px solid var(--line)}
+  .pbox>div{padding:30px 24px}
+  section{padding:80px 0}
+  .badge{right:8px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Chave">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#e3b95f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 31 32 13l22 18"/><path d="M16 28v22h32V28"/><circle cx="28" cy="38" r="5.5"/><path d="M33 40.5 46 47m-6-3.5V49"/></svg>
+    Chave
+  </a>
+  <nav>
+    <a class="l" href="#recursos">Recursos</a>
+    <a class="l" href="#como">Como funciona</a>
+    <a class="l" href="#preco">Preço</a>
+    <a class="btn gold" href="https://wa.me/553121810827?text=Oi%2C%20quero%20conhecer%20a%20Chave" target="_blank" rel="noopener">Falar agora</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="grid-bg" data-speed="0.12"></div>
+  <div class="glow g1" data-speed="0.2"></div>
+  <div class="glow g2" data-speed="-0.15"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Gestão para temporada</div>
+      <h1>Todas as suas reservas, <em>num só lugar.</em></h1>
+      <p class="lead">O calendário do Airbnb e do Booking sincronizado, com despesas, financeiro, tarefas da limpeza, contrato e recibo. Sem planilha e sem reserva dupla.</p>
+      <div class="cta">
+        <a class="btn gold" href="https://painelchave.com.br" target="_blank" rel="noopener">Ver o painel funcionando</a>
+        <a class="btn ghost" href="https://wa.me/553121810827?text=Oi%2C%20quero%20conhecer%20a%20Chave" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <p class="note">Pagamento único. Sem mensalidade.</p>
+    </div>
+    <div class="mock" data-speed="-0.06">
+      <div class="panel" role="img" aria-label="Ilustração do calendário da Chave com reservas do Airbnb, do Booking e diretas">
+        <div class="pt"><b>Dezembro</b><div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="legend"><span class="a">Airbnb</span><span class="b">Booking</span><span class="d">Direto</span></div>
+        <div class="cal">
+          <div class="h">D</div><div class="h">S</div><div class="h">T</div><div class="h">Q</div><div class="h">Q</div><div class="h">S</div><div class="h">S</div>
+          <div class="d m">30</div><div class="d">1</div><div class="d">2</div><div class="d a">3</div><div class="d a">4</div><div class="d a">5</div><div class="d">6</div>
+          <div class="d">7</div><div class="d">8</div><div class="d b">9</div><div class="d b">10</div><div class="d b">11</div><div class="d b">12</div><div class="d">13</div>
+          <div class="d">14</div><div class="d">15</div><div class="d">16</div><div class="d x">17</div><div class="d x">18</div><div class="d">19</div><div class="d">20</div>
+          <div class="d a">21</div><div class="d a">22</div><div class="d a">23</div><div class="d a">24</div><div class="d a">25</div><div class="d">26</div><div class="d b">27</div>
+          <div class="d b">28</div><div class="d b">29</div><div class="d b">30</div><div class="d b">31</div><div class="d m">1</div><div class="d m">2</div><div class="d m">3</div>
+        </div>
+        <div class="row">
+          <div class="mini"><small>Limpeza de hoje</small><strong>Check-out às 11h</strong></div>
+          <div class="mini"><small>Recibo</small><strong>Pronto para enviar</strong></div>
+        </div>
+      </div>
+      <div class="badge"><b>Sincronizado</b> com Airbnb e Booking</div>
+    </div>
+  </div>
+</div>
+
+<section class="pain">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">O problema</div>
+      <h2>Quem aluga por temporada já viveu isso.</h2>
+      <p class="sub">Cada plataforma tem o seu calendário, e é na hora de juntar tudo que o erro aparece.</p>
+    </div>
+    <ul class="reveal">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><div><b>Reserva dupla</b><span>A mesma data vendida em dois lugares e um hóspede para desculpar.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg></span><div><b>Conta que não fecha</b><span>Despesa no caderno, receita em outro app, e no fim do mês ninguém sabe o lucro.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div><b>Limpeza em cima da hora</b><span>A faxineira descobre o check-in no mesmo dia.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">O que a Chave faz</div>
+      <h2>Um painel simples para o dia a dia do seu imóvel.</h2>
+    </div>
+    <div class="cards">
+      <article class="card big reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
+        <h3>Sincronização automática</h3>
+        <p>As reservas do Airbnb e do Booking entram sozinhas no mesmo calendário. As reservas diretas você lança em segundos, e todas as datas ficam visíveis num lugar só.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg></span>
+        <h3>Despesas e financeiro</h3>
+        <p>Receitas, gastos e lucro de cada imóvel, sem planilha.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+        <h3>Tarefas da limpeza</h3>
+        <p>Cada check-out vira uma tarefa, para a limpeza saber o que fazer e quando.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <h3>Contrato e recibo</h3>
+        <p>Documentos prontos com os dados da reserva, para enviar ao hóspede.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>
+        <h3>Vários imóveis</h3>
+        <p>Tem mais de uma casa? Cada uma com o seu calendário e as suas contas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Como funciona</div>
+      <h2>Do primeiro contato ao painel no ar.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Você fala com a gente</h3><p>Conta quantos imóveis tem e em quais plataformas anuncia.</p></div>
+      <div class="step reveal"><h3>Configuramos o seu painel</h3><p>Ligamos o calendário do Airbnb e do Booking e cadastramos o seu imóvel.</p></div>
+      <div class="step reveal"><h3>Você passa a controlar tudo</h3><p>Abre o painel e vê reservas, tarefas e dinheiro de uma vez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="preco">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Preço</div>
+      <h2>Pague uma vez e use sempre.</h2>
+      <p class="sub">Sem mensalidade e sem surpresa no fim do mês.</p>
+    </div>
+    <div class="pbox reveal">
+      <div>
+        <ul>
+          <li>Calendário do Airbnb e do Booking sincronizado</li>
+          <li>Despesas e financeiro por imóvel</li>
+          <li>Tarefas da limpeza</li>
+          <li>Contrato e recibo prontos</li>
+          <li>Atendimento direto pelo WhatsApp</li>
+        </ul>
+      </div>
+      <div class="pright">
+        <small>Por imóvel</small>
+        <div class="amount"><sup>R$</sup>400</div>
+        <p>Pagamento único</p>
+        <a class="btn gold" href="https://wa.me/553121810827?text=Oi%2C%20quero%20a%20Chave%20para%20o%20meu%20im%C3%B3vel" target="_blank" rel="noopener">Quero a Chave</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" data-speed="0.1"></div>
+  <div class="wrap reveal">
+    <div class="kicker">Comece hoje</div>
+    <h2>Chega de reserva dupla e de conta no caderno.</h2>
+    <p class="sub">Veja o painel funcionando e tire as suas dúvidas direto com o João.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://painelchave.com.br" target="_blank" rel="noopener">Ver o painel</a>
+      <a class="btn ghost" href="https://wa.me/553121810827?text=Oi%2C%20quero%20conhecer%20a%20Chave" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand" style="font-size:22px">Chave</span>
+    <span>Painel de gestão para imóveis de temporada. Por João Gabriel.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // aparecer ao rolar
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // parallax
+  var items=[].slice.call(document.querySelectorAll('[data-speed]')),ticking=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update(){
+    ticking=false;
+    var y=window.pageYOffset||0;
+    items.forEach(function(el){
+      var r=el.parentElement.getBoundingClientRect();
+      if(r.bottom<-200||r.top>innerHeight+200)return;
+      var s=parseFloat(el.getAttribute('data-speed'))||0;
+      el.style.transform='translate3d(0,'+(y*s).toFixed(1)+'px,0)';
+    });
+  }
+  if(!reduce){
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    update();
+  }
+})();
+</script>
+</body>
+</html>
