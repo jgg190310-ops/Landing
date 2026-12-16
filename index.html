@@ -207,6 +207,34 @@ h3{letter-spacing:-.03em;line-height:1.1}
 .passos-of li::before{counter-increment:p;content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(245,201,107,.12);border:1px solid rgba(245,201,107,.4);color:var(--ouro);font-weight:700;font-size:14px}
 .passos-of b{color:var(--clara)}
 .fogo-of{background:linear-gradient(180deg,#FFF3C4 0%,#FFC94D 45%,#FF7A1A 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* oferta */
+.aviso{display:block;text-decoration:none;color:#1a0f05;font-weight:700;font-size:14px;text-align:center;padding:9px 16px;background:linear-gradient(90deg,#FF7A1A,#FFC94D,#FF7A1A);background-size:200% 100%;animation:avisoMove 6s linear infinite}
+.aviso .chama{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.aviso u{text-underline-offset:3px}
+.aviso [data-cd]{font-variant-numeric:tabular-nums;background:rgba(26,15,5,.14);border-radius:6px;padding:1px 7px;margin-left:4px}
+@keyframes avisoMove{to{background-position:-200% 0}}
+.hero .w{padding-top:150px}
+@media(max-width:900px){.hero .w{padding-top:150px}.aviso{font-size:13px;padding:8px 10px}.aviso-l{display:none}}
+.of-hero{display:inline-flex;flex-direction:column;gap:4px;margin-bottom:22px;padding:14px 22px 16px;border-radius:20px;border:1px solid rgba(255,140,50,.5);background:radial-gradient(120% 140% at 50% 120%,rgba(255,110,20,.35),rgba(255,110,20,.05) 60%),rgba(20,14,10,.6);box-shadow:0 0 60px -10px rgba(255,120,30,.55);text-decoration:none;animation:ofPulso 2.4s ease-in-out infinite}
+.of-hero small{font:700 12px/1 var(--mono);letter-spacing:.12em;color:#FFB37A}
+.of-hero b{font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1;background:linear-gradient(180deg,#FFF3C4,#FFC94D 45%,#FF7A1A 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,120,30,.55))}
+.of-hero span{font-size:14px;color:var(--c2)}
+@keyframes ofPulso{50%{box-shadow:0 0 90px -6px rgba(255,120,30,.8)}}
+.oferta{position:relative;overflow:hidden;text-align:center;padding:110px 0 120px;background:radial-gradient(70% 60% at 50% 115%,rgba(255,100,20,.55),rgba(255,100,20,.08) 55%,transparent 75%),#0B0B0A;border-top:1px solid rgba(255,140,50,.25);border-bottom:1px solid rgba(255,140,50,.25)}
+.oferta .w{position:relative;z-index:2}
+.oferta h2{font-size:clamp(68px,13vw,190px);font-weight:900;letter-spacing:-.06em;line-height:.86;margin:18px 0 10px;padding-top:.14em;background:linear-gradient(180deg,#FFF6D6 0%,#FFC94D 40%,#FF7A1A 80%,#E5381E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(255,120,30,.6))}
+.oferta h2 span{display:block;font-size:.62em;background:none;-webkit-text-fill-color:#F4F1EA;color:#F4F1EA;filter:none}
+.oferta .lead{max-width:620px;margin:18px auto 0}
+.cd{display:flex;justify-content:center;gap:12px;margin:36px 0 34px}
+.cd div{min-width:84px;padding:14px 10px 10px;border-radius:16px;background:rgba(0,0,0,.45);border:1px solid rgba(255,140,50,.35)}
+.cd b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.cd small{font:600 11px var(--mono);letter-spacing:.1em;color:#FFB37A}
+.oferta .btn{color:#151410;font-size:19px;padding:20px 34px;background:linear-gradient(180deg,#FFD978,#F5A83A);box-shadow:0 18px 70px -10px rgba(255,150,40,.8)}
+.oferta .mini{margin-top:16px;font-size:14px;color:var(--c3)}
+.brasa{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#FFB347;box-shadow:0 0 10px 2px rgba(255,140,40,.9);opacity:0;animation:brasa linear infinite;z-index:1}
+@keyframes brasa{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-620px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.brasa,.aviso,.of-hero{animation:none}}
+@media(max-width:600px){.cd div{min-width:68px}.cd b{font-size:30px}.oferta{padding:80px 0 90px}}
 /* preço */
 .centro{text-align:center;max-width:820px;margin:0 auto}
 .centro .lead{margin:18px auto 0}
@@ -283,6 +311,7 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
 <body data-lp="home">
 
 <header class="topo">
+  <a class="aviso" href="#oferta" data-cta="aviso-oferta"><svg class="chama" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.4-2-1-2.8 2.6 1.4 4.5 4.2 4.5 7.3A7 7 0 0 1 5 14.5C5 9.6 9.5 7.5 12 2Z"/></svg><span class="aviso-l">Condição de fim de ano: </span><u>Chave grátis até 2027</u><span data-cd>acaba em breve</span></a>
   <div class="w">
     <a class="logo" href="#inicio" aria-label="Chave"><img src="/icon.svg" alt="" width="32" height="32">Chave</a>
     <a class="btn sm" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-topo">Ver o painel</a>
@@ -295,7 +324,7 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
   <div class="brilho b1" aria-hidden="true"></div><div class="grade-bg" aria-hidden="true"></div>
   <div class="w">
     <div>
-      <a class="selo-oferta" href="#preco"><i>FIM DE ANO</i>Chave grátis até 2027</a><br>
+      <a class="of-hero" href="#oferta"><small>CONDIÇÃO DE FIM DE ANO</small><b>GRÁTIS ATÉ 2027</b><span>Depois, R$ 49,90 por mês. Cancele quando quiser.</span></a><br>
       <span class="kick">Para quem aluga no Airbnb e no Booking</span>
       <h1>Pare de abrir 3 apps <s>para saber quem chega amanhã.</s></h1>
       <p class="lead">O Chave junta todas as reservas num calendário só, avisa quando duas datas batem e mostra quanto sobrou de verdade no fim do mês.</p>
@@ -308,6 +337,19 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
       <div class="card c2" role="note"><span class="ic" style="background:var(--alerta)">!</span><div><b>Datas em conflito</b><span>Casa da Praia · dia 23</span></div></div>
       <div class="card c3" aria-hidden="true"><span class="ic" style="background:var(--direto)">R$</span><div><b>Sobrou R$ 10.403</b><span>dezembro, 2 casas</span></div></div>
     </div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta" data-esconde-barra>
+  <div class="w">
+    <span class="kick" style="color:#FFB37A">Condição de fim de ano</span>
+    <h2>GRÁTIS<span>até 2027.</span></h2>
+    <p class="lead">Calendário do Airbnb e do Booking juntos, aviso de reserva dupla, faxina e lucro do mês. Tudo liberado, de graça, até a virada do ano.</p>
+    <div class="cd" aria-label="Tempo até o fim da condição">
+      <div><b data-cd-d>--</b><small>DIAS</small></div><div><b data-cd-h>--</b><small>HORAS</small></div><div><b data-cd-m>--</b><small>MIN</small></div><div><b data-cd-s>--</b><small>SEG</small></div>
+    </div>
+    <a class="btn" href="#" data-wa="oferta" data-cta="whatsapp-oferta-faixa">Quero começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="mini">Vale para 1 imóvel. Assinou perto da virada? Você tem no mínimo 7 dias grátis.</p>
   </div>
 </section>
 
@@ -462,7 +504,7 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
     <div class="centro rv">
       <span class="kick">Condição de fim de ano</span>
       <h2><span class="fogo-of">Grátis até 2027.</span> <span class="ouro">Depois, R$ 49,90 por mês.</span></h2>
-      <p class="lead">Você cadastra o cartão hoje e não paga nada até a virada do ano.</p>
+      <p class="lead">Você não paga nada até a virada do ano. Gostou? Continua por R$ 49,90 por mês.</p>
     </div>
     <div class="preco-wrap rv d1">
       <div class="preco">
@@ -483,9 +525,9 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
         <div>
           <p class="rot">COMO FUNCIONA</p>
           <ol class="passos-of">
-            <li><span><b>Cadastre o cartão.</b> Nada é cobrado hoje.</span></li>
-            <li><span><b>Use o painel inteiro de graça</b> até a virada do ano, com a sua casa.</span></li>
-            <li><span><b>Em 2027, R$ 49,90 por mês</b> no cartão. Cancele antes e não paga nada.</span></li>
+            <li><span><b>Toque em Começar grátis</b> e fale com a gente no WhatsApp.</span></li>
+            <li><span><b>Coloque a sua casa</b> e use o painel inteiro de graça até a virada do ano.</span></li>
+            <li><span><b>Gostou? Fica por R$ 49,90 por mês.</b> Não gostou? Cancela e não paga nada.</span></li>
           </ol>
           <div class="total">
             <p class="rot">HOJE VOCÊ PAGA</p>
@@ -517,7 +559,7 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
       <details><summary>O Chave impede a reserva dupla?</summary><p>Ele avisa. O Chave junta as reservas de todos os canais e, quando duas datas batem, o aviso sobe para o topo do painel. Ele também te dá um link para colar no Airbnb e no Booking, para as reservas diretas fecharem as datas lá. Como cada plataforma atualiza no tempo dela, numa reserva em cima da hora vale conferir.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Chave abre no navegador do celular e do computador. Se quiser, dá para colocar o atalho na tela inicial, como um aplicativo.</p></details>
       <details><summary>O nome do hóspede e o valor também entram?</summary><p>Pelo link, as plataformas mandam só as datas reservadas. O nome e o valor você completa em poucos toques, e o painel guarda para as contas do mês.</p></details>
-      <details><summary>Vou ser cobrado hoje?</summary><p>Não. Você cadastra o cartão e usa de graça até a virada do ano. Depois, são R$ 49,90 por mês. Se assinar a menos de 7 dias da virada, ganha 7 dias grátis do mesmo jeito. Cancelou antes? Não paga nada.</p></details>
+      <details><summary>Preciso pagar alguma coisa agora?</summary><p>Não. Você usa de graça até a virada do ano. Na assinatura a gente pede um cartão para continuar em 2027, por R$ 49,90 por mês, e nada é cobrado antes disso. Entrou a menos de 7 dias da virada? Ganha 7 dias grátis do mesmo jeito. Cancelou antes? Não paga nada.</p></details>
       <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim, o Chave funciona com várias casas. A condição de fim de ano vale para 1 imóvel. Para colocar as outras, <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-maiscasas">fale com a gente no WhatsApp</a>.</p></details>
       <details><summary>Se eu trocar de celular, perco tudo?</summary><p>Não, se você criar a sua conta dentro do painel. Com e-mail e senha você entra em qualquer aparelho e o painel volta inteiro, já liberado.</p></details>
       <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Quando você cria a conta, uma cópia fica guardada cifrada com a sua senha, que só você tem. Por isso guarde bem a senha: ela não pode ser recuperada por e-mail.</p></details>
@@ -559,6 +601,24 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
   <a class="btn zap" href="#" data-wa="barra" data-cta="whatsapp-barra" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
 </div>
 
+<script>
+(function(){
+  var fim=new Date('2027-01-01T00:00:00-03:00').getTime();
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var r=Math.max(0,fim-Date.now()),d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);
+    var q=function(a){return document.querySelector(a)};
+    if(q('[data-cd-d]')){q('[data-cd-d]').textContent=p(d);q('[data-cd-h]').textContent=p(h);q('[data-cd-m]').textContent=p(m);q('[data-cd-s]').textContent=p(s)}
+    var a=q('[data-cd]'); if(a) a.textContent='acaba em '+(d>0?d+'d ':'')+p(h)+'h'+p(m);
+    if(r<=0){document.querySelectorAll('.cd,[data-cd]').forEach(function(e){e.style.display='none'})}
+  }
+  tick(); setInterval(tick,1000);
+  var o=document.querySelector('.oferta');
+  if(o && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(var i=0;i<26;i++){var b=document.createElement('i');b.className='brasa';b.style.left=(Math.random()*100)+'%';b.style.setProperty('--dx',(Math.random()*120-60)+'px');b.style.animationDuration=(4+Math.random()*5)+'s';b.style.animationDelay=(-Math.random()*8)+'s';var z=2+Math.random()*5;b.style.width=b.style.height=z+'px';o.appendChild(b)}
+  }
+})();
+</script>
 <script src="/assets/lp.js" defer></script>
 </body>
 </html>
