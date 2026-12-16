@@ -7,7 +7,7 @@
 <meta name="description" content="O Chave junta Airbnb, Booking e WhatsApp num calendário só, avisa quando duas datas batem e mostra quanto sobrou no fim do mês.">
 <meta name="theme-color" content="#0B0B0A">
 <meta property="og:title" content="Pare de abrir 3 apps para saber quem chega amanhã.">
-<meta property="og:description" content="Todas as reservas num calendário só. Abra o exemplo, sem cadastro.">
+<meta property="og:description" content="Todas as reservas num calendário só. Grátis até 2027, condição de fim de ano.">
 <meta property="og:image" content="https://chavetemporada.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -200,6 +200,13 @@ h3{letter-spacing:-.03em;line-height:1.1}
 .player button span{background:var(--ouro);color:#151410;border-radius:999px;padding:13px 20px;font:600 15px "Inter Tight",sans-serif;display:flex;gap:8px;align-items:center}
 .player button svg{width:16px;height:16px}
 
+.selo-oferta{text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;border:1px solid rgba(255,140,50,.45);background:linear-gradient(90deg,rgba(255,120,30,.16),rgba(245,201,107,.08));font-size:14px;font-weight:600;color:var(--clara);margin-bottom:18px;box-shadow:0 0 40px -12px rgba(255,120,30,.6)}
+.selo-oferta i{white-space:nowrap;font-style:normal;background:linear-gradient(180deg,#FFD978,#F5893A);color:#151410;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.passos-of{list-style:none;display:grid;gap:14px;margin-top:16px;counter-reset:p}
+.passos-of li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:var(--c2);line-height:1.45}
+.passos-of li::before{counter-increment:p;content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(245,201,107,.12);border:1px solid rgba(245,201,107,.4);color:var(--ouro);font-weight:700;font-size:14px}
+.passos-of b{color:var(--clara)}
+.fogo-of{background:linear-gradient(180deg,#FFF3C4 0%,#FFC94D 45%,#FF7A1A 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* preço */
 .centro{text-align:center;max-width:820px;margin:0 auto}
 .centro .lead{margin:18px auto 0}
@@ -288,11 +295,12 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
   <div class="brilho b1" aria-hidden="true"></div><div class="grade-bg" aria-hidden="true"></div>
   <div class="w">
     <div>
+      <a class="selo-oferta" href="#preco"><i>FIM DE ANO</i>Chave grátis até 2027</a><br>
       <span class="kick">Para quem aluga no Airbnb e no Booking</span>
       <h1>Pare de abrir 3 apps <s>para saber quem chega amanhã.</s></h1>
       <p class="lead">O Chave junta todas as reservas num calendário só, avisa quando duas datas batem e mostra quanto sobrou de verdade no fim do mês.</p>
-      <div class="acoes"><a class="btn btn-ouro" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-hero" data-hero-cta>Ver o painel funcionando <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="#" data-wa="hero" data-cta="whatsapp-hero">ou fale no WhatsApp</a></div>
-      <div class="prova"><span><b>R$ 49,90</b>/mês</span><span><b>0%</b> por reserva</span><span><b>Sem senha</b> do Airbnb</span><span><b>Sem</b> fidelidade</span></div>
+      <div class="acoes"><a class="btn btn-ouro" href="#" data-wa="oferta" data-cta="whatsapp-oferta-hero" data-hero-cta>Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-hero">ou veja o painel funcionando</a></div>
+      <div class="prova"><span><b>Grátis</b> até 2027</span><span><b>0%</b> por reserva</span><span><b>Sem senha</b> do Airbnb</span><span><b>Sem</b> fidelidade</span></div>
     </div>
     <div class="lado">
       <div class="fone"><img src="/img/h-alertas-780.webp" alt="Painel do Chave com os avisos do dia" width="520" height="933" fetchpriority="high"></div>
@@ -452,18 +460,18 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
 <section class="sec" id="preco" style="padding-top:0" data-esconde-barra>
   <div class="w">
     <div class="centro rv">
-      <span class="kick">Preço</span>
-      <h2>Um valor por casa. <span class="ouro">Uma mensalidade só.</span></h2>
-      <p class="lead">Menos do que uma diária por mês.</p>
+      <span class="kick">Condição de fim de ano</span>
+      <h2><span class="fogo-of">Grátis até 2027.</span> <span class="ouro">Depois, R$ 49,90 por mês.</span></h2>
+      <p class="lead">Você cadastra o cartão hoje e não paga nada até a virada do ano.</p>
     </div>
     <div class="preco-wrap rv d1">
       <div class="preco">
         <div class="esq">
-          <p class="valor">R$ 150</p>
-          <p class="valor-sub">POR IMÓVEL · UMA VEZ SÓ</p>
-          <p class="mais-p">+</p>
+          <p class="valor">R$ 0</p>
+          <p class="valor-sub">ATÉ A VIRADA DO ANO · O PAINEL INTEIRO</p>
+          <p class="mais-p">depois</p>
           <p class="valor">R$ 49,90</p>
-          <p class="valor-sub">POR MÊS · O PAINEL INTEIRO</p>
+          <p class="valor-sub">POR MÊS · 1 IMÓVEL · SEM FIDELIDADE</p>
           <ul class="inclui">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calendário com Airbnb, Booking e reserva direta</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aviso de datas em conflito</li>
@@ -473,28 +481,24 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
           </ul>
         </div>
         <div>
-          <p class="rot">QUANTAS CASAS VOCÊ TEM?</p>
-          <div class="qtd">
-            <button type="button" data-qtd="-1" aria-label="Menos uma casa">−</button>
-            <output id="qtd" aria-live="polite">1</output>
-            <button type="button" data-qtd="1" aria-label="Mais uma casa">+</button>
-          </div>
-          <div class="planos" role="radiogroup" aria-label="Plano da mensalidade">
-            <label class="plano"><input type="radio" name="plano" data-nome="mensal" data-valor="49.90" checked><span><b>Mensal</b><em>R$ 49,90 por mês</em></span><b>R$ 49,90</b></label>
-            <label class="plano"><input type="radio" name="plano" data-nome="de 3 meses" data-valor="134.90"><span><b>3 meses</b><em>R$ 44,97 por mês</em></span><b>R$ 134,90</b></label>
-            <label class="plano"><input type="radio" name="plano" data-nome="de 1 ano" data-valor="499.90"><span><b>1 ano</b><em>R$ 41,66 por mês · <span class="eco">economiza R$ 98,90</span></em></span><b>R$ 499,90</b></label>
-          </div>
+          <p class="rot">COMO FUNCIONA</p>
+          <ol class="passos-of">
+            <li><span><b>Cadastre o cartão.</b> Nada é cobrado hoje.</span></li>
+            <li><span><b>Use o painel inteiro de graça</b> até a virada do ano, com a sua casa.</span></li>
+            <li><span><b>Em 2027, R$ 49,90 por mês</b> no cartão. Cancele antes e não paga nada.</span></li>
+          </ol>
           <div class="total">
-            <p class="rot">PARA COMEÇAR</p>
-            <p class="valor" id="total">R$ 199,90</p>
-            <p id="total-txt">R$ 150 de 1 casa, uma vez, mais R$ 49,90 do plano mensal.</p>
+            <p class="rot">HOJE VOCÊ PAGA</p>
+            <p class="valor">R$ 0</p>
+            <p>Assinou perto da virada? Você tem no mínimo 7 dias grátis, mesmo assim.</p>
           </div>
-          <a class="btn btn-ouro" style="width:100%;margin-top:24px" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-preco">Testar antes de pagar</a>
+          <a class="btn btn-ouro" style="width:100%;margin-top:24px" href="#" data-wa="oferta" data-cta="whatsapp-oferta-preco">Começar grátis</a>
+          <a class="link" style="display:block;text-align:center;margin-top:14px;font-size:14.5px" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-preco">Ver o painel funcionando antes</a>
           <div class="garantia">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-            <div><b>7 dias para desistir.</b> Avise pelo WhatsApp em até 7 dias do primeiro pagamento e o valor volta pelo mesmo meio. Pix ou cartão.</div>
+            <div><b>Sem fidelidade.</b> Cancele quando quiser. E se a primeira cobrança cair e você se arrepender, avise pelo WhatsApp em até 7 dias que o valor volta.</div>
           </div>
-          <p style="font-size:13.5px;color:var(--c3);margin-top:14px">Mais de 10 casas? <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-mais10">Fale com a gente</a>.</p>
+          <p style="font-size:13.5px;color:var(--c3);margin-top:14px">A condição vale para 1 imóvel. Tem mais casas? <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-mais10">Fale com a gente</a>.</p>
         </div>
       </div>
     </div>
@@ -513,10 +517,11 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
       <details><summary>O Chave impede a reserva dupla?</summary><p>Ele avisa. O Chave junta as reservas de todos os canais e, quando duas datas batem, o aviso sobe para o topo do painel. Ele também te dá um link para colar no Airbnb e no Booking, para as reservas diretas fecharem as datas lá. Como cada plataforma atualiza no tempo dela, numa reserva em cima da hora vale conferir.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Chave abre no navegador do celular e do computador. Se quiser, dá para colocar o atalho na tela inicial, como um aplicativo.</p></details>
       <details><summary>O nome do hóspede e o valor também entram?</summary><p>Pelo link, as plataformas mandam só as datas reservadas. O nome e o valor você completa em poucos toques, e o painel guarda para as contas do mês.</p></details>
-      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim. Cada imóvel ganha uma linha no calendário e o seu lucro separado. São R$ 150 por imóvel, uma vez, e a mensalidade continua uma só.</p></details>
+      <details><summary>Vou ser cobrado hoje?</summary><p>Não. Você cadastra o cartão e usa de graça até a virada do ano. Depois, são R$ 49,90 por mês. Se assinar a menos de 7 dias da virada, ganha 7 dias grátis do mesmo jeito. Cancelou antes? Não paga nada.</p></details>
+      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim, o Chave funciona com várias casas. A condição de fim de ano vale para 1 imóvel. Para colocar as outras, <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-maiscasas">fale com a gente no WhatsApp</a>.</p></details>
       <details><summary>Se eu trocar de celular, perco tudo?</summary><p>Não, se você criar a sua conta dentro do painel. Com e-mail e senha você entra em qualquer aparelho e o painel volta inteiro, já liberado.</p></details>
       <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Quando você cria a conta, uma cópia fica guardada cifrada com a sua senha, que só você tem. Por isso guarde bem a senha: ela não pode ser recuperada por e-mail.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias depois do primeiro pagamento para desistir e receber o valor de volta. Depois disso, é só não renovar.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Cancele antes da virada do ano e você não paga nada. Se a primeira cobrança já tiver caído, avise em até 7 dias e o valor volta. Não tem fidelidade.</p></details>
     </div>
   </div>
 </section>
@@ -525,8 +530,8 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
   <div class="brilho b1" aria-hidden="true"></div>
   <div class="w rv">
     <h2>Uma tela. <span class="ouro">A temporada inteira.</span></h2>
-    <p class="lead">Abra o exemplo no celular agora. Leva um minuto para entender.</p>
-    <div class="acoes"><a class="btn btn-ouro" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-fim">Ver o painel funcionando <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-vidro" href="#" data-wa="fim" data-cta="whatsapp-fim">Falar no WhatsApp</a></div>
+    <p class="lead">Grátis até a virada do ano. Depois, R$ 49,90 por mês, e você cancela quando quiser.</p>
+    <div class="acoes"><a class="btn btn-ouro" href="#" data-wa="oferta" data-cta="whatsapp-oferta-fim">Começar grátis até 2027 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-vidro" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-fim">Ver o painel funcionando</a></div>
     <p class="assin" aria-hidden="true">Chave</p>
   </div>
 </section>
@@ -550,7 +555,7 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
 </footer>
 
 <div class="barra">
-  <a class="btn btn-ouro" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-barra">Ver o painel funcionando</a>
+  <a class="btn btn-ouro" href="#" data-wa="oferta" data-cta="whatsapp-oferta-barra">Começar grátis até 2027</a>
   <a class="btn zap" href="#" data-wa="barra" data-cta="whatsapp-barra" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
 </div>
 
