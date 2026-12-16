@@ -30,9 +30,9 @@
   /* Eventos para Pixel e GA4 (só contam quando instalados) */
   document.addEventListener('click', function(e){
     var el = e.target.closest('[data-cta]'); if(!el) return;
-    var nome = el.dataset.cta, wa = nome.indexOf('whatsapp')===0;
-    if(window.fbq) fbq('track', wa ? 'Contact' : 'ViewContent', {content_name:nome, lp:LP});
-    if(window.gtag) gtag('event', wa ? 'clique_whatsapp' : 'abrir_exemplo', {cta:nome, lp:LP});
+    var nome = el.dataset.cta, wa = nome.indexOf('whatsapp')===0, ass = nome.indexOf('assinar')===0;
+    if(window.fbq) fbq('track', ass ? 'InitiateCheckout' : (wa ? 'Contact' : 'ViewContent'), {content_name:nome, lp:LP, value:49.90, currency:'BRL'});
+    if(window.gtag) gtag('event', ass ? 'begin_checkout' : (wa ? 'clique_whatsapp' : 'abrir_exemplo'), {cta:nome, lp:LP});
   });
 
   var IO = 'IntersectionObserver' in window;
