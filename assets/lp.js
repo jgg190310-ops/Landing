@@ -35,6 +35,26 @@
     if(window.gtag) gtag('event', ass ? 'begin_checkout' : (wa ? 'clique_whatsapp' : 'abrir_exemplo'), {cta:nome, lp:LP});
   });
 
+  /* Funil do site: rolagem, seções vistas, tempo e dúvidas abertas (Pixel, eventos personalizados) */
+  var DISP = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'celular' : 'computador';
+  var ev = function(nome, dados){ dados = dados||{}; dados.lp = LP; dados.dispositivo = DISP; if(window.fbq) fbq('trackCustom', nome, dados); if(window.gtag) gtag('event', nome, dados); };
+  var marcas = [25,50,75,90], feitas = {};
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement, pct = (h.scrollTop + innerHeight) / h.scrollHeight * 100;
+    marcas.forEach(function(m){ if(pct >= m && !feitas[m]){ feitas[m]=1; ev('Rolagem'+m); } });
+  }, {passive:true});
+  if('IntersectionObserver' in window){
+    var vistas = {};
+    var obs = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var id = e.target.id; if(e.isIntersecting && !vistas[id]){ vistas[id]=1; ev('Viu_'+id); obs.unobserve(e.target); }
+    }); }, {rootMargin:'-45% 0px -45% 0px'});
+    ['oferta','como','preco','duvidas'].forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+  }
+  [15,60].forEach(function(seg){ setTimeout(function(){ if(document.visibilityState==='visible') ev('Ficou'+seg+'s'); }, seg*1000); });
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle', function(){ if(d.open){ var t=(d.querySelector('summary')||d).textContent.trim().slice(0,60); ev('AbriuDuvida',{duvida:t}); } });
+  });
+
   var IO = 'IntersectionObserver' in window;
   /* ?estatico=1: tudo já aparece, sem animação (para prints) */
   if(q.has('estatico')){
