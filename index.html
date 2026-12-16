@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chave: Airbnb, Booking e reserva direta num calendário só</title>
 <meta name="description" content="O painel de quem aluga casa por temporada. Reservas do Airbnb, do Booking e diretas no mesmo calendário, quem falta pagar, a limpeza de cada saída e o lucro do mês. Abra o exemplo sem cadastro.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F3F1EC">
 <link rel="canonical" href="https://chavetemporada.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -21,107 +21,181 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&text=Chave&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Geist:wght@400..700&display=swap">
 <script>document.documentElement.className = 'js';</script>
 <style>
 :root {
-  /* Papel branco e tinta. A cor da página é a dos três canais, nas barras do calendário; o dourado fica na marca e no total do preço.
-     Texto alinhado à esquerda, fios finos, cantos pequenos, nenhuma sombra de enfeite. */
-  --papel: #FFFFFF; --apoio: #F4F4F1; --tinta: #121211; --tinta-2: #55544E; --tinta-3: #83827B; --linha: #E1E0DA; --linha-2: #C9C8C0;
-  --noite: #121211; --noite-2: #1C1C1A; --linha-noite: #343431; --clara: #F4F4F1; --clara-2: #A9A8A0; --ouro: #E2BD6C;
-  --airbnb: #F47230; --booking: #4A97EC; --direto: #00B894;
-  --f: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --f-marca: "Fraunces", Georgia, "Times New Roman", serif;
-  --margem: 20px; --larg: 1120px; --col: 46px;
+  /* As cores e as letras são as do painel: papel quente, tinta quase preta, fio fino.
+     Cor de verdade só onde ela é dado (o canal de cada reserva, a meta, o estado de um aviso); o dourado fica no cartão do preço. */
+  --bg: #F3F1EC; --surface: #FFFFFF; --surface-2: #ECE9E2;
+  --ink: #191813; --ink-2: #5C594F; --ink-3: #86837A;
+  --line: #E5E1D8; --line-2: #D3CFC4; --on-ink: #F7F5F0;
+  --airbnb: #F47230; --booking: #2C86EA; --direto: #00B894;
+  --med: #257DE0; --med-trilha: #CCE3FD; --fds: #F8F6F1; --hoje-bg: #EEF4FD;
+  --st-aviso: #FBB315; --st-serio: #F18A59; --st-critico: #DC3C3D; --neg: #B3261E;
+  --noite: #161614; --noite-2: #1E1E1C; --noite-3: #2A2A27; --linha-noite: #2F2F2C; --linha-noite-2: #4A4944;
+  --clara: #F4F4F1; --clara-2: #B9B8B0; --clara-3: #8F8E86; --ouro: #E2BD6C;
+  --f-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 18px; --margem: 20px; --larg: 1160px; --col: 46px;
+  color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--f); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--f-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--booking); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .cont { width: min(100% - 2 * var(--margem), var(--larg)); margin-inline: auto; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-h1, h2, h3 { font-family: var(--f); font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 10.9vw, 5.6rem); line-height: .96; letter-spacing: -.04em; font-stretch: 82%; }
-h2 { font-size: clamp(1.9rem, 7vw, 3.1rem); line-height: 1.04; font-stretch: 94%; }
-h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
-.lead { color: var(--tinta-2); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
-.peq { font-size: .875rem; line-height: 1.45; color: var(--tinta-3); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem, 9.6vw, 4.3rem); line-height: 1.03; letter-spacing: -.028em; }
+h2 { font-size: clamp(1.95rem, 6.4vw, 3.05rem); line-height: 1.08; letter-spacing: -.022em; }
+h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.015em; }
+.lead { color: var(--ink-2); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+.peq { font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.selo { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 500; color: var(--ink-2); }
+.selo::before { content: ""; width: 22px; height: 1px; background: var(--ink-3); flex: none; }
 
-.bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 1px solid var(--tinta); border-radius: 10px; background: var(--tinta); color: #FFFFFF; font: 600 1rem/1.1 var(--f); text-decoration: none; cursor: pointer; transition: background-color .15s; }
-.bt:hover { background: #2B2B28; }
-.bt:active { transform: translateY(1px); }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--on-ink); font: 600 1rem/1.1 var(--f-body); text-decoration: none; cursor: pointer; transition: opacity .12s, transform .1s, border-color .12s; }
+.bt:hover { opacity: .9; }
+.bt:active { transform: scale(.98); }
 .bt svg { width: 18px; height: 18px; flex: none; }
-.bt-2 { border-color: var(--linha-2); background: transparent; color: var(--tinta); }
-.bt-2:hover { background: var(--apoio); }
-.bt-p { min-height: 42px; padding: 0 16px; border-radius: 8px; font-size: .9375rem; }
-.lig { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.lig:hover { text-decoration-thickness: 2px; }
+.bt-2 { border-color: var(--line-2); background: var(--surface); color: var(--ink); }
+.bt-2:hover { opacity: 1; border-color: var(--ink-3); }
+.bt-p { min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: .9375rem; }
+.bt-ouro { border-color: var(--ouro); background: var(--ouro); color: #161614; }
+.lig { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.lig:hover { text-decoration-color: currentColor; }
+.mini { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); font-size: .84rem; font-weight: 500; white-space: nowrap; }
 
 /* topo */
-.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.marca { display: inline-flex; align-items: center; gap: 10px; font: 500 1.45rem/1 var(--f-marca); letter-spacing: -.01em; text-decoration: none; }
+.topo { border-bottom: 1px solid var(--line); }
+.topo-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font: 400 1.5rem/1 var(--f-display); letter-spacing: -.01em; text-decoration: none; }
 .marca img { width: 34px; height: 34px; border-radius: 8px; }
 .topo nav { display: none; gap: 30px; font-size: .9375rem; font-weight: 500; }
-.topo nav a { text-decoration: none; }
-.topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.topo nav a { text-decoration: none; color: var(--ink-2); }
+.topo nav a:hover { color: var(--ink); }
 
 /* abertura */
-.heroi { padding-top: 30px; }
-.heroi .lead { margin-top: 22px; max-width: 33rem; }
-.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.heroi { padding-top: 34px; }
+.heroi-grade { display: grid; gap: 34px; }
+.heroi .selo { margin-bottom: 16px; }
+.heroi .lead { margin-top: 20px; max-width: 34rem; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
 .acoes .bt { flex: 1 1 auto; }
 .heroi .peq { margin-top: 12px; }
 
+/* o palco: uma tela do painel desenhada aqui, com os mesmos componentes do app */
+.palco { position: relative; margin: 0; padding: 16px 16px 0; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); }
+.palco-leg { margin-bottom: 14px; font-size: .84rem; color: var(--ink-2); }
+.app, .conf { font-size: 1rem; line-height: 1.5; }
+.app { width: min(100%, 372px); margin-inline: auto; padding: 14px 14px 0; background: var(--bg); border: 1px solid var(--line-2); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: 0 8px 30px rgba(25, 24, 19, .1); }
+.hero-palco .app { max-height: 452px; overflow: hidden; }
+.app-barra { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; }
+.app-marca { display: inline-flex; align-items: center; gap: 8px; font: 400 1.15rem/1 var(--f-display); }
+.app-marca img { width: 26px; height: 26px; border-radius: 6px; }
+.app-av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); font-weight: 600; font-size: .84rem; color: var(--ink-2); }
+.app-saud { font: 400 1.9rem/1.1 var(--f-display); letter-spacing: -.015em; margin-top: 6px; }
+.app-resumo { margin-top: 10px; font: 400 1.04rem/1.45 var(--f-display); text-wrap: pretty; }
+.a-mes { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.a-heroi { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 5px; }
+.rot { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+.a-num { font: 600 clamp(2.3rem, 11vw, 3rem)/1 var(--f-body); letter-spacing: -.035em; padding-block: 2px; font-variant-numeric: tabular-nums; }
+.a-sub { font-size: .82rem; line-height: 1.35; color: var(--ink-2); }
+.a-meta { margin-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+.a-meta-l { display: flex; justify-content: space-between; gap: 10px; font-size: .82rem; color: var(--ink-2); }
+.a-meta-l b { font-weight: 600; color: var(--ink); }
+.medidor { height: 8px; border-radius: 999px; background: var(--med-trilha); overflow: hidden; }
+.medidor span { display: block; height: 100%; border-radius: 999px; background: var(--med); }
+.a-kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.a-kpi b { font: 600 1.3rem/1.1 var(--f-body); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.a-kpi .medidor { grid-column: 1 / -1; margin-top: 9px; }
+.a-bloco { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 4px; }
+.a-bloco-t { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+.a-n { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--surface-2); font-size: .78rem; font-weight: 600; }
+.alerta { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
+.alerta + .alerta { border-top: 1px solid var(--line); }
+.alerta-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none; background: var(--st-serio); color: #0B0B0B; }
+.alerta-ic .ic { width: 17px; height: 17px; stroke-width: 2; }
+.alerta.critico .alerta-ic { background: var(--st-critico); color: #FFFFFF; }
+.alerta-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.alerta-txt b { font-weight: 500; line-height: 1.3; }
+.alerta-txt span { font-size: .84rem; line-height: 1.35; color: var(--ink-2); }
+
 /* o calendário de exemplo: duas casas, as reservas na cor de cada canal. Anda de lado conforme a página rola. */
-.cal { margin-top: 44px; border-block: 1px solid var(--linha); font-size: .8125rem; user-select: none; -webkit-user-select: none; }
-.cal-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding-block: 14px 12px; }
+.cal { margin-top: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: .8125rem; user-select: none; -webkit-user-select: none; }
+.cal-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding: 14px 16px 12px; }
 .cal-mes { font-weight: 600; font-size: .9375rem; letter-spacing: -.01em; }
 .cal-mes::first-letter { text-transform: uppercase; }
-.cal-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--tinta-2); }
+.cal-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); }
 .cal-leg li { display: inline-flex; align-items: center; gap: 7px; }
 .cal-leg i { width: 10px; height: 10px; border-radius: 3px; }
 .c-a { background: var(--airbnb); } .c-b { background: var(--booking); } .c-d { background: var(--direto); }
-.cal-grade { display: grid; grid-template-columns: 86px minmax(0, 1fr); border-top: 1px solid var(--linha); }
-.cal-casas { display: grid; grid-template-rows: 46px 62px 62px; border-right: 1px solid var(--linha); background: var(--papel); z-index: 1; }
-.cal-casas span { display: flex; align-items: center; padding-right: 10px; font-weight: 600; line-height: 1.2; border-top: 1px solid var(--linha); }
+.cal-grade { display: grid; grid-template-columns: 96px minmax(0, 1fr); border-top: 1px solid var(--line-2); }
+.cal-casas { display: grid; grid-template-rows: 50px 62px 62px; border-right: 1px solid var(--line-2); background: var(--surface); z-index: 1; }
+.cal-casas span { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 10px; border-top: 1px solid var(--line); line-height: 1.2; font-weight: 600; }
 .cal-casas span:first-child { border-top: 0; }
+.cal-casas small { font-size: .72rem; font-weight: 400; color: var(--ink-2); }
 .cal-janela { overflow: hidden; }
-.cal-trilho { position: relative; width: calc(var(--dias) * var(--col)); display: grid; grid-template-rows: 46px 62px 62px; will-change: transform;
-  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--col) - 1px), var(--linha) calc(var(--col) - 1px), var(--linha) var(--col)); }
-.cal-dias { display: flex; }
-.cal-dias li { flex: 0 0 var(--col); display: grid; place-content: center; justify-items: center; gap: 1px; background: var(--papel); border-right: 1px solid var(--linha); }
-.cal-dias i { font-style: normal; font-size: .6875rem; color: var(--tinta-3); text-transform: lowercase; }
-.cal-dias b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cal-dias .fds { background: var(--apoio); }
-.cal-dias .hoje b { background: var(--tinta); color: #FFFFFF; }
-.cal-linha { position: relative; border-top: 1px solid var(--linha); }
-.cal-fds { position: absolute; top: 46px; bottom: 0; left: calc(var(--d) * var(--col)); width: calc(var(--col) - 1px); background: var(--apoio); }
-.r { position: absolute; z-index: 2; top: 50%; left: calc((var(--d) + .5) * var(--col) + 2px); width: calc(var(--n) * var(--col) - 4px); height: 36px; margin-top: -18px; padding: 0 10px; border-radius: 7px; color: var(--tinta); font-weight: 600; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal-agora { position: absolute; top: 46px; bottom: 0; left: calc((var(--d) + .5) * var(--col) - 1px); width: 2px; background: var(--tinta); z-index: 1; pointer-events: none; }
-.cal-nota { padding-block: 10px 12px; border-top: 1px solid var(--linha); }
+.cal-trilho { position: relative; width: calc(var(--dias) * var(--col)); display: grid; grid-template-rows: 50px 62px 62px; will-change: transform;
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--col) - 1px), var(--line) calc(var(--col) - 1px), var(--line) var(--col)); }
+.cal-dias { display: flex; border-bottom: 1px solid var(--line-2); }
+.cal-dias li { flex: 0 0 var(--col); display: grid; place-content: center; justify-items: center; gap: 2px; background: var(--surface); border-right: 1px solid var(--line); }
+.cal-dias i { font-style: normal; font-size: .66rem; font-weight: 500; color: var(--ink-2); text-transform: lowercase; }
+.cal-dias b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; font-size: .84rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cal-dias .fds { background: var(--fds); }
+.cal-dias .hoje { background: var(--hoje-bg); }
+.cal-dias .hoje b { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+.cal-linha { position: relative; border-top: 1px solid var(--line); }
+.cal-fds { position: absolute; top: 50px; bottom: 0; left: calc(var(--d) * var(--col)); width: calc(var(--col) - 1px); background: var(--fds); }
+.cal-agora { position: absolute; top: 50px; bottom: 0; left: calc(var(--d) * var(--col)); width: calc(var(--col) - 1px); background: var(--hoje-bg); pointer-events: none; }
+.r { position: absolute; z-index: 2; top: 50%; left: calc((var(--d) + .5) * var(--col) + 2px); width: calc(var(--n) * var(--col) - 4px); height: 28px; margin-top: -14px; padding: 0 8px; border-radius: 4px; color: var(--ink); font-weight: 600; font-size: .76rem; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-nota { padding: 10px 16px 12px; border-top: 1px solid var(--line-2); }
 
 /* seções */
-.sec { padding-block: 76px; }
-.sec-apoio { background: var(--apoio); }
-.sec-fio { border-top: 1px solid var(--linha); }
+.sec { padding-block: 72px; }
+
+/* a mesma data: o aviso de conflito, como o painel mostra */
+.conf-grade { display: grid; gap: 32px; }
+.conf-txt h2 { max-width: 14ch; }
+.conf-txt p { margin-top: 16px; color: var(--ink-2); max-width: 33rem; text-wrap: pretty; }
+.conf-txt h2 + p { margin-top: 18px; font-size: 1.125rem; }
+.conf-txt .peq { margin-top: 18px; }
+.conf { width: min(100%, 440px); margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.conf-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px 12px; }
+.conf-topo b { font-size: .95rem; font-weight: 600; }
+.conf-topo span { font-size: .8rem; font-weight: 600; color: var(--neg); }
+.conf-dias { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.conf-dias span { display: grid; place-items: center; height: 36px; font-size: .84rem; font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); }
+.conf-dias span:last-child { border-right: 0; }
+.conf-faixa { position: relative; height: 98px; border-top: 1px solid var(--line);
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(12.5% - 1px), var(--line) calc(12.5% - 1px), var(--line) 12.5%); }
+.rb { position: absolute; z-index: 2; left: calc((var(--d) + .5) * 12.5% + 2px); width: calc(var(--n) * 12.5% - 4px); height: 32px; padding: 0 9px; border-radius: 4px; color: var(--ink); font-weight: 600; font-size: .76rem; line-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-a { top: 12px; background: var(--airbnb); }
+.rb-b { top: 54px; background: var(--booking); }
+.conf-zona { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc((var(--d) + .5) * 12.5%); width: calc(var(--n) * 12.5%); background: rgba(220, 60, 61, .1); border-inline: 1.5px dashed var(--st-critico); }
+.conf .alerta { padding: 13px 16px; border-top: 1px solid var(--line-2); }
 
 /* por dentro: uma tela de cada vez. Com espaço e JavaScript, o celular fica parado e a tela troca com a rolagem. */
-.dentro { padding-bottom: 0; }
-.telas { margin-top: 36px; display: grid; gap: 56px; padding-bottom: 76px; }
+.dentro { padding-bottom: 0; background: var(--surface-2); border-block: 1px solid var(--line); }
+.telas { margin-top: 36px; display: grid; gap: 56px; padding-bottom: 72px; }
 .tela { display: grid; gap: 22px; }
 .tela-fone { display: grid; justify-items: center; }
-.fone { width: min(74vw, 300px); padding: 8px; border-radius: 38px; background: #0C0C0B; box-shadow: 0 24px 48px -28px rgba(18, 18, 17, .5); }
-.fone img { width: 100%; height: auto; border-radius: 30px; background: #F3F1EC; }
-.tela-n { font-size: .875rem; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
-.tela-n b { color: var(--tinta); font-weight: 600; }
-.tela-txt h3 { margin-top: 8px; font-size: 1.5rem; }
-.tela-txt p:not(.tela-n) { margin-top: 10px; color: var(--tinta-2); max-width: 30rem; text-wrap: pretty; }
+.fone { width: min(74vw, 300px); padding: 7px; border-radius: 36px; background: #121210; box-shadow: 0 24px 48px -28px rgba(25, 24, 19, .55); }
+.fone img { width: 100%; height: auto; border-radius: 29px; background: var(--bg); }
+.tela-n { max-width: 30rem; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: .875rem; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tela-n b { color: var(--ink); font-weight: 600; }
+.regua { display: inline-flex; align-items: flex-end; gap: 6px; height: 16px; flex: none; }
+.regua i { width: 2px; height: 9px; background: var(--line-2); }
+.regua i.on { height: 16px; background: var(--ink); }
+.tela-txt h3 { margin-top: 10px; font-size: 1.65rem; }
+.tela-txt p:not(.tela-n) { margin-top: 10px; color: var(--ink-2); max-width: 30rem; text-wrap: pretty; }
 @media (min-height: 600px) {
   .js .pino { height: calc(100vh + 4 * 78vh); height: calc(100svh + 4 * 78svh); }
   .js .telas { position: sticky; top: 0; height: 100vh; height: 100svh; margin-top: 0; padding: 18px 0 calc(92px + env(safe-area-inset-bottom)); gap: 0; }
@@ -130,128 +204,148 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   /* no celular a tela fica grande, para dar para ler; se não couber inteira, o pé do aparelho some atrás do texto */
   .js .tela-fone { min-height: 0; overflow: hidden; align-content: start; }
   .js .fone { width: min(76vw, 320px); box-shadow: none; }
-  .js .tela-txt { min-height: 13.4rem; padding-top: 16px; border-top: 1px solid var(--linha-2); }
+  .js .tela-txt { min-height: 13.6rem; padding-top: 16px; border-top: 1px solid var(--line-2); }
 }
 
-/* também vem no painel */
-.mais { margin-top: 34px; display: grid; }
-.mais li { display: grid; gap: 4px; padding-block: 18px; border-top: 1px solid var(--linha); }
-.mais li:last-child { border-bottom: 1px solid var(--linha); }
-.mais b { font-weight: 600; letter-spacing: -.01em; }
-.mais span { color: var(--tinta-2); }
+/* também vem no painel: as linhas do app, com o ícone redondo */
+.mais-topo { max-width: 34rem; }
+.mais { margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); display: grid; }
+.mais li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 18px; border-top: 1px solid var(--line); }
+.mais li:first-child { border-top: 0; }
+.mi { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); }
+.mais div { display: grid; gap: 3px; min-width: 0; }
+.mais b { font-weight: 600; letter-spacing: -.005em; }
+.mais div > span { color: var(--ink-2); font-size: .97rem; text-wrap: pretty; }
 
 /* vídeo */
 .video-grade { display: grid; gap: 30px; }
 .video-txt .lead { margin-top: 14px; }
 .video-txt .bt { margin-top: 22px; }
-.video-caixa { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #0C0C0B; border: 1px solid var(--linha); }
+.video-caixa { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #121210; border: 1px solid var(--line-2); box-shadow: 0 18px 44px -26px rgba(25, 24, 19, .5); }
 .video-caixa video { width: 100%; height: 100%; object-fit: cover; }
 
-/* como começar */
-.passos { margin-top: 34px; counter-reset: passo; }
-.passos li { counter-increment: passo; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 4px 8px; padding-block: 22px; border-top: 1px solid var(--linha-2); }
-.passos li::before { content: counter(passo); grid-row: 1 / span 2; font: 700 2.4rem/1 var(--f); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.passos b { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; align-self: end; }
-.passos span { color: var(--tinta-2); }
+/* como começar: os mesmos três passos que o painel mostra a quem acabou de chegar */
+.passos { margin-top: 32px; counter-reset: passo; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.passos li { counter-increment: passo; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 20px 20px; border-top: 1px solid var(--line); }
+.passos li:first-child { border-top: 0; }
+.passos li::before { content: counter(passo); grid-row: 1 / span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.passos b { font-size: 1.0625rem; font-weight: 600; align-self: end; }
+.passos span { color: var(--ink-2); text-wrap: pretty; }
 
-/* preço */
-.preco { background: var(--noite); color: var(--clara); }
+/* preço: de um lado os números, do outro a conta, no mesmo cartão escuro da tela de pagamento do painel */
 .preco-grade { display: grid; gap: 38px; }
-.preco-num { margin-top: 26px; display: grid; gap: 14px; }
-.preco-num p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 14px; border-top: 1px solid var(--linha-noite); }
-.preco-num b { font: 700 clamp(2.6rem, 11vw, 3.8rem)/1 var(--f); letter-spacing: -.045em; font-stretch: 92%; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.preco-num span { color: var(--clara-2); }
-.inclui { margin-top: 26px; display: grid; color: var(--clara-2); font-size: 1rem; }
-.inclui li { padding-block: 11px; border-top: 1px solid var(--linha-noite); }
-.conta { padding: 22px 20px 20px; border: 1px solid var(--linha-noite); border-radius: 14px; background: var(--noite-2); display: grid; gap: 20px; }
+.preco-num { margin-top: 26px; display: grid; gap: 4px; }
+.preco-num p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-block: 16px; border-top: 1px solid var(--line-2); }
+.preco-num b { font: 600 clamp(2.7rem, 11.5vw, 3.9rem)/1 var(--f-body); letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.preco-num span { color: var(--ink-2); }
+.inclui { margin-top: 12px; display: grid; color: var(--ink-2); }
+.inclui li { position: relative; padding: 11px 0 11px 26px; border-top: 1px solid var(--line-2); }
+.inclui li::before { content: ""; position: absolute; left: 3px; top: 1.1em; width: 5px; height: 9px; border: solid var(--ink); border-width: 0 1.8px 1.8px 0; transform: rotate(40deg); }
+.conta { padding: 22px 18px 20px; border: 1px solid var(--linha-noite); border-radius: var(--r); background: var(--noite); color: var(--clara); display: grid; gap: 20px; box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .7); }
 .conta fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .conta legend { padding: 0; }
 .conta-rot { font-weight: 600; }
 .conta-l { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
 .mexe { display: inline-flex; align-items: center; gap: 2px; }
-.mexe button { width: 50px; height: 50px; border: 1px solid var(--linha-noite); border-radius: 10px; background: transparent; color: var(--clara); font: 500 1.5rem/1 var(--f); cursor: pointer; }
-.mexe button:hover:not(:disabled) { background: #2A2A27; }
+.mexe button { width: 50px; height: 50px; border: 1px solid var(--linha-noite-2); border-radius: 10px; background: transparent; color: var(--clara); font: 500 1.5rem/1 var(--f-body); cursor: pointer; }
+.mexe button:hover:not(:disabled) { background: var(--noite-3); }
 .mexe button:disabled { opacity: .3; cursor: default; }
-.mexe output { min-width: 52px; text-align: center; font: 700 1.5rem/1 var(--f); font-variant-numeric: tabular-nums; }
+.mexe output { min-width: 52px; text-align: center; font: 600 1.5rem/1 var(--f-body); font-variant-numeric: tabular-nums; }
 .conta-v { text-align: right; color: var(--clara-2); font-size: .9375rem; line-height: 1.3; }
-.conta-v b { display: block; color: var(--clara); font: 600 1.25rem/1.2 var(--f); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.conta-v b { display: block; color: var(--clara); font: 600 1.25rem/1.2 var(--f-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .muitos { margin-top: 12px; }
-.planos { margin-top: 12px; display: grid; border: 1px solid var(--linha-noite); border-radius: 10px; overflow: hidden; }
-.planos label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--linha-noite); cursor: pointer; }
+.planos { margin-top: 12px; display: grid; border: 1px solid var(--linha-noite-2); border-radius: 10px; overflow: hidden; }
+.planos label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--linha-noite-2); cursor: pointer; }
 .planos label:first-child { border-top: 0; }
-.planos input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid #6B6A64; border-radius: 50%; background: transparent; cursor: pointer; }
+.planos input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid #77766F; border-radius: 50%; background: transparent; cursor: pointer; }
 .planos input:checked { border-color: var(--ouro); background: radial-gradient(circle, var(--ouro) 0 4.5px, transparent 5.5px); }
-.planos label.on { background: #272724; }
+.planos input:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.planos label.on { background: #262623; }
 .planos span { display: grid; line-height: 1.25; font-weight: 600; }
-.planos small { font-size: .8125rem; font-weight: 400; color: var(--clara-2); }
+.planos small { font-size: .8125rem; font-weight: 400; color: var(--clara-3); }
 .planos b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding-top: 18px; border-top: 1px solid var(--linha-noite); }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding-top: 18px; border-top: 1px dashed var(--linha-noite-2); }
 .total span { font-weight: 600; }
-.total b { font: 700 2.3rem/1 var(--f); letter-spacing: -.04em; color: var(--ouro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total b { font: 700 2.2rem/1 var(--f-body); letter-spacing: -.035em; color: var(--ouro); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .conta .peq { color: var(--clara-2); }
 .conta .peq.junto { margin-top: -8px; }
-.conta .bt { border-color: var(--clara); background: var(--clara); color: var(--tinta); }
-.conta .bt:hover { background: #FFFFFF; }
+.conta .lig { text-decoration-color: var(--linha-noite-2); }
 
 /* dúvidas */
-.duvidas { margin-top: 30px; border-bottom: 1px solid var(--linha); }
-.duvidas details { border-top: 1px solid var(--linha); }
-.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 19px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -.01em; line-height: 1.3; cursor: pointer; list-style: none; }
+.duvidas { margin-top: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.duvidas details + details { border-top: 1px solid var(--line); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; cursor: pointer; list-style: none; }
 .duvidas summary::-webkit-details-marker { display: none; }
-.duvidas summary::after { content: "+"; flex: none; width: 22px; text-align: center; font: 400 1.5rem/1 var(--f); color: var(--tinta-3); }
+.duvidas summary::after { content: "+"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); font: 400 1.25rem/1 var(--f-body); color: var(--ink-2); }
 .duvidas details[open] summary::after { content: "−"; }
-.duvidas details p { padding-bottom: 20px; margin-top: -4px; color: var(--tinta-2); max-width: 44rem; text-wrap: pretty; }
+.duvidas summary:focus-visible { outline-offset: -3px; }
+.duvidas details p { padding: 0 18px 20px; margin-top: -4px; color: var(--ink-2); max-width: 44rem; text-wrap: pretty; }
 
-/* fecho e rodapé */
-.fecho h2 { max-width: 16ch; }
-.fecho .lead { margin-top: 14px; max-width: 34rem; }
-.fecho .peq { margin-top: 14px; }
-.rodape { padding-block: 34px calc(108px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); font-size: .875rem; color: var(--tinta-2); }
+/* fecho, rodapé e barra do celular */
+.fecho { background: var(--noite); color: var(--clara); }
+.fecho-grade { display: grid; gap: 22px; }
+.fecho h2 { max-width: 14ch; font-size: clamp(2.2rem, 8.4vw, 3.4rem); }
+.fecho .lead { max-width: 34rem; color: var(--clara-2); }
+.fecho .acoes { margin-top: 26px; }
+.fecho .bt-2 { border-color: var(--linha-noite-2); background: transparent; color: var(--clara); }
+.fecho .bt-2:hover { border-color: var(--clara-3); }
+.fecho .peq { margin-top: 16px; color: var(--clara-3); }
+.fecho :focus-visible { outline-color: var(--ouro); }
+.rodape { padding-block: 34px calc(108px + env(safe-area-inset-bottom)); font-size: .875rem; color: var(--ink-2); }
 .rodape .cont { display: grid; gap: 14px; }
-.rodape .marca { color: var(--tinta); font-size: 1.25rem; }
+.rodape .marca { color: var(--ink); font-size: 1.3rem; }
 .rodape .marca img { width: 28px; height: 28px; border-radius: 7px; }
 .rodape p { max-width: 46rem; }
-
-/* barra do celular: o botão principal sempre à mão */
-.barra { position: fixed; inset: auto 0 0; z-index: 20; display: flex; gap: 10px; padding: 10px var(--margem) calc(10px + env(safe-area-inset-bottom)); background: var(--papel); border-top: 1px solid var(--linha); transform: translateY(105%); transition: transform .22s ease; }
+.barra { position: fixed; inset: auto 0 0; z-index: 20; display: flex; gap: 10px; padding: 10px var(--margem) calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); transform: translateY(105%); transition: transform .22s ease; }
 .barra.on { transform: none; }
 .barra .bt { flex: 1; min-height: 50px; }
 .barra .bt-2 { flex: 0 0 50px; padding: 0; }
 
 @media (min-width: 620px) {
   .acoes .bt { flex: 0 0 auto; }
-  .mais { grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .mais li:nth-last-child(2) { border-bottom: 1px solid var(--linha); }
+  .mais { grid-template-columns: 1fr 1fr; }
+  .mais li:nth-child(2) { border-top: 0; }
+  .mais li:nth-child(even) { border-left: 1px solid var(--line); }
 }
 @media (min-width: 900px) {
   :root { --margem: 40px; --col: 58px; }
   body { font-size: 1.125rem; }
-  .topo { padding-block: 22px; }
+  .topo-in { padding-block: 16px; }
   .topo nav { display: flex; }
   .heroi { padding-top: 56px; }
-  .heroi-grade { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 56px; align-items: end; }
-  .heroi h1 { font-size: min(5rem, 5.85vw); }
-  .heroi .lead { margin-top: 0; font-size: 1.25rem; }
+  .heroi-grade { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 72px; align-items: center; }
+  .heroi h1 { font-size: clamp(2.8rem, 4.5vw, 4.4rem); }
+  .heroi .lead { font-size: 1.1875rem; }
+  .hero-palco { padding: 22px 22px 0; }
+  .hero-palco .app { max-height: 590px; }
   .cal { margin-top: 72px; font-size: .875rem; }
-  .cal-grade { grid-template-columns: 150px minmax(0, 1fr); }
-  .sec { padding-block: 128px; }
-  .dentro { padding-bottom: 0; }
-  .telas { gap: 96px; padding-bottom: 128px; }
+  .cal-grade { grid-template-columns: 176px minmax(0, 1fr); }
+  .cal-casas span { padding: 0 16px; }
+  .cal-topo, .cal-nota { padding-inline: 22px; }
+  .sec { padding-block: 120px; }
+  .conf-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .conf-palco { padding: 28px; }
+  .telas { gap: 96px; padding-bottom: 120px; }
   .tela { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
   .tela-txt { order: -1; }
-  .tela-txt h3 { font-size: 2.2rem; letter-spacing: -.03em; font-stretch: 94%; }
+  .tela-txt h3 { font-size: 2.3rem; letter-spacing: -.02em; }
   .tela-txt p:not(.tela-n) { font-size: 1.1875rem; margin-top: 16px; }
   .fone { width: 320px; }
-  .mais { grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
-  .mais li:nth-last-child(-n+3) { border-bottom: 1px solid var(--linha); }
+  .mais-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 72px; align-items: start; }
+  .mais { margin-top: 0; }
   .video-grade { grid-template-columns: minmax(0, 1fr) 300px; gap: 80px; align-items: center; }
-  .passos { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; margin-top: 48px; }
-  .passos li { grid-template-columns: 1fr; gap: 10px; align-content: start; }
-  .passos li::before { grid-row: auto; font-size: 3.4rem; margin-bottom: 14px; }
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; }
+  .passos li { grid-template-columns: 1fr; gap: 8px; align-content: start; padding: 28px 26px 30px; border-top: 0; border-left: 1px solid var(--line); }
+  .passos li:first-child { border-left: 0; }
+  .passos li::before { grid-row: auto; margin-bottom: 12px; }
+  .passos b { align-self: auto; font-size: 1.15rem; }
   .preco-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 88px; align-items: start; }
-  .conta { padding: 28px; }
+  .conta { padding: 28px 28px 26px; }
+  .fecho-grade { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 80px; align-items: end; }
+  .fecho h2 { font-size: clamp(3rem, 5vw, 4.4rem); }
   .duvidas-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; align-items: start; }
   .duvidas { margin-top: 0; }
+  .duvidas-grade > h2 { position: sticky; top: 32px; }
   .rodape { padding-bottom: 40px; }
   .barra { display: none; }
 }
@@ -259,31 +353,34 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   .js .telas { padding: 40px 0; }
   .js .tela { grid-template-rows: none; gap: 64px; }
   .js .tela-fone { overflow: visible; align-content: center; }
-  .js .fone { width: auto; height: min(78vh, 700px); aspect-ratio: 796 / 1416; padding: 0; border: 8px solid #0C0C0B; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(18, 18, 17, .5); }
+  .js .fone { width: auto; height: min(78vh, 700px); aspect-ratio: 796 / 1416; padding: 0; border: 8px solid #121210; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(25, 24, 19, .55); }
   .js .fone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; }
   .js .tela-txt { min-height: 0; padding-top: 0; border-top: 0; }
 }
-@media (max-width: 359px) { :root { --margem: 16px; --col: 40px; } .cal-grade { grid-template-columns: 72px minmax(0, 1fr); } }
+@media (max-width: 359px) { :root { --margem: 16px; --col: 40px; } .cal-grade { grid-template-columns: 80px minmax(0, 1fr); } .cal-casas span { padding: 0 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body id="topo">
 
-<header class="cont topo">
-  <a class="marca" href="#topo"><img src="icon.svg" width="34" height="34" alt="">Chave</a>
-  <nav aria-label="Seções">
-    <a href="#por-dentro">O painel</a>
-    <a href="#preco">Preço</a>
-    <a href="#duvidas">Dúvidas</a>
-  </nav>
-  <a class="bt bt-p" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
+<header class="topo">
+  <div class="cont topo-in">
+    <a class="marca" href="#topo"><img src="icon.svg" width="34" height="34" alt="">Chave</a>
+    <nav aria-label="Seções">
+      <a href="#por-dentro">O painel</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="bt bt-p" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
+  </div>
 </header>
 
 <main>
 <section class="heroi" aria-labelledby="t-topo">
   <div class="cont heroi-grade">
-    <h1 id="t-topo">Airbnb, Booking e&nbsp;reserva&nbsp;direta num&nbsp;calendário&nbsp;só.</h1>
-    <div>
+    <div class="heroi-txt">
+      <p class="selo">Para quem aluga casa por temporada</p>
+      <h1 id="t-topo">Airbnb, Booking e reserva&nbsp;direta num calendário&nbsp;só.</h1>
       <p class="lead">O Chave é o painel de quem aluga casa por temporada. Ele junta as reservas de todos os canais, mostra quem ainda deve, marca a limpeza de cada saída e calcula o lucro do mês.</p>
       <div class="acoes" id="acoes-topo">
         <a class="bt" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
@@ -291,6 +388,30 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       </div>
       <p class="peq">O exemplo abre no navegador, sem cadastro e sem pagar.</p>
     </div>
+
+    <figure class="palco hero-palco">
+      <figcaption class="palco-leg">O Início do painel, com dados de exemplo</figcaption>
+      <div class="app" role="img" aria-label="O Início do painel de exemplo: o resumo do dia, as reservas do mês contra a meta, a ocupação, o lucro e os avisos.">
+        <div class="app-barra"><span class="app-marca"><img src="icon.svg" width="26" height="26" alt="">Chave</span><span class="app-av">A</span></div>
+        <p class="app-saud">Bom dia, Ana</p>
+        <p class="app-resumo">Hoje entra Ana e Rui Campos (Chalé da Serra, 14:00). Caio Barreto segue na casa. O mês está com 42% de ocupação e R$&nbsp;12.580 em reservas, acima da meta de R$&nbsp;11.000.</p>
+        <div class="a-mes">
+          <div class="a-heroi">
+            <p class="rot" data-reservas>Reservas do mês</p>
+            <p class="a-num">R$&nbsp;12.580</p>
+            <p class="a-sub">8 reservas · R$&nbsp;11.603 depois das taxas das plataformas</p>
+            <div class="a-meta"><p class="a-meta-l"><span>Meta do mês</span><b>114% de R$&nbsp;11.000</b></p><div class="medidor"><span style="width:100%"></span></div></div>
+          </div>
+          <div class="a-kpi"><div><p class="rot">Ocupação</p><p class="a-sub">26 de 62 noites</p></div><b>42%</b><div class="medidor"><span style="width:42%"></span></div></div>
+          <div class="a-kpi"><div><p class="rot">Lucro do mês</p><p class="a-sub">depois de R$&nbsp;1.200 em despesas</p></div><b>R$&nbsp;10.403</b></div>
+        </div>
+        <div class="a-bloco">
+          <p class="a-bloco-t">Atenção<span class="a-n">2</span></p>
+          <div class="alerta critico"><span class="alerta-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.2"/></svg></span><div class="alerta-txt"><b>Datas em conflito na Casa da Praia</b><span>Caio Barreto (21 a 24) e Família Prado (23 a 26)</span></div></div>
+          <div class="alerta"><span class="alerta-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.2"/></svg></span><div class="alerta-txt"><b>Falta receber R$&nbsp;1.250 de Marina Lopes</b><span>Chalé da Serra · saiu ontem</span></div></div>
+        </div>
+      </div>
+    </figure>
   </div>
 
   <div class="cont cal" id="cal" role="img" aria-label="Calendário de exemplo com duas casas. As reservas do Airbnb aparecem em laranja, as do Booking em azul e as diretas em verde, todas na mesma grade.">
@@ -299,7 +420,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <ul class="cal-leg"><li><i class="c-a"></i>Airbnb</li><li><i class="c-b"></i>Booking</li><li><i class="c-d"></i>Reserva direta</li></ul>
     </div>
     <div class="cal-grade" aria-hidden="true">
-      <div class="cal-casas"><span></span><span>Casa da Praia</span><span>Chalé da Serra</span></div>
+      <div class="cal-casas"><span></span><span>Casa da Praia<small>45% ocupado</small></span><span>Chalé da Serra<small>39% ocupado</small></span></div>
       <div class="cal-janela">
         <div class="cal-trilho" id="cal-trilho" style="--dias:35">
           <ol class="cal-dias" id="cal-dias"></ol>
@@ -327,7 +448,31 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="sec sec-apoio dentro" id="por-dentro" aria-labelledby="t-dentro">
+<section class="sec" id="mesma-data" aria-labelledby="t-conf">
+  <div class="cont conf-grade">
+    <div class="conf-txt">
+      <h2 id="t-conf">Dois hóspedes. Uma casa. A mesma data.</h2>
+      <p>Cada plataforma só conhece as reservas dela. O Airbnb não sabe o que entrou no Booking, e nenhum dos dois sabe da reserva que você fechou pelo WhatsApp.</p>
+      <p>No Chave as três ficam no mesmo calendário. Se duas datas baterem, a reserva ganha um contorno vermelho e o aviso sobe para o topo do Início.</p>
+      <p class="peq">Cada plataforma atualiza o calendário no tempo dela. O painel avisa assim que vê as duas reservas.</p>
+    </div>
+    <figure class="palco conf-palco">
+      <figcaption class="palco-leg">Como o painel mostra duas reservas que se cruzam</figcaption>
+      <div class="conf" role="img" aria-label="Casa da Praia com duas reservas que se cruzam na noite do dia 23: Caio Barreto, do Airbnb, de 21 a 24, e Família Prado, do Booking, de 23 a 26. O painel avisa: datas em conflito.">
+        <div class="conf-topo"><b>Casa da Praia</b><span>1 conflito</span></div>
+        <div class="conf-dias"><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span></div>
+        <div class="conf-faixa">
+          <i class="conf-zona" style="--d:3;--n:1"></i>
+          <span class="rb rb-a" style="--d:1;--n:3">Caio Barreto</span>
+          <span class="rb rb-b" style="--d:3;--n:3">Família Prado</span>
+        </div>
+        <div class="alerta critico"><span class="alerta-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.2"/></svg></span><div class="alerta-txt"><b>Datas em conflito na Casa da Praia</b><span>Caio Barreto (21 a 24) e Família Prado (23 a 26)</span></div><span class="mini">Ver</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec dentro" id="por-dentro" aria-labelledby="t-dentro">
   <div class="cont">
     <h2 id="t-dentro">O que você vê quando abre o painel</h2>
   </div>
@@ -336,7 +481,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <article class="tela on">
         <div class="tela-fone"><div class="fone"><img src="img/h-calendario-520.webp" srcset="img/h-calendario-520.webp 520w, img/h-calendario-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" decoding="async" alt="Tela Calendário do Chave: duas casas, com reservas do Airbnb, do Booking e diretas na mesma grade."></div></div>
         <div class="tela-txt">
-          <p class="tela-n"><b>1</b> de 5 · Calendário</p>
+          <p class="tela-n"><span><b>1</b> de 5 · Calendário</span><span class="regua" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span></p>
           <h3>Todas as reservas na mesma tela</h3>
           <p>Cole uma vez o link de calendário do Airbnb e o do Booking. As datas aparecem juntas, uma linha por casa, e o painel avisa se duas baterem.</p>
         </div>
@@ -344,7 +489,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <article class="tela">
         <div class="tela-fone"><div class="fone"><img src="img/h-financeiro-520.webp" srcset="img/h-financeiro-520.webp 520w, img/h-financeiro-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Tela Financeiro do Chave: o lucro do mês, já sem as taxas e as despesas."></div></div>
         <div class="tela-txt">
-          <p class="tela-n"><b>2</b> de 5 · Dinheiro</p>
+          <p class="tela-n"><span><b>2</b> de 5 · Dinheiro</span><span class="regua" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span></p>
           <h3>Quanto sobrou no mês</h3>
           <p>O painel desconta a taxa de cada plataforma e as despesas. Você vê o lucro do mês e de cada casa, e quanto cada canal deixou.</p>
         </div>
@@ -352,7 +497,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <article class="tela">
         <div class="tela-fone"><div class="fone"><img src="img/h-alertas-520.webp" srcset="img/h-alertas-520.webp 520w, img/h-alertas-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Avisos do Chave: falta receber de um hóspede, reserva sem pagamento e saída sem limpeza marcada."></div></div>
         <div class="tela-txt">
-          <p class="tela-n"><b>3</b> de 5 · Recebimentos</p>
+          <p class="tela-n"><span><b>3</b> de 5 · Recebimentos</span><span class="regua" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></span></p>
           <h3>Quem ainda falta pagar</h3>
           <p>Anote o sinal e ele soma o restante. Avisa quem saiu devendo e monta a cobrança com o valor e a sua chave Pix.</p>
         </div>
@@ -360,7 +505,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <article class="tela">
         <div class="tela-fone"><div class="fone"><img src="img/h-tarefas-520.webp" srcset="img/h-tarefas-520.webp 520w, img/h-tarefas-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Tela Tarefas do Chave: a limpeza depois de cada hóspede, com quem limpa e o custo."></div></div>
         <div class="tela-txt">
-          <p class="tela-n"><b>4</b> de 5 · Limpeza</p>
+          <p class="tela-n"><span><b>4</b> de 5 · Limpeza</span><span class="regua" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i></span></p>
           <h3>Nenhuma saída sem limpeza marcada</h3>
           <p>Cada reserva já marca a limpeza do dia da saída, com quem limpa e quanto custa. Se faltar marcar, o painel avisa antes.</p>
         </div>
@@ -368,7 +513,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       <article class="tela">
         <div class="tela-fone"><div class="fone"><img src="img/h-mensagem-520.webp" srcset="img/h-mensagem-520.webp 520w, img/h-mensagem-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Mensagem de cobrança pronta no Chave, com o valor, a chave Pix e o botão de abrir no WhatsApp."></div></div>
         <div class="tela-txt">
-          <p class="tela-n"><b>5</b> de 5 · Mensagens</p>
+          <p class="tela-n"><span><b>5</b> de 5 · Mensagens</span><span class="regua" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></span></p>
           <h3>A mensagem do hóspede já escrita</h3>
           <p>Confirmação, chegada, cobrança e saída prontas, com nome, datas e endereço. Um toque e ela abre no WhatsApp.</p>
         </div>
@@ -378,20 +523,23 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
 </section>
 
 <section class="sec" aria-labelledby="t-mais">
-  <div class="cont">
-    <h2 id="t-mais">Também vem no painel</h2>
+  <div class="cont mais-grade">
+    <div class="mais-topo">
+      <h2 id="t-mais">Também vem no painel</h2>
+      <p class="lead" style="margin-top:16px">Tudo o que a casa pede no dia a dia, no mesmo lugar e com o mesmo jeito de usar.</p>
+    </div>
     <ul class="mais">
-      <li><b>Preço por época</b><span>Réveillon, Carnaval e alta temporada com a diária certa, sugerida na hora de anotar a reserva.</span></li>
-      <li><b>Contas da casa</b><span>Luz, internet, condomínio e IPTU com lembrete antes de vencer.</span></li>
-      <li><b>Checklist de entrada e saída</b><span>A lista do que conferir antes do hóspede chegar e depois que ele sai.</span></li>
-      <li><b>Relatório do mês</b><span>Reservas, taxas, despesas e lucro num resumo para guardar ou enviar.</span></li>
-      <li><b>Várias casas</b><span>Cada imóvel tem a sua linha no calendário e o seu lucro separado.</span></li>
-      <li><b>Celular e computador</b><span>Crie a sua conta e entre com e-mail e senha nos dois.</span></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span><div><b>Preço por época</b><span>Réveillon, Carnaval e alta temporada com a diária certa, sugerida na hora de anotar a reserva.</span></div></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="1.6"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><div><b>Contas da casa</b><span>Luz, internet, condomínio e IPTU com lembrete antes de vencer.</span></div></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg></span><div><b>Checklist de entrada e saída</b><span>A lista do que conferir antes do hóspede chegar e depois que ele sai.</span></div></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/></svg></span><div><b>Relatório do mês</b><span>Reservas, taxas, despesas e lucro num resumo para guardar ou enviar.</span></div></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 12h.01M12 12h.01M15 12h.01M10.5 20.5v-4h3v4"/></svg></span><div><b>Várias casas</b><span>Cada imóvel tem a sua linha no calendário e o seu lucro separado.</span></div></li>
+      <li><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h10.3a4 4 0 0 0 .7-7.94A5.6 5.6 0 0 0 7.4 9.2a4.7 4.7 0 0 0-.2 9.3z"/></svg></span><div><b>Celular e computador</b><span>Crie a sua conta e entre com e-mail e senha nos dois.</span></div></li>
     </ul>
   </div>
 </section>
 
-<section class="sec sec-fio" aria-labelledby="t-video">
+<section class="sec" style="padding-top:0" aria-labelledby="t-video">
   <div class="cont video-grade">
     <div class="video-txt">
       <h2 id="t-video">O painel em 30 segundos</h2>
@@ -406,7 +554,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="sec sec-apoio" aria-labelledby="t-passos">
+<section class="sec" style="padding-top:0" aria-labelledby="t-passos">
   <div class="cont">
     <h2 id="t-passos">Como começar</h2>
     <ol class="passos">
@@ -417,7 +565,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="sec preco" id="preco" aria-labelledby="t-preco">
+<section class="sec preco" id="preco" aria-labelledby="t-preco" style="padding-top:0">
   <div class="cont preco-grade">
     <div>
       <h2 id="t-preco">Quanto custa</h2>
@@ -455,13 +603,13 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
       </fieldset>
       <p class="total"><span>Para começar</span><b id="total">R$&nbsp;199,90</b></p>
       <p class="peq junto" id="conta-n">R$&nbsp;150 de 1 imóvel, uma vez, mais R$&nbsp;49,90 do plano mensal.</p>
-      <a class="bt" href="https://painelchave.com.br/#exemplo">Abrir o exemplo antes de pagar</a>
+      <a class="bt bt-ouro" href="https://painelchave.com.br/#exemplo">Abrir o exemplo antes de pagar</a>
       <p class="peq junto">O pagamento é feito dentro do painel. Depois dele, o código de liberação chega pelo WhatsApp. <a class="lig" href="https://painelchave.com.br/termos.html">Termos e condições</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="duvidas" aria-labelledby="t-duvidas">
+<section class="sec" id="duvidas" aria-labelledby="t-duvidas" style="padding-top:0">
   <div class="cont duvidas-grade">
     <h2 id="t-duvidas">Dúvidas</h2>
     <div class="duvidas">
@@ -481,15 +629,17 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="sec sec-apoio fecho" id="fim" aria-labelledby="t-fim">
-  <div class="cont">
+<section class="sec fecho" id="fim" aria-labelledby="t-fim">
+  <div class="cont fecho-grade">
     <h2 id="t-fim">Abra o exemplo e mexa à vontade</h2>
+    <div>
     <p class="lead">São duas casas inventadas, com meses de reservas. Nada do que você fizer lá fica guardado.</p>
     <div class="acoes">
-      <a class="bt" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
+      <a class="bt bt-ouro" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
       <a class="bt bt-2" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg>Falar no WhatsApp</a>
     </div>
     <p class="peq">WhatsApp (31) 2181-0827</p>
+    </div>
   </div>
 </section>
 </main>
@@ -503,10 +653,10 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   </div>
 </footer>
 
-<div class="barra" id="barra">
+<aside class="barra" id="barra" aria-label="Atalho para o exemplo">
   <a class="bt" href="https://painelchave.com.br/#exemplo">Abrir o exemplo</a>
   <a class="bt bt-2" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg></a>
-</div>
+</aside>
 
 <script>
 (function () {
@@ -525,6 +675,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
   }
   lista.innerHTML = html;
   $('#cal-mes').textContent = MES[hoje.getMonth()] + ' de ' + hoje.getFullYear();
+  var rotRes = $('[data-reservas]'); if (rotRes) rotRes.textContent = 'Reservas de ' + MES[hoje.getMonth()];
 
   // por dentro: o celular fica parado e a tela troca conforme a rolagem
   var pino = $('#pino'), caixa = $('#telas'), telas = todos('#telas .tela'), atual = 0;
@@ -564,7 +715,7 @@ h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
 
   // conta do preço: imóveis (uma vez) + o plano da mensalidade
   var n = 1, PRECO = 150, PLANOS = { m: [49.9, 'do plano mensal'], t: [134.9, 'do plano de 3 meses'], a: [499.9, 'do plano de 1 ano'] };
-  var reais = function (v) { var c = Math.round(v * 100); return 'R$ ' + (c % 100 ? (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : (c / 100).toLocaleString('pt-BR')); };
+  var reais = function (v) { var c = Math.round(v * 100); return 'R$ ' + (c % 100 ? (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : (c / 100).toLocaleString('pt-BR')); };
   var pintar = function () {
     var marcada = document.querySelector('input[name="plano"]:checked'), pl = PLANOS[marcada ? marcada.value : 'm'], im = n + (n === 1 ? ' imóvel' : ' imóveis');
     todos('#planos label').forEach(function (l) { l.classList.toggle('on', l.contains(marcada)); });
