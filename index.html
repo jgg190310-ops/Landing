@@ -8,7 +8,7 @@
 <meta name="description" content="O Chave junta Airbnb, Booking e WhatsApp num calendário só, avisa quando duas datas batem e mostra quanto sobrou no fim do mês.">
 <meta name="theme-color" content="#0B0B0A">
 <meta property="og:title" content="Pare de abrir 3 apps para saber quem chega amanhã.">
-<meta property="og:description" content="Todas as reservas num calendário só. 1º imóvel grátis e mensalidade só em janeiro, para quem entrar até 31/12.">
+<meta property="og:description" content="Todas as reservas num calendário só. 15 dias grátis para quem entrar até 31/12.">
 <meta property="og:image" content="https://chavetemporada.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -307,6 +307,8 @@ footer .leg{margin-top:16px;font-size:13px;max-width:80ch}
 .barra .btn{flex:1;height:52px;font-size:16px}
 .barra .zap{flex:0 0 52px;padding:0;background:var(--zap);color:#fff}
 @media(max-width:760px){.barra{display:flex}}
+html,body{overflow-x:clip}
+.tabela-planos{width:100%;border-collapse:collapse;margin:18px 0 10px;font-size:15px}.tabela-planos th,.tabela-planos td{padding:9px 0;border-top:1px solid var(--linha);text-align:left}.tabela-planos th{font:700 11.5px var(--mono);letter-spacing:.12em;color:var(--c3);border-top:0;padding-top:0}.tabela-planos th:last-child,.tabela-planos td:last-child{text-align:right;white-space:nowrap}.tabela-planos b{color:var(--ouro)}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -320,7 +322,7 @@ fbq('track','PageView');
 <body data-lp="home">
 
 <header class="topo">
-  <a class="aviso" href="#oferta" data-cta="aviso-oferta"><svg class="chama" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.4-2-1-2.8 2.6 1.4 4.5 4.2 4.5 7.3A7 7 0 0 1 5 14.5C5 9.6 9.5 7.5 12 2Z"/></svg><span class="aviso-l">Condição de fim de ano: </span><u>1º imóvel grátis</u> só até 31/12<span data-cd>acaba em breve</span></a>
+  <a class="aviso" href="#oferta" data-cta="aviso-oferta"><svg class="chama" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.4-2-1-2.8 2.6 1.4 4.5 4.2 4.5 7.3A7 7 0 0 1 5 14.5C5 9.6 9.5 7.5 12 2Z"/></svg><span class="aviso-l">Condição de fim de ano: </span><u>15 dias grátis</u> só até 31/12<span data-cd>acaba em breve</span></a>
   <div class="w">
     <a class="logo" href="#inicio" aria-label="Chave"><img src="/icon.svg" alt="" width="32" height="32">Chave</a>
     <a class="btn sm" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-topo">Ver o painel</a>
@@ -333,12 +335,12 @@ fbq('track','PageView');
   <div class="brilho b1" aria-hidden="true"></div><div class="grade-bg" aria-hidden="true"></div>
   <div class="w">
     <div>
-      <a class="of-hero" href="#oferta"><small>CONDIÇÃO DE FIM DE ANO · SÓ ATÉ 31/12</small><b>1º IMÓVEL GRÁTIS</b><span>Mensalidade só a partir de 01/01. Cancele quando quiser.</span></a><br>
+      <a class="of-hero" href="#oferta"><small>CONDIÇÃO DE FIM DE ANO · SÓ ATÉ 31/12</small><b>15 DIAS GRÁTIS</b><span>Depois, a partir de R$ 49,90 por mês. Cancele quando quiser.</span></a><br>
       <span class="kick">Para quem aluga no Airbnb e no Booking</span>
       <h1>Pare de abrir 3 apps <s>para saber quem chega amanhã.</s></h1>
       <p class="lead">O Chave junta todas as reservas num calendário só, avisa quando duas datas batem e mostra quanto sobrou de verdade no fim do mês.</p>
       <div class="acoes"><a class="btn btn-ouro" href="https://painelchave.com.br/" data-mp data-cta="assinar-hero" data-hero-cta>Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-hero">ou veja o painel funcionando</a></div>
-      <div class="prova"><span><b>1º imóvel</b> grátis</span><span><b>0%</b> por reserva</span><span><b>Sem senha</b> do Airbnb</span><span><b>Sem</b> fidelidade</span></div>
+      <div class="prova"><span><b>15 dias</b> grátis</span><span><b>0%</b> por reserva</span><span><b>Sem senha</b> do Airbnb</span><span><b>Sem</b> fidelidade</span></div>
     </div>
     <div class="lado">
       <div class="fone"><img src="/img/h-alertas-780.webp" alt="Painel do Chave com os avisos do dia" width="520" height="933" fetchpriority="high"></div>
@@ -352,14 +354,14 @@ fbq('track','PageView');
 <section class="oferta" id="oferta" data-esconde-barra>
   <div class="w">
     <span class="kick" style="color:#FFB37A">Condição de fim de ano</span>
-    <h2>1º IMÓVEL<span>grátis.</span></h2>
-    <p class="lead">Calendário do Airbnb e do Booking juntos, aviso de reserva dupla, faxina e lucro do mês. Tudo liberado de graça até 31/12, e a mensalidade só começa em janeiro. Só para quem entrar até 31/12.</p>
+    <h2>15 DIAS<span>grátis.</span></h2>
+    <p class="lead">Calendário do Airbnb e do Booking juntos, aviso de reserva dupla, faxina e lucro do mês. Tudo liberado por 15 dias, de graça, com quantas casas você tiver. Só para quem entrar até 31/12.</p>
     <p style="margin-top:34px;font:700 12px var(--mono);letter-spacing:.12em;color:#FFB37A">A CONDIÇÃO ACABA EM 31/12. FALTAM:</p>
     <div class="cd" style="margin-top:12px" aria-label="Tempo até o fim da condição, em 31/12">
       <div><b data-cd-d>--</b><small>DIAS</small></div><div><b data-cd-h>--</b><small>HORAS</small></div><div><b data-cd-m>--</b><small>MIN</small></div><div><b data-cd-s>--</b><small>SEG</small></div>
     </div>
     <a class="btn" href="https://painelchave.com.br/" data-mp data-cta="assinar-faixa">Quero começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="mini">O 1º imóvel é grátis e a mensalidade de R$ 49,90 só é cobrada a partir de 01/01/2027. Imóveis a mais: R$ 89,90 cada. Sem fidelidade.</p>
+    <p class="mini">Depois dos 15 dias, a mensalidade do seu plano: a partir de R$ 49,90 por mês, pelo número de casas. Sem fidelidade.</p>
   </div>
 </section>
 
@@ -482,7 +484,7 @@ fbq('track','PageView');
     <div class="barras" data-barras>
       <div class="bar"><div><b>Administradora a 30%</b><span>referência do CRECI-SP<a class="fonte" href="#f3">3</a></span></div><div class="tr"><i style="flex:1"></i><em>R$ 1.800</em></div></div>
       <div class="bar"><div><b>Administradora a 15%</b><span>o mais baixo do mercado<a class="fonte" href="#f4">4</a></span></div><div class="tr"><i style="width:48%"></i><em>R$ 900</em></div></div>
-      <div class="bar ch"><div><b>Chave</b><span>fixo, com 1 ou com 10 casas</span></div><div class="tr"><i style="width:18px"></i><em>R$ 49,90</em></div></div>
+      <div class="bar ch"><div><b>Chave</b><span>plano de 1 casa, valor fixo</span></div><div class="tr"><i style="width:18px"></i><em>R$ 49,90</em></div></div>
     </div>
     <p class="adm-nota">A administradora também cuida da casa por você. O Chave é para quem quer continuar no comando, sabendo de tudo, sem dar uma parte de cada reserva.</p>
     <div class="obj">
@@ -513,17 +515,25 @@ fbq('track','PageView');
   <div class="w">
     <div class="centro rv">
       <span class="kick">Condição de fim de ano</span>
-      <h2><span class="fogo-of">1º imóvel grátis.</span> <span class="ouro">Mensalidade só em janeiro.</span></h2>
-      <p class="lead">Você não paga nada hoje: o primeiro imóvel é grátis e a mensalidade só começa em 01/01. Depois, R$ 49,90 por mês. Condição válida só até 31/12.</p>
+      <h2><span class="fogo-of">15 dias grátis.</span> <span class="ouro">Depois, um plano pelo número de casas.</span></h2>
+      <p class="lead">Você não paga nada nos primeiros 15 dias. Gostou? Segue no plano do tamanho do seu negócio, de 1 casa a mais de 10. Condição válida só até 31/12.</p>
     </div>
     <div class="preco-wrap rv d1">
       <div class="preco">
         <div class="esq">
           <p class="valor">R$ 0</p>
-          <p class="valor-sub">NO 1º IMÓVEL · O PAINEL INTEIRO</p>
-          <p class="mais-p">a partir de 01/01</p>
-          <p class="valor">R$ 49,90</p>
-          <p class="valor-sub">POR MÊS · 1 IMÓVEL · SEM FIDELIDADE</p>
+          <p class="valor-sub">POR 15 DIAS · O PAINEL INTEIRO</p>
+          <p class="mais-p">depois, por mês</p>
+          <table class="tabela-planos">
+            <thead><tr><th>Plano</th><th>Casas</th><th>Por mês</th></tr></thead>
+            <tbody>
+              <tr><td>1 casa</td><td>até 1</td><td><b>R$ 49,90</b></td></tr>
+              <tr><td>2 a 5 casas</td><td>até 5</td><td><b>R$ 79,90</b></td></tr>
+              <tr><td>6 a 10 casas</td><td>até 10</td><td><b>R$ 109,90</b></td></tr>
+              <tr><td>Mais de 10</td><td>sem limite</td><td><b>R$ 119,90</b></td></tr>
+            </tbody>
+          </table>
+          <p class="valor-sub">SEM FIDELIDADE · MUDE DE PLANO QUANDO QUISER</p>
           <ul class="inclui">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calendário com Airbnb, Booking e reserva direta</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aviso de datas em conflito</li>
@@ -536,14 +546,14 @@ fbq('track','PageView');
           <p class="rot">COMO FUNCIONA</p>
           <ol class="passos-of">
             <li><span><b>Toque em Começar grátis</b> e abra o painel. Sem cadastro para entrar.</span></li>
-            <li><span><b>Cadastre o cartão.</b> Nada é cobrado agora, e o painel libera sozinho.</span></li>
-            <li><span><b>Coloque a sua casa</b> e use o painel inteiro de graça até 31/12.</span></li>
-            <li><span><b>Gostou? Em 01/01 começa a mensalidade de R$ 49,90.</b> Não gostou? Cancela antes e não paga nada.</span></li>
+            <li><span><b>Escolha o plano pelo número de casas e cadastre o cartão.</b> Nada é cobrado agora, e o painel libera sozinho.</span></li>
+            <li><span><b>Coloque as suas casas</b> e use o painel inteiro de graça por 15 dias.</span></li>
+            <li><span><b>Gostou? No 16º dia começa a mensalidade do plano.</b> Não gostou? Cancela antes e não paga nada.</span></li>
           </ol>
           <div class="total">
             <p class="rot">HOJE VOCÊ PAGA</p>
             <p class="valor">R$ 0</p>
-            <p>Condição de fim de ano, válida para quem entrar até 31/12. Imóveis a mais: R$ 89,90 cada.</p>
+            <p>Condição de fim de ano, válida para quem entrar até 31/12. A mensalidade só começa depois dos 15 dias.</p>
           </div>
           <a class="btn btn-ouro" style="width:100%;margin-top:24px" href="https://painelchave.com.br/" data-mp data-cta="assinar-preco">Começar grátis</a>
           <a class="link" style="display:block;text-align:center;margin-top:14px;font-size:14.5px" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-preco">Ver o painel funcionando antes</a>
@@ -551,7 +561,7 @@ fbq('track','PageView');
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
             <div><b>Sem fidelidade.</b> Cancele quando quiser. E se a primeira cobrança cair e você se arrepender, avise pelo WhatsApp em até 7 dias que o valor volta.</div>
           </div>
-          <p style="font-size:13.5px;color:var(--c3);margin-top:14px">A condição vale para 1 imóvel. Tem mais casas? <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-mais10">Fale com a gente</a>.</p>
+          <p style="font-size:13.5px;color:var(--c3);margin-top:14px">Mais de 10 casas? O plano de R$ 119,90 não tem limite. Dúvidas? <a class="link" href="#" data-wa="mais10" data-cta="whatsapp-mais10">Fale com a gente</a>.</p>
         </div>
       </div>
     </div>
@@ -570,11 +580,11 @@ fbq('track','PageView');
       <details><summary>O Chave impede a reserva dupla?</summary><p>Ele avisa. O Chave junta as reservas de todos os canais e, quando duas datas batem, o aviso sobe para o topo do painel. Ele também te dá um link para colar no Airbnb e no Booking, para as reservas diretas fecharem as datas lá. Como cada plataforma atualiza no tempo dela, numa reserva em cima da hora vale conferir.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Chave abre no navegador do celular e do computador. Se quiser, dá para colocar o atalho na tela inicial, como um aplicativo.</p></details>
       <details><summary>O nome do hóspede e o valor também entram?</summary><p>Pelo link, as plataformas mandam só as datas reservadas. O nome e o valor você completa em poucos toques, e o painel guarda para as contas do mês.</p></details>
-      <details><summary>Preciso pagar alguma coisa agora?</summary><p>Não. O primeiro imóvel é grátis e a mensalidade só começa em 01/01/2027. A gente pede o cartão agora para a mensalidade seguir sozinha, e nada é cobrado antes dessa data. Cancelou antes? Não paga nada.</p></details>
-      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim, o Chave funciona com várias casas. Até 31/12, o primeiro imóvel é grátis e cada imóvel a mais custa R$ 89,90, pagos no próprio painel. Depois da promoção, são R$ 150 por imóvel.</p></details>
+      <details><summary>Preciso pagar alguma coisa agora?</summary><p>Não. Os primeiros 15 dias são grátis. A gente pede o cartão na hora de escolher o plano, para a mensalidade seguir sozinha depois, e nada é cobrado antes do fim dos 15 dias. Cancelou antes? Não paga nada.</p></details>
+      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim. O plano é escolhido pelo número de casas: 1 casa R$ 49,90, 2 a 5 casas R$ 79,90, 6 a 10 casas R$ 109,90 e mais de 10 casas R$ 119,90 por mês. Dá para mudar de plano quando quiser, dentro do painel.</p></details>
       <details><summary>Se eu trocar de celular, perco tudo?</summary><p>Não, se você criar a sua conta dentro do painel. Com e-mail e senha você entra em qualquer aparelho e o painel volta inteiro, já liberado.</p></details>
       <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Quando você cria a conta, uma cópia fica guardada cifrada com a sua senha, que só você tem. Por isso guarde bem a senha: ela não pode ser recuperada por e-mail.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Cancele antes de 01/01 e você não paga nada. Se a primeira cobrança já tiver caído, avise em até 7 dias e o valor volta. Não tem fidelidade.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Cancele antes de terminar os 15 dias e você não paga nada. Se a primeira cobrança já tiver caído, avise em até 7 dias e o valor volta. Não tem fidelidade.</p></details>
     </div>
   </div>
 </section>
@@ -583,7 +593,7 @@ fbq('track','PageView');
   <div class="brilho b1" aria-hidden="true"></div>
   <div class="w rv">
     <h2>Uma tela. <span class="ouro">A temporada inteira.</span></h2>
-    <p class="lead">1º imóvel grátis para quem entrar até 31/12, e a mensalidade de R$ 49,90 só começa em janeiro. Você cancela quando quiser.</p>
+    <p class="lead">15 dias grátis para quem entrar até 31/12. Depois, a partir de R$ 49,90 por mês, pelo número de casas. Você cancela quando quiser.</p>
     <div class="acoes"><a class="btn btn-ouro" href="https://painelchave.com.br/" data-mp data-cta="assinar-fim">Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-vidro" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-fim">Ver o painel funcionando</a></div>
     <p class="assin" aria-hidden="true">Chave</p>
   </div>
