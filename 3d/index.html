@@ -325,6 +325,12 @@ html,body{overflow-x:clip}
 .c3d-passos b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:#111;font-weight:700}
 .c3d-passos strong{display:block;color:var(--clara);font-size:16.5px;margin-bottom:6px}.c3d-passos span{color:var(--c2);font-size:14.5px;line-height:1.5}
 @media(max-width:800px){.c3d-passos{grid-template-columns:1fr}}
+.of-hero{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;width:100%;margin:0 0 8px!important;padding:22px 32px!important;border-radius:24px!important}
+.of-hero .of-txt{display:flex;flex-direction:column;gap:6px}
+.of-hero>span:last-child{max-width:420px;text-align:right;font-size:15.5px!important}
+@media(max-width:900px){.of-hero{padding:18px 20px!important;border-radius:20px!important}.of-hero>span:last-child{text-align:left}}
+.oferta h2{line-height:.92!important;padding-bottom:.14em}
+.oferta h2 span{line-height:1.02;margin-top:.04em;padding-bottom:.08em}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -350,20 +356,19 @@ fbq('track','PageView');
 <section class="hero">
   <div class="brilho b1" aria-hidden="true"></div><div class="grade-bg" aria-hidden="true"></div>
   <div class="w">
+    <a class="of-hero" href="#oferta"><span class="of-txt"><small>CONDIÇÃO DE FIM DE ANO · SÓ ATÉ 31/12</small><b>MODELO 3D DE PRESENTE</b></span><span>E 15 dias grátis no Chave. Depois, a partir de R$ 49,90 por mês.</span></a>
     <div>
-      <a class="of-hero" href="#oferta"><small>CONDIÇÃO DE FIM DE ANO · SÓ ATÉ 31/12</small><b>MODELO 3D DE PRESENTE</b><span>E 15 dias grátis no Chave. Depois, a partir de R$ 49,90 por mês.</span></a><br>
       <span class="kick">Para quem aluga casa de temporada</span>
       <h1>Ganhe o modelo 3D da sua casa. <s>De presente.</s></h1>
       <p class="lead">Uma maquete 3D fiel à planta, que vale R$ 479,90, para o hóspede conhecer a casa antes de reservar. Ela vem com o Chave, o painel que junta Airbnb, Booking e reserva direta num calendário só. Teste 15 dias grátis.</p>
       <div class="acoes"><a class="btn btn-ouro" href="/comecar/?oferta=3d" data-mp data-cta="assinar-hero" data-hero-cta>Quero o meu modelo 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="https://painelchave.com.br/#exemplo" data-cta="exemplo-hero">ou veja o painel funcionando</a></div>
       <div class="prova"><span><b>Modelo 3D</b> de presente</span><span><b>Pronto em</b> 2 dias úteis</span><span><b>15 dias</b> grátis</span><span><b>Sem</b> fidelidade</span></div>
     </div>
-    <div class="lado lado-3d">
-      <div class="c3d c3d-hero" id="casa3d" aria-label="Exemplo de modelo 3D de uma casa de temporada, girando">
-        <canvas></canvas>
-        <img class="c3d-capa" src="/img/casa3d-capa.webp" alt="Modelo 3D de exemplo de uma casa de temporada com piscina" width="1100" height="688" fetchpriority="high">
-        <span class="c3d-selo">Casa de exemplo</span>
-      </div>
+    <div class="lado">
+      <div class="fone"><img src="/img/h-alertas-780.webp" alt="Painel do Chave com os avisos do dia" width="520" height="933" fetchpriority="high"></div>
+      <div class="card c1" aria-hidden="true"><span class="ic" style="background:var(--booking)">B</span><div><b>Nova reserva no Booking</b><span>Família Prado · 23 a 26 dez</span></div></div>
+      <div class="card c2" role="note"><span class="ic" style="background:var(--alerta)">!</span><div><b>Datas em conflito</b><span>Casa da Praia · dia 23</span></div></div>
+      <div class="card c3" aria-hidden="true"><span class="ic" style="background:var(--direto)">R$</span><div><b>Sobrou R$ 10.403</b><span>dezembro, 2 casas</span></div></div>
     </div>
   </div>
 </section>
@@ -385,9 +390,14 @@ fbq('track','PageView');
 <section class="sec" id="modelo-3d">
   <div class="w">
     <div class="centro rv">
-      <span class="kick">Sem custo a mais</span>
-      <h2>Como você recebe <span class="ouro">o seu modelo 3D.</span></h2>
-      <p class="lead">Fiel à planta, com cada ambiente no lugar certo: suítes, sala, piscina, área gourmet. Para mostrar no anúncio, no WhatsApp e no Instagram.</p>
+      <span class="kick">De presente para quem assina</span>
+      <h2>Assim fica o <span class="ouro">modelo 3D da sua casa.</span></h2>
+      <p class="lead">Uma maquete fiel à planta, com cada ambiente no lugar certo: suítes, sala, piscina, área gourmet. Para mostrar no anúncio, no WhatsApp e no Instagram, e o hóspede conhecer a casa antes de reservar. Vale R$ 479,90.</p>
+    </div>
+    <div class="c3d rv d1" id="casa3d" aria-label="Exemplo de modelo 3D de uma casa de temporada, girando">
+      <canvas></canvas>
+      <img class="c3d-capa" src="/img/casa3d-capa.webp" alt="Modelo 3D de exemplo de uma casa de temporada com piscina" width="1100" height="688" loading="lazy">
+      <span class="c3d-selo">Casa de exemplo</span>
     </div>
     <ol class="c3d-passos rv d1">
       <li><b>1</b><span><strong>Comece grátis</strong>Escolha o plano pelo número de casas. Cada casa do plano ganha um modelo.</span></li>
@@ -399,7 +409,7 @@ fbq('track','PageView');
 </section>
 <script>
 (function(){var h=document.getElementById('casa3d');if(!h)return;var ok=false;function go(){if(ok)return;ok=true;var s=document.createElement('script');s.type='module';s.src='/assets/casa3d.js';document.body.appendChild(s);}
-if(!('IntersectionObserver' in window))return go();new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'1200px'}).observe(h);})();
+if(!('IntersectionObserver' in window))return go();new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'600px'}).observe(h);})();
 </script>
 
 <section class="sec">
