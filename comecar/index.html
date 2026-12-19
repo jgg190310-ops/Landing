@@ -185,7 +185,7 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
 .aviso-conta a{color:var(--ouro)}
 .pronto .obs{margin-top:16px;font-size:12.5px;color:var(--c3)}
 [hidden]{display:none!important}
-body:not(.of3d) .so3d{display:none!important}
+
 @media(max-width:860px){.assinado .resumo{display:none}}
 </style>
 </head>
@@ -360,7 +360,7 @@ ss('ck:o', JSON.stringify(origem));
 if (q.get('oferta') === '3d') ss('ck:of', '3d');
 const OF3D = ss('ck:of') === '3d';
 document.body.classList.toggle('of3d', OF3D);
-if (!OF3D) document.getElementById('n-ajuda').textContent = '3';
+
 const ua = navigator.userAgent, app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /musical_ly|TikTok/i.test(ua) ? 'tiktok' : 'navegador';
 const disp = matchMedia('(pointer:coarse)').matches ? 'celular' : 'computador';
 const feitas = new Set();
