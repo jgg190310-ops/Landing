@@ -181,7 +181,8 @@ function iniciar(host) {
     rotulos.forEach(({ el, p }, i) => {
       v.copy(p).project(camera);
       const frente = v.z < 1 && (p.x * camera.position.x + p.z * camera.position.z) / r > -4 && !(pequeno && i === 1);
-      el.style.transform = `translate(${(v.x * 0.5 + 0.5) * w}px, ${(-v.y * 0.5 + 0.5) * h}px) translate(-50%, -130%)`;
+      const meia = (el.offsetWidth || 120) / 2 + 8, x = Math.min(w - meia, Math.max(meia, (v.x * 0.5 + 0.5) * w)); // não deixa o rótulo sair da moldura
+      el.style.transform = `translate(${x}px, ${(-v.y * 0.5 + 0.5) * h}px) translate(-50%, -130%)`;
       el.style.opacity = frente ? 1 : 0;
     });
     if (visivel) requestAnimationFrame(quadro);
