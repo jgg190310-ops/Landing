@@ -28,7 +28,7 @@
   });
   /* Começar grátis e os planos: abrem o checkout da landing (/comecar), no plano tocado, levando a origem do anúncio */
   document.querySelectorAll('a[data-mp]').forEach(function(a){
-    var p = new URLSearchParams(qs); if(a.dataset.plano) p.set('plano', a.dataset.plano);
+    var p = new URLSearchParams(qs); if(a.dataset.plano) p.set('plano', a.dataset.plano); if(LP === '3d') p.set('oferta', '3d');
     a.href = '/comecar/?'+p.toString();
   });
 

@@ -97,7 +97,9 @@ input:focus{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(245,201,107,.14)}
 .planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .plano{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 14px 13px;border-radius:12px;border:1px solid var(--linha-2);background:var(--preto);cursor:pointer;min-height:72px;transition:border-color .15s,background .15s}
 .plano input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-.plano b{font-size:16px;font-weight:600}.plano span{font-size:14px;color:var(--c2)}
+.plano b{font-size:16px;font-weight:600}.plano span{font-size:14px;color:var(--c2)}.plano em{font-style:normal;font-size:12.5px;color:var(--ouro);margin-top:2px}
+.presente{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(245,201,107,.35);background:rgba(245,201,107,.07)}
+.presente b{display:block;font-size:14.5px;font-weight:600;color:var(--clara)}.presente small{display:block;margin-top:3px;font-size:13px;color:var(--c2)}
 .plano:has(input:checked){border-color:var(--ouro);background:rgba(245,201,107,.07);box-shadow:0 0 0 3px rgba(245,201,107,.12)}
 .plano:has(input:focus-visible){box-shadow:0 0 0 4px rgba(245,201,107,.25)}
 .campo.tem-erro .plano{border-color:var(--alerta)}
@@ -183,6 +185,7 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
 .aviso-conta a{color:var(--ouro)}
 .pronto .obs{margin-top:16px;font-size:12.5px;color:var(--c3)}
 [hidden]{display:none!important}
+body:not(.of3d) .so3d{display:none!important}
 @media(max-width:860px){.assinado .resumo{display:none}}
 </style>
 </head>
@@ -202,10 +205,11 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
       <div class="hoje"><span>Você paga hoje</span><b>R$ 0,00</b></div>
       <div><span id="r-depois">Depois do teste</span><b id="r-valor">a partir de R$ 49,90/mês</b></div>
     </div>
+    <div class="presente so3d"><b>De presente: o modelo 3D <span id="r-m3d">de cada casa do plano</span></b><small>Vale R$ 479,90 cada. Libera com a 1ª mensalidade.</small></div>
     <ol class="linha-tempo">
       <li><span class="ponto on"></span><div><b>Hoje</b><small>O painel abre na hora, com tudo liberado para as suas casas.</small></div></li>
       <li><span class="ponto"></span><div><b id="t-aviso">—</b><small>O teste está acabando. Se não quiser seguir, cancele até esse dia pelo app do Mercado Pago.</small></div></li>
-      <li><span class="ponto"></span><div><b id="t-cobra">—</b><small id="t-cobra-txt">Primeira mensalidade do seu plano. Depois, uma vez por mês, no mesmo dia.</small></div></li>
+      <li><span class="ponto"></span><div><b id="t-cobra">—</b><small id="t-cobra-txt">Primeira mensalidade do seu plano. Depois, uma vez por mês, no mesmo dia.</small><small class="so3d">Libera o seu modelo 3D.</small></div></li>
     </ol>
     <div class="garantias">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem fidelidade e sem multa para cancelar</div>
@@ -226,12 +230,12 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
         <div class="campo" id="c-plano" role="radiogroup" aria-labelledby="l-plano">
           <label id="l-plano">Quantas casas você aluga?</label>
           <div class="planos">
-            <label class="plano"><input type="radio" name="plano" value="c1"><b>1 casa</b><span>R$ 49,90/mês</span></label>
-            <label class="plano"><input type="radio" name="plano" value="c5"><b>2 a 5 casas</b><span>R$ 79,90/mês</span></label>
-            <label class="plano"><input type="radio" name="plano" value="c10"><b>6 a 10 casas</b><span>R$ 109,90/mês</span></label>
-            <label class="plano"><input type="radio" name="plano" value="c99"><b>Mais de 10</b><span>R$ 119,90/mês</span></label>
+            <label class="plano"><input type="radio" name="plano" value="c1"><b>1 casa</b><span>R$ 49,90/mês</span><em class="so3d">+ 1 modelo 3D</em></label>
+            <label class="plano"><input type="radio" name="plano" value="c5"><b>2 a 5 casas</b><span>R$ 79,90/mês</span><em class="so3d">+ 5 modelos 3D</em></label>
+            <label class="plano"><input type="radio" name="plano" value="c10"><b>6 a 10 casas</b><span>R$ 109,90/mês</span><em class="so3d">+ 10 modelos 3D</em></label>
+            <label class="plano"><input type="radio" name="plano" value="c99"><b>Mais de 10</b><span>R$ 119,90/mês</span><em class="so3d">+ 1 modelo 3D por casa</em></label>
           </div>
-          <small>Os 15 dias são grátis em qualquer plano. Dá para trocar depois.</small>
+          <small>Os 15 dias são grátis em qualquer plano<span class="so3d">, e cada plano ganha um modelo 3D por casa</span>. Dá para trocar depois.</small>
           <div class="erro-msg">Escolha quantas casas você aluga.</div>
         </div>
         <div class="campo" id="c-email">
@@ -295,6 +299,7 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
           <ul>
             <li>Os 15 dias grátis valem para quem começar até 31/12, no plano que você escolheu (<span class="n-plano">1 casa</span>).</li>
             <li>Se você não cancelar, o cartão é cobrado em <span class="v-plano">R$ 49,90</span> no 16º dia e depois a cada mês, no mesmo dia.</li>
+            <li class="so3d">O modelo 3D de cada casa do plano (1, 5, 10 ou um por casa) libera com a 1ª mensalidade paga. Você conta como é cada casa no painel, pede pelo WhatsApp e recebe em até 2 dias úteis depois de mandar a planta e as fotos.</li>
             <li>Você cancela pelo app do Mercado Pago ou pelo WhatsApp, sem multa nem fidelidade. O painel segue liberado até o fim do período já pago.</li>
             <li>Depois da primeira cobrança, você ainda pode desistir em até 7 dias e receber o dinheiro de volta (Código de Defesa do Consumidor, art. 49).</li>
             <li>Texto completo: <a href="https://painelchave.com.br/termos.html" target="_blank" rel="noopener">termos e condições</a>.</li>
@@ -328,7 +333,8 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
       <div class="proximos">
         <div><i>1</i>Cole o link do calendário do Airbnb e veja suas reservas aparecerem.</div>
         <div><i>2</i>Faça o mesmo com o Booking, se usar.</div>
-        <div><i>3</i>Precisa de ajuda? <a href="#" id="pronto-zap">Chame no WhatsApp</a> que a gente coloca com você.</div>
+        <div class="so3d"><i>3</i>Na aba Modelo 3D, conte como é cada casa. Com a 1ª mensalidade, você pede o modelo e recebe em até 2 dias úteis.</div>
+        <div><i id="n-ajuda">4</i>Precisa de ajuda? <a href="#" id="pronto-zap">Chame no WhatsApp</a> que a gente coloca com você.</div>
       </div>
       <p class="obs" id="p-obs"></p>
     </div>
@@ -350,6 +356,11 @@ const sessao = ss('ck:s') || (ss('ck:s', (crypto.randomUUID ? crypto.randomUUID(
 const q = new URLSearchParams(location.search), origem = JSON.parse(ss('ck:o') || '{}');
 ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ref'].forEach(k => { if (q.get(k)) origem[k] = q.get(k); });
 ss('ck:o', JSON.stringify(origem));
+// oferta da landing do modelo 3D (/3d): só quem veio de lá vê o presente aqui, para comparar as duas ofertas com números limpos
+if (q.get('oferta') === '3d') ss('ck:of', '3d');
+const OF3D = ss('ck:of') === '3d';
+document.body.classList.toggle('of3d', OF3D);
+if (!OF3D) document.getElementById('n-ajuda').textContent = '3';
 const ua = navigator.userAgent, app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /musical_ly|TikTok/i.test(ua) ? 'tiktok' : 'navegador';
 const disp = matchMedia('(pointer:coarse)').matches ? 'celular' : 'computador';
 const feitas = new Set();
@@ -378,6 +389,7 @@ function escolher(id, registrar) {
   const r = document.querySelector(`input[name=plano][value=${PLANO}]`); if (r) r.checked = true;
   estado('c-plano', true);
   $('r-valor').textContent = v + '/mês';
+  $('r-m3d').textContent = { c1: 'da sua casa', c5: 'de até 5 casas', c10: 'de até 10 casas', c99: 'de cada uma das suas casas' }[PLANO];
   $('t-cobra-txt').textContent = `Primeira mensalidade de ${v} (${p.nome.toLowerCase()}). Depois, uma vez por mês, no mesmo dia.`;
   $('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: ${v}. Cancele antes, se não quiser seguir.`;
   document.querySelectorAll('.v-plano').forEach(e => e.textContent = v);
@@ -420,7 +432,7 @@ $('zap').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, 
    cifrar ou chaveDoRec no painel.js? Mude aqui também, senão a conta criada aqui não abre no painel. */
 const SERVIDOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://painel-servidor.jgg190310.workers.dev';
 const PAINEL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8802/' : 'https://painelchave.com.br/';
-const TERMOS_V = '2026-12-19b'; // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita esta
+const TERMOS_V = '2026-12-19c'; // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita esta
 const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const b64url = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -527,7 +539,7 @@ $('f1').addEventListener('submit', async ev => {
   }
   b.disabled = false; b.classList.remove('ocupado'); $('sob-b1').textContent = 'Falta só o cartão. Nada é cobrado hoje.';
   $('senha').value = ''; // a senha já virou o segredo da conta: não fica na página
-  evento('conta_ok'); px('track', 'Lead');
+  evento('conta_ok'); px('track', 'Lead', { content_name: OF3D ? 'oferta-3d' : 'oferta-base' });
   if (CFG && CFG.modo === 'fechado') { location.href = PAINEL + '?entrar=1&email=' + encodeURIComponent(e) + (PLANO ? '&plano=' + PLANO : ''); return; } // sem o cartão por aqui: termina no painel
   irPasso(2);
 });
@@ -594,11 +606,11 @@ $('f2').addEventListener('submit', async ev => {
   evento('enviou', {}, false); px('track', 'AddPaymentInfo');
   if (!CONTA) { ocupado(false); return irPasso(1); }
   let r;
-  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
+  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, oferta: OF3D ? '3d' : 'base', card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
   catch (e) { ocupado(false); return recusa('Sem conexão agora. Nada foi cobrado. Confira a internet e toque de novo.'); }
   if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
   const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });
-  evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6 });
+  evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6, content_name: OF3D ? 'oferta-3d' : 'oferta-base', content_category: PLANO });
   $('fluxo').hidden = true; $('pronto').style.display = 'block'; document.body.classList.add('assinado');
   const ate = new Date(r.ate + 'T12:00:00'), pc = r.dias > 0 ? ate : new Date();
   $('p-email').textContent = CONTA.email; $('p-ate').textContent = r.dias > 0 ? dataBR(addDias(ate, -1)) : 'sem dias grátis';
