@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Chave · Começar 15 dias grátis</title>
+<meta name="theme-color" content="#0B0B0A">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://sdk.mercadopago.com">
+<link rel="preconnect" href="https://api.mercadopago.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0B0B0A; --p2:#121210; --p3:#1A1916; --linha:#26241F; --linha-2:#33312B;
+  --clara:#F4F1EA; --c2:#B5B1A6; --c3:#8A867C;
+  --ouro:#F5C96B; --verde:#00B894; --alerta:#E5483E; --zap:#25D366;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--preto);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 "Inter Tight",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--clara);background:var(--preto);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.faixa{text-align:center;padding:7px 12px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#2a2210;color:var(--ouro);border-bottom:1px solid rgba(245,201,107,.25)}
+.topo{max-width:1040px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.logo img{width:30px;height:30px}
+.entrar{font-size:14px;color:var(--c2);text-decoration:none;padding:10px 0}
+.entrar b{color:var(--clara);font-weight:600}
+.grade{max-width:1040px;margin:0 auto;padding:4px 20px 56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grade{grid-template-columns:1fr;gap:14px;padding-top:0}}
+
+/* resumo da oferta: o custo total visível do começo ao fim */
+.resumo{position:sticky;top:20px;padding:28px;border:1px solid var(--linha);border-radius:22px;background:radial-gradient(120% 90% at 0% 0%,rgba(245,201,107,.10),transparent 60%),var(--p2)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ouro)}
+.kick::before{content:"";width:20px;height:1.5px;background:var(--ouro)}
+h1{margin-top:14px;font-size:clamp(30px,4.2vw,46px);line-height:1;letter-spacing:-.05em;font-weight:700}
+h1 .ouro{color:var(--ouro)}
+.sub{margin-top:12px;color:var(--c2);font-size:16px}
+.contas{margin-top:20px;border-top:1px solid var(--linha)}
+.contas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.contas span{color:var(--c2)}
+.contas .hoje b{font-size:26px;letter-spacing:-.03em}
+.linha-tempo{list-style:none;margin-top:20px}
+.linha-tempo li{position:relative;display:grid;grid-template-columns:22px 1fr;gap:12px;padding-bottom:16px}
+.linha-tempo li:last-child{padding-bottom:0}
+.linha-tempo li::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--linha-2)}
+.linha-tempo li:last-child::before{display:none}
+.ponto{width:22px;height:22px;border-radius:50%;border:2px solid var(--linha-2);background:var(--p2);display:grid;place-items:center;margin-top:1px}
+.ponto.on{border-color:var(--ouro);background:var(--ouro)}
+.ponto.on::after{content:"";width:7px;height:7px;border-radius:50%;background:#151410}
+.linha-tempo b{display:block;font-weight:600;font-size:15px}
+.linha-tempo small{color:var(--c2);font-size:14px}
+.garantias{margin-top:20px;display:grid;gap:8px;font-size:14.5px;color:var(--c2)}
+.garantias div{display:flex;gap:10px}
+.garantias svg{width:17px;height:17px;flex:none;color:var(--ouro);margin-top:2px}
+.abre-resumo{display:none;margin-top:12px;background:none;border:0;color:var(--ouro);font-size:14px;cursor:pointer;padding:8px 0;min-height:44px}
+@media(max-width:860px){
+  .resumo{position:static;padding:18px 18px 8px}
+  h1{font-size:28px;margin-top:10px}.sub{display:none}
+  .linha-tempo,.garantias{display:none}
+  .resumo.aberto .linha-tempo,.resumo.aberto .garantias{display:grid}
+  .resumo.aberto .sub{display:block}
+  .abre-resumo{display:inline-block}
+}
+
+/* formulário */
+.caixa{padding:28px;border:1px solid var(--linha);border-radius:22px;background:var(--p2)}
+@media(max-width:860px){.caixa{padding:20px 16px}}
+.passos{display:flex;gap:8px;margin-bottom:22px;font-size:13.5px}
+.passos span{flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:var(--p3);color:var(--c3);border:1px solid transparent}
+.passos span i{font:500 11px/1 var(--mono);font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha-2)}
+.passos span.at{color:var(--clara);border-color:rgba(245,201,107,.35)}
+.passos span.at i{background:var(--ouro);color:#151410;border-color:var(--ouro)}
+.passos span.ok i{background:var(--verde);border-color:var(--verde);color:#062b23}
+h2{font-size:22px;letter-spacing:-.03em;font-weight:650;margin-bottom:6px}
+.h2-sub{color:var(--c2);font-size:14.5px;margin-bottom:20px}
+label{display:block;font-size:14.5px;font-weight:500;margin-bottom:7px}
+label .op{color:var(--c3);font-weight:400}
+.campo{margin-bottom:18px}
+.campo small{display:block;margin-top:6px;font-size:13px;color:var(--c3)}
+input{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--linha-2);background:var(--preto);color:var(--clara);font:500 17px "Inter Tight",sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#55524a;font-weight:400}
+input:focus{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(245,201,107,.14)}
+.campo.tem-erro input{border-color:var(--alerta)}
+.campo.certo input{border-color:rgba(0,184,148,.55)}
+.erro-msg{display:none;color:#ff9b93;font-size:13.5px;margin-top:6px}
+.campo.tem-erro .erro-msg{display:block}
+.senha{position:relative}
+.senha input{padding-right:92px}
+.senha button{position:absolute;right:6px;top:6px;height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--p3);color:var(--c2);font-size:14px;cursor:pointer}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.plano{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 14px 13px;border-radius:12px;border:1px solid var(--linha-2);background:var(--preto);cursor:pointer;min-height:72px;transition:border-color .15s,background .15s}
+.plano input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.plano b{font-size:16px;font-weight:600}.plano span{font-size:14px;color:var(--c2)}
+.plano:has(input:checked){border-color:var(--ouro);background:rgba(245,201,107,.07);box-shadow:0 0 0 3px rgba(245,201,107,.12)}
+.plano:has(input:focus-visible){box-shadow:0 0 0 4px rgba(245,201,107,.25)}
+.campo.tem-erro .plano{border-color:var(--alerta)}
+.link-op{background:none;border:0;color:var(--ouro);font-size:14.5px;cursor:pointer;padding:6px 0;min-height:44px;margin:-4px 0 8px}
+.btn{width:100%;height:58px;border-radius:14px;border:0;background:var(--ouro);color:#151410;font:700 17px/1 "Inter Tight",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 40px -12px rgba(245,201,107,.6);transition:transform .15s,box-shadow .2s,opacity .2s;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 4px rgba(245,201,107,.18),0 10px 40px -8px rgba(245,201,107,.7)}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn svg{width:18px;height:18px}
+.giro{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(21,20,16,.25);border-top-color:#151410;animation:g .7s linear infinite;display:none}
+.btn.ocupado .giro{display:block}.btn.ocupado svg{display:none}
+@keyframes g{to{transform:rotate(360deg)}}
+.sob-btn{margin-top:10px;text-align:center;font-size:13.5px;color:var(--c2)}
+.conta-linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--p3);font-size:14.5px;margin-bottom:18px}
+.conta-linha span{color:var(--c2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conta-linha span b{color:var(--clara);font-weight:500}
+.conta-linha button{background:none;border:0;color:var(--ouro);cursor:pointer;font-size:14px;padding:8px 0;flex:none}
+
+/* área do cartão reforçada: moldura, cadeado e quem processa */
+.cofre{border:1px solid rgba(0,184,148,.28);border-radius:16px;background:linear-gradient(180deg,rgba(0,184,148,.06),rgba(0,184,148,0) 120px),var(--p2);padding:18px}
+@media(max-width:860px){.cofre{padding:14px 12px}}
+.cofre-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cofre-topo b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.cofre-topo b svg{width:17px;height:17px;color:var(--verde)}
+.bandeiras{display:flex;gap:5px}
+.bandeiras span{font:600 10.5px/1 "Inter Tight";padding:5px 7px;border-radius:6px;background:var(--p3);border:1px solid var(--linha-2);color:var(--c2);transition:all .15s}
+.bandeiras span.sel{background:var(--clara);color:#151410;border-color:var(--clara)}
+.cofre-nota{font-size:13.5px;color:#bfe9dd;margin-bottom:14px;display:flex;gap:8px}
+.cofre-nota svg{width:16px;height:16px;flex:none;color:var(--verde);margin-top:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#brick{min-height:300px}
+.carregando{color:var(--c3);font-size:14px;padding:40px 0;text-align:center}
+.demo-dica{font:500 12px/1.55 var(--mono);color:var(--c3);margin-top:4px;padding:10px 12px;border:1px dashed var(--linha-2);border-radius:10px}
+.demo-dica b{color:var(--ouro);font-weight:500}
+.recusa{display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(229,72,62,.09);border:1px solid rgba(229,72,62,.35)}
+.recusa p{color:#ffc2bd;font-size:15px}
+.recusa .acoes{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.recusa .acoes a,.recusa .acoes button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--linha-2);background:var(--p3)}
+.recusa .acoes a svg{width:16px;height:16px;color:var(--zap)}
+.confianca{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:var(--c3)}
+.confianca span{display:flex;align-items:center;gap:6px}
+.confianca svg{width:14px;height:14px}
+.termos-txt{margin-top:14px;text-align:center;font-size:12.5px;color:var(--c3)}
+.termos-txt button{background:none;border:0;color:var(--c2);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0}
+.termos-box{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--p3);font-size:13.5px;color:var(--c2);line-height:1.55}
+.termos-box ul{padding-left:18px;display:grid;gap:6px}
+.termos-box a{color:var(--clara)}
+
+/* dúvidas: as objeções respondidas onde surgem */
+.duvidas{margin-top:22px;border-top:1px solid var(--linha);padding-top:8px}
+.duvidas h3{font-size:14px;color:var(--c3);font-weight:500;margin:10px 0 4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em}
+details{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-size:15px;font-weight:500;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;color:var(--ouro);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
+
+/* pronto */
+.pronto{display:none;text-align:center;padding:10px 2px}
+.selo{width:72px;height:72px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(245,201,107,.12);border:1px solid rgba(245,201,107,.4);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.selo svg{width:34px;height:34px;color:var(--ouro)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pronto h2{margin-top:18px;font-size:30px;letter-spacing:-.04em;line-height:1.05}
+.pronto>p{margin-top:8px;color:var(--c2)}
+.ficha{margin:20px auto 0;max-width:400px;text-align:left;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.ficha div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14.5px}
+.ficha div+div{border-top:1px solid var(--linha)}
+.ficha span{color:var(--c2)}
+.ficha b{font-weight:600;text-align:right;word-break:break-all}
+.ficha code{font:500 13px var(--mono);color:var(--ouro)}
+.pronto .btn{max-width:400px;margin:20px auto 0}
+.proximos{max-width:400px;margin:18px auto 0;text-align:left;font-size:14.5px;color:var(--c2);display:grid;gap:8px}
+.proximos div{display:flex;gap:10px}
+.proximos i{font:500 11px/20px var(--mono);font-style:normal;width:20px;height:20px;border-radius:50%;text-align:center;flex:none;background:var(--p3);color:var(--ouro)}
+.chave-rec{max-width:400px;margin:20px auto 0;text-align:left;padding:16px;border-radius:14px;border:1px solid rgba(245,201,107,.4);background:rgba(245,201,107,.06)}
+.chave-rec b{display:block;font-size:15.5px}
+.chave-rec p{margin-top:6px;font-size:14px;color:var(--c2)}
+.chave-rec code{display:block;margin-top:12px;font:500 19px/1.3 var(--mono);letter-spacing:.06em;color:var(--ouro);word-break:break-all}
+.chave-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chave-acoes button,.chave-acoes a{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--linha-2);background:var(--p3);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.aviso-conta{margin-top:12px;font-size:14px;color:#ffc2bd}
+.aviso-conta a{color:var(--ouro)}
+.pronto .obs{margin-top:16px;font-size:12.5px;color:var(--c3)}
+[hidden]{display:none!important}
+@media(max-width:860px){.assinado .resumo{display:none}}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixa" hidden></div>
+<header class="topo">
+  <a class="logo" href="/"><img src="/icon.svg" alt="" width="30" height="30">Chave</a>
+  <a class="entrar" href="https://painelchave.com.br/?entrar=1" id="link-entrar">Já tem conta? <b>Entrar</b></a>
+</header>
+
+<main class="grade">
+  <aside class="resumo" id="resumo" aria-label="Resumo da assinatura">
+    <div class="kick">Para quem começar até 31/12</div>
+    <h1>15 dias <span class="ouro">grátis</span> no Chave.</h1>
+    <p class="sub">As reservas do Airbnb, do Booking e do WhatsApp num calendário só, e quanto sobrou no fim do mês.</p>
+    <div class="contas">
+      <div class="hoje"><span>Você paga hoje</span><b>R$ 0,00</b></div>
+      <div><span id="r-depois">Depois do teste</span><b id="r-valor">a partir de R$ 49,90/mês</b></div>
+    </div>
+    <ol class="linha-tempo">
+      <li><span class="ponto on"></span><div><b>Hoje</b><small>O painel abre na hora, com tudo liberado para as suas casas.</small></div></li>
+      <li><span class="ponto"></span><div><b id="t-aviso">—</b><small>O teste está acabando. Se não quiser seguir, cancele até esse dia pelo app do Mercado Pago.</small></div></li>
+      <li><span class="ponto"></span><div><b id="t-cobra">—</b><small id="t-cobra-txt">Primeira mensalidade do seu plano. Depois, uma vez por mês, no mesmo dia.</small></div></li>
+    </ol>
+    <div class="garantias">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem fidelidade e sem multa para cancelar</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem taxa por reserva: o preço é fixo, em real</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Não pede a senha do Airbnb: usa só o link do calendário</div>
+    </div>
+    <button class="abre-resumo" type="button" id="abre-resumo" aria-expanded="false">Como funciona a cobrança</button>
+  </aside>
+
+  <section class="caixa" aria-live="polite">
+    <div id="fluxo">
+      <div class="passos" aria-hidden="true"><span class="at" id="pp1"><i>1</i>Sua conta</span><span id="pp2"><i>2</i>Cartão</span></div>
+
+      <!-- PASSO 1: só o que é preciso para a conta -->
+      <form id="f1" novalidate>
+        <h2>Crie sua conta</h2>
+        <p class="h2-sub">É com ela que você entra no painel, no celular e no computador.</p>
+        <div class="campo" id="c-plano" role="radiogroup" aria-labelledby="l-plano">
+          <label id="l-plano">Quantas casas você aluga?</label>
+          <div class="planos">
+            <label class="plano"><input type="radio" name="plano" value="c1"><b>1 casa</b><span>R$ 49,90/mês</span></label>
+            <label class="plano"><input type="radio" name="plano" value="c5"><b>2 a 5 casas</b><span>R$ 79,90/mês</span></label>
+            <label class="plano"><input type="radio" name="plano" value="c10"><b>6 a 10 casas</b><span>R$ 109,90/mês</span></label>
+            <label class="plano"><input type="radio" name="plano" value="c99"><b>Mais de 10</b><span>R$ 119,90/mês</span></label>
+          </div>
+          <small>Os 15 dias são grátis em qualquer plano. Dá para trocar depois.</small>
+          <div class="erro-msg">Escolha quantas casas você aluga.</div>
+        </div>
+        <div class="campo" id="c-email">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="voce@email.com" required>
+          <div class="erro-msg" id="e-email">Confira o e-mail. Exemplo: maria@gmail.com</div>
+        </div>
+        <div class="campo" id="c-senha">
+          <label for="senha">Crie uma senha</label>
+          <div class="senha"><input id="senha" name="senha" type="password" autocomplete="new-password" enterkeyhint="go" minlength="8" required aria-describedby="d-senha"><button type="button" id="ver-senha" aria-label="Mostrar senha">Mostrar</button></div>
+          <small id="d-senha">Pelo menos 8 caracteres, com letras. Pode ser uma frase. É com ela que você entra no painel.</small>
+          <div class="erro-msg">Falta pouco: a senha precisa de pelo menos 8 caracteres.</div>
+          <p class="aviso-conta" id="ja-existe" hidden>Já existe uma conta com este e-mail. <a id="ja-existe-link" href="https://painelchave.com.br/?entrar=1">Entrar no painel</a></p>
+        </div>
+        <button type="button" class="link-op" id="add-zap">+ Adicionar WhatsApp (opcional)</button>
+        <div class="campo" id="c-zap" hidden>
+          <label for="zap">WhatsApp <span class="op">(opcional)</span></label>
+          <input id="zap" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="(31) 99999-9999">
+          <small>Só para te ajudar a colocar a primeira casa, se você quiser. Nada de propaganda.</small>
+          <div class="erro-msg">Confira o número com DDD.</div>
+        </div>
+        <button class="btn" type="submit" id="b1"><span class="giro"></span>Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="sob-btn" id="sob-b1">Falta só o cartão. Nada é cobrado hoje.</p>
+      </form>
+
+      <!-- PASSO 2: cartão, com a área reforçada -->
+      <form id="f2" novalidate hidden>
+        <h2>Cartão para depois do teste</h2>
+        <p class="h2-sub">Nada é cobrado hoje. O cartão só é usado em <b id="h-cobra">—</b>, se você não cancelar.</p>
+        <div class="conta-linha"><span>Conta: <b id="c-mostra">—</b></span><button type="button" id="alterar">Alterar</button></div>
+        <div class="cofre">
+          <div class="cofre-topo">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Cartão de crédito</b>
+            <div class="bandeiras" id="bandeiras" aria-label="Bandeiras aceitas"><span data-b="visa">Visa</span><span data-b="master">Master</span><span data-b="elo">Elo</span><span data-b="amex">Amex</span><span data-b="hiper">Hiper</span></div>
+          </div>
+          <p class="cofre-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Criptografado e processado pelo Mercado Pago. O número do cartão não fica com a Chave.</span></p>
+          <div id="brick" hidden><div class="carregando">Carregando o formulário seguro do Mercado Pago…</div></div>
+          <div id="demo" hidden>
+            <div class="campo" id="c-num"><label for="d-num">Número do cartão</label><input id="d-num" name="cc-number" inputmode="numeric" autocomplete="cc-number" enterkeyhint="next" placeholder="0000 0000 0000 0000"><div class="erro-msg">Confira o número do cartão.</div></div>
+            <div class="duas">
+              <div class="campo" id="c-val"><label for="d-val">Validade</label><input id="d-val" name="cc-exp" inputmode="numeric" autocomplete="cc-exp" enterkeyhint="next" placeholder="MM/AA"><div class="erro-msg">Confira mês e ano.</div></div>
+              <div class="campo" id="c-cvv"><label for="d-cvv">Código de segurança</label><input id="d-cvv" name="cc-csc" inputmode="numeric" autocomplete="cc-csc" enterkeyhint="next" placeholder="3 números atrás"><div class="erro-msg">São os 3 números atrás do cartão.</div></div>
+            </div>
+            <div class="campo" id="c-tit"><label for="d-tit">Nome impresso no cartão</label><input id="d-tit" name="cc-name" autocomplete="cc-name" autocapitalize="characters" enterkeyhint="next"><div class="erro-msg">Escreva o nome como está no cartão.</div></div>
+            <div class="campo" id="c-cpf"><label for="d-cpf">CPF do titular do cartão</label><input id="d-cpf" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="000.000.000-00"><small>O Mercado Pago pede o CPF para confirmar que o cartão é seu.</small><div class="erro-msg">Este CPF não confere. Confira os números.</div></div>
+            <div class="demo-dica">Prévia no computador. Cartão de teste: <b>5031 4332 1540 6351</b>, validade <b>11/30</b>, código <b>123</b>, CPF <b>123.456.789-09</b>. No nome: <b>APRO</b> aprova, <b>FUND</b> simula cartão sem limite. Nada é cobrado.</div>
+          </div>
+        </div>
+        <div class="recusa" id="recusa" role="alert">
+          <p id="recusa-txt"></p>
+          <div class="acoes"><button type="button" id="outro-cartao">Tentar outro cartão</button><a id="recusa-zap" href="#" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Falar no WhatsApp</a></div>
+        </div>
+        <button class="btn" type="submit" id="b2" style="margin-top:20px"><span class="giro"></span><span id="b2-txt">Começar meus 15 dias grátis</span></button>
+        <p class="sob-btn" id="sob-b2">Hoje: R$ 0,00. Cancele quando quiser.</p>
+        <div class="confianca">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento pelo Mercado Pago</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Cancela quando quiser, sem multa</span>
+        </div>
+        <p class="termos-txt">Ao começar, você aceita os <button type="button" id="ver-termos">termos</button> e autoriza a cobrança mensal de <span class="v-plano">R$ 49,90</span> depois dos 15 dias grátis.</p>
+        <div class="termos-box" id="termos-box">
+          <ul>
+            <li>Os 15 dias grátis valem para quem começar até 31/12, no plano que você escolheu (<span class="n-plano">1 casa</span>).</li>
+            <li>Se você não cancelar, o cartão é cobrado em <span class="v-plano">R$ 49,90</span> no 16º dia e depois a cada mês, no mesmo dia.</li>
+            <li>Você cancela pelo app do Mercado Pago ou pelo WhatsApp, sem multa nem fidelidade. O painel segue liberado até o fim do período já pago.</li>
+            <li>Depois da primeira cobrança, você ainda pode desistir em até 7 dias e receber o dinheiro de volta (Código de Defesa do Consumidor, art. 49).</li>
+            <li>Texto completo: <a href="https://painelchave.com.br/termos.html" target="_blank" rel="noopener">termos e condições</a>.</li>
+          </ul>
+        </div>
+      </form>
+
+      <div class="duvidas" id="duvidas">
+        <h3>Dúvidas comuns</h3>
+        <details><summary>E se eu esquecer de cancelar?</summary><p>Se a primeira mensalidade for cobrada e você não quiser seguir, ainda dá para desistir em até 7 dias e receber o dinheiro de volta. É só chamar no WhatsApp.</p></details>
+        <details><summary>Por que pedem o cartão se é grátis?</summary><p>Para o painel seguir funcionando sem interrupção depois do teste, sem você ter que voltar aqui. Hoje não é cobrado nada, e o cartão fica com o Mercado Pago, não com a Chave.</p></details>
+        <details><summary>Como eu cancelo?</summary><p>Pelo app do Mercado Pago, em Assinaturas, ou mandando uma mensagem no WhatsApp (31) 2181-0827. Sem ligação, sem multa e sem fidelidade.</p></details>
+        <details><summary>Vou precisar da senha do Airbnb ou do Booking?</summary><p>Não. O Chave usa só o link do calendário que o Airbnb e o Booking oferecem, que serve só para ler as datas.</p></details>
+        <details><summary>E se eu esquecer a senha?</summary><p>Ao criar a conta você recebe uma chave de recuperação. Guarde-a: com ela você escolhe uma senha nova sem perder nada. A senha cifra os seus dados, por isso nem a Chave consegue abri-los.</p></details>
+        <details><summary>E se eu tiver mais casas depois?</summary><p>Você troca de plano no próprio painel, em Ajustes, ou pelo WhatsApp (31) 2181-0827. O novo valor vale a partir da cobrança seguinte. Os planos: 1 casa R$ 49,90, 2 a 5 R$ 79,90, 6 a 10 R$ 109,90 e mais de 10 R$ 119,90 por mês.</p></details>
+      </div>
+    </div>
+
+    <div class="pronto" id="pronto">
+      <div class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2>Sua conta está pronta.</h2>
+      <p>Os 15 dias grátis começaram agora.</p>
+      <div class="ficha">
+        <div><span>Conta</span><b id="p-email">—</b></div>
+        <div><span>Grátis até</span><b id="p-ate">—</b></div>
+        <div><span>1ª mensalidade</span><b id="p-cobra">—</b></div>
+        
+      </div>
+      <div class="chave-rec">
+        <b>Guarde a sua chave de recuperação</b>
+        <p>Se esquecer a senha, é com ela que você entra de novo sem perder nada. Ninguém mais tem esta chave, nem a Chave.</p>
+        <code id="p-rk">—</code>
+        <div class="chave-acoes"><button type="button" id="copiar-rk">Copiar a chave</button><a id="zap-rk" href="#" target="_blank" rel="noopener">Mandar para o meu WhatsApp</a></div>
+      </div>
+      <a class="btn" href="https://painelchave.com.br/?entrar=1" id="abrir">Abrir meu painel</a>
+      <p class="sob-btn">No painel, entre com o seu e-mail e a senha que você acabou de criar.</p>
+      <div class="proximos">
+        <div><i>1</i>Cole o link do calendário do Airbnb e veja suas reservas aparecerem.</div>
+        <div><i>2</i>Faça o mesmo com o Booking, se usar.</div>
+        <div><i>3</i>Precisa de ajuda? <a href="#" id="pronto-zap">Chame no WhatsApp</a> que a gente coloca com você.</div>
+      </div>
+      <p class="obs" id="p-obs"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const ZAP = '553121810827';
+const dataBR = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const diaLongo = d => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+const addDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const CARTOES_TESTE = ['5031433215406351', '4235647728025682', '375365153556885', '5067766783888311'];
+
+/* ---------- medição: sessão, origem do anúncio, dispositivo ---------- */
+const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
+const sessao = ss('ck:s') || (ss('ck:s', (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2))), ss('ck:s'));
+const q = new URLSearchParams(location.search), origem = JSON.parse(ss('ck:o') || '{}');
+['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ref'].forEach(k => { if (q.get(k)) origem[k] = q.get(k); });
+ss('ck:o', JSON.stringify(origem));
+const ua = navigator.userAgent, app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /musical_ly|TikTok/i.test(ua) ? 'tiktok' : 'navegador';
+const disp = matchMedia('(pointer:coarse)').matches ? 'celular' : 'computador';
+const feitas = new Set();
+function evento(etapa, extra = {}, umaVez = true) {
+  if (umaVez && feitas.has(etapa)) return; feitas.add(etapa);
+  const b = JSON.stringify({ sessao, etapa, disp, app, origem, ...extra });
+  if (!NO_AR) console.log('[funil]', b); // na landing não há servidor de funil: o Meta mede pelo Pixel
+}
+// Pixel só no domínio de verdade, para o teste local não sujar os dados do Meta
+const NO_AR = /(^|\.)(chavetemporada|painelchave)\.com\.br$/.test(location.hostname);
+const px = (...a) => { if (NO_AR && window.fbq) fbq(...a); };
+if (NO_AR) { !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1867295224519431'); fbq('track', 'PageView'); }
+evento('abriu'); // o InitiateCheckout já sai no clique do Começar grátis da landing (lp.js): aqui contaria duas vezes
+addEventListener('load', () => { const n = performance.getEntriesByType('navigation')[0]; evento('carregou', { ms: n ? n.domInteractive : performance.now() }); });
+addEventListener('error', e => evento('erro_tecnico', { detalhe: String(e.message || e.type) }, false));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !feitas.has('assinou')) evento('saiu', { detalhe: passo === 1 ? 'conta' : 'cartao' }, false); });
+
+let passo = 1, CFG = null, brick = null, brickPronto = false; // antes de tudo: o plano que vem no link já mexe no cartão
+/* ---------- planos: a pessoa diz quantas casas tem e o preço segue ---------- */
+const PLANOS = { c1: { nome: '1 casa', valor: 49.9 }, c5: { nome: '2 a 5 casas', valor: 79.9 }, c10: { nome: '6 a 10 casas', valor: 109.9 }, c99: { nome: 'Mais de 10 casas', valor: 119.9 } }; // os mesmos do servidor (PLANOS_CASAS)
+const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+let PLANO = null;
+function escolher(id, registrar) {
+  PLANO = PLANOS[id] ? id : null; if (!PLANO) return;
+  const p = PLANOS[PLANO], v = reais(p.valor);
+  const r = document.querySelector(`input[name=plano][value=${PLANO}]`); if (r) r.checked = true;
+  estado('c-plano', true);
+  $('r-valor').textContent = v + '/mês';
+  $('t-cobra-txt').textContent = `Primeira mensalidade de ${v} (${p.nome.toLowerCase()}). Depois, uma vez por mês, no mesmo dia.`;
+  $('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: ${v}. Cancele antes, se não quiser seguir.`;
+  document.querySelectorAll('.v-plano').forEach(e => e.textContent = v);
+  document.querySelectorAll('.n-plano').forEach(e => e.textContent = p.nome.toLowerCase());
+  if (brick && brick.update) brick.update({ amount: p.valor }).catch?.(() => {});
+  if (registrar) evento('plano_ok', { detalhe: PLANO }, false);
+}
+document.querySelectorAll('input[name=plano]').forEach(i => i.addEventListener('change', () => escolher(i.value, true)));
+
+/* ---------- datas: o custo total e quando ele acontece, sem surpresa ---------- */
+const hoje = new Date(), cobra = addDias(hoje, 15), aviso = addDias(hoje, 13);
+$('t-aviso').textContent = 'Dia ' + dataBR(aviso);
+$('t-cobra').textContent = 'Dia ' + dataBR(cobra);
+$('r-depois').textContent = 'A partir de ' + dataBR(cobra);
+$('h-cobra').textContent = diaLongo(cobra);
+$('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: o valor do seu plano. Cancele antes, se não quiser seguir.`;
+{ const q = new URLSearchParams(location.search).get('plano'); if (q) escolher(q, false); }
+$('abre-resumo').onclick = e => { const a = $('resumo').classList.toggle('aberto'); e.target.setAttribute('aria-expanded', a); e.target.textContent = a ? 'Esconder' : 'Como funciona a cobrança'; };
+$('ver-termos').onclick = () => { const b = $('termos-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; evento('abriu_termos'); };
+document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => d.open && evento('abriu_duvida', { detalhe: d.querySelector('summary').textContent }, false)));
+const zapLink = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+
+/* ---------- validação: ao sair do campo, mensagem que diz como corrigir ---------- */
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+const sugestao = v => { const m = v.trim().toLowerCase().match(/@(gmial|gmai|gmal|gnail|gmail\.co|hotmal|hotmial|hotmail\.co|outlok|yaho)(\.com)?(\.br)?$/); if (!m) return ''; const fix = { gmial: 'gmail.com', gmai: 'gmail.com', gmal: 'gmail.com', gnail: 'gmail.com', 'gmail.co': 'gmail.com', hotmal: 'hotmail.com', hotmial: 'hotmail.com', 'hotmail.co': 'hotmail.com', outlok: 'outlook.com', yaho: 'yahoo.com.br' }[m[1]]; return v.trim().replace(/@.*$/, '@' + fix); };
+function estado(id, ok, msg) { const c = $(id); c.classList.toggle('tem-erro', ok === false); c.classList.toggle('certo', ok === true); if (msg) c.querySelector('.erro-msg').textContent = msg; return ok !== false; }
+$('email').addEventListener('blur', e => { const v = e.target.value; if (!v) return estado('c-email', null); const s = sugestao(v); if (s) { estado('c-email', false, `Você quis dizer ${s}?`); return; } if (estado('c-email', emailOk(v), 'Confira o e-mail. Exemplo: maria@gmail.com')) evento('email_ok'); });
+$('email').addEventListener('input', () => $('c-email').classList.contains('tem-erro') && emailOk($('email').value) && !sugestao($('email').value) && estado('c-email', true));
+$('c-email').querySelector('.erro-msg').addEventListener('click', () => { const s = sugestao($('email').value); if (s) { $('email').value = s; estado('c-email', true); evento('email_ok'); } });
+$('senha').addEventListener('blur', e => { if (!e.target.value) return estado('c-senha', null); if (estado('c-senha', e.target.value.length >= 8)) evento('senha_ok'); });
+$('senha').addEventListener('input', e => { if ($('c-senha').classList.contains('tem-erro') && e.target.value.length >= 8) estado('c-senha', true); });
+$('ver-senha').onclick = () => { const i = $('senha'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; $('ver-senha').textContent = v ? 'Esconder' : 'Mostrar'; $('ver-senha').setAttribute('aria-label', v ? 'Esconder senha' : 'Mostrar senha'); };
+$('add-zap').onclick = () => { $('c-zap').hidden = false; $('add-zap').hidden = true; $('zap').focus(); };
+$('zap').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11); e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; });
+
+
+/* ---------- a conta do painel, criada aqui mesmo ----------
+   É a mesma conta do painelchave.com.br: o mesmo cálculo da senha, a mesma cifra e o mesmo servidor. A senha não sai deste
+   aparelho: dela sai um segredo que confere a conta no servidor e cifra os dados. Mudou algo em mestreDe, chavesDeEmail,
+   cifrar ou chaveDoRec no painel.js? Mude aqui também, senão a conta criada aqui não abre no painel. */
+const SERVIDOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://painel-servidor.jgg190310.workers.dev';
+const PAINEL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8802/' : 'https://painelchave.com.br/';
+const TERMOS_V = '2026-12-19a'; // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita esta
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
+const b64url = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const sorteio = n => crypto.getRandomValues(new Uint8Array(n));
+const dig = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const aparelho = b64url(sorteio(18));
+async function mestreDe(email, senha) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('painel:senha:' + email), iterations: 310000 }, base, 256)));
+}
+async function chavesDeEmail(email, mestre) {
+  const id = [...(await dig('painel:conta:' + email))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+  return { id, auth: b64url(await dig('painel:auth:' + mestre)), chave: await crypto.subtle.importKey('raw', await dig('painel:chave:' + mestre), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+}
+const passaPor = (bytes, fluxo) => new Response(new Blob([bytes]).stream().pipeThrough(fluxo)).arrayBuffer().then(b => new Uint8Array(b));
+async function cifrar(txt, chave) {
+  let bytes = new TextEncoder().encode(txt), tipo = 'p1';
+  if (typeof CompressionStream === 'function') { try { bytes = await passaPor(bytes, new CompressionStream('gzip')); tipo = 'g1'; } catch (e) { /* vai sem comprimir */ } }
+  const iv = sorteio(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, chave, bytes));
+  return `${tipo}.${b64(iv)}.${b64(ct)}`;
+}
+async function chaveDoRec(email, rk) { return crypto.subtle.importKey('raw', await dig(`painel:rec:${email}:${rk}`), 'AES-GCM', false, ['encrypt', 'decrypt']); }
+async function api(caminho, { metodo = 'GET', auth, corpo, aceitar = [] } = {}) {
+  const h = {};
+  if (auth) { h['x-cofre-auth'] = auth; h['x-cofre-aparelho'] = aparelho; }
+  if (corpo) h['content-type'] = 'application/json';
+  let r;
+  try { r = await fetch(SERVIDOR + caminho, { method: metodo, headers: h, body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' }); }
+  catch (e) { throw new Error('Sem conexão com o servidor agora. Confira a internet e tente de novo.'); }
+  let d = {}; try { d = await r.json(); } catch (e) { /* sem corpo */ }
+  if (r.ok || aceitar.includes(r.status)) return { ...d, status: r.status };
+  throw Object.assign(new Error(d.erro || 'O servidor não respondeu direito. Tente de novo em instantes.'), { status: r.status });
+}
+const SENHAS_FRACAS = ['12345678', '123456789', '1234567890', '87654321', '11111111', '00000000', 'password', 'senha123', 'senha1234', 'qwertyui', 'abcdefgh', 'abc12345', '12341234', 'brasil123'];
+function senhaRuim(senha, email) {
+  if (senha.length < 8) return 'Falta pouco: a senha precisa de pelo menos 8 caracteres.';
+  if (/^\d+$/.test(senha)) return 'Use também letras na senha, não só números.';
+  if (SENHAS_FRACAS.includes(senha.toLowerCase()) || senha.toLowerCase() === email.split('@')[0]) return 'Essa senha é fácil demais de adivinhar. Escolha outra.';
+  return '';
+}
+// os dados de um painel novo: o resto (mensagens prontas, checklists, taxas) o painel completa ao abrir
+const painelNovo = pid => ({ v: 2, exemplo: false, perfil: { nome: '', tema: 'sistema', meta: 0, pix: '', ia: true }, imoveis: [], reservas: [], tarefas: [], despesas: [], contas: [], epocas: [], hospedes: {}, casas: [], leiloes: [], cv: null, pid });
+let CONTA = null; // { email, id, auth, chave, versao, dados, rk }
+async function criarConta(email, senha) {
+  if (CONTA && CONTA.email === email) return CONTA; // voltou do cartão para o passo 1: a conta já existe
+  const mestre = await mestreDe(email, senha), k = await chavesDeEmail(email, mestre);
+  const dados = painelNovo([...sorteio(5)].map(x => B32[x & 31]).join('').slice(0, 8).padEnd(8, '0'));
+  const r = await api(`/cofre/${k.id}`, { metodo: 'PUT', auth: k.auth, corpo: { base: 0, dados: await cifrar(JSON.stringify(dados), k.chave) }, aceitar: [403, 409, 429] });
+  if (r.status === 403 || r.status === 409) throw Object.assign(new Error('ja'), { ja: true });
+  if (r.status === 429) throw new Error('Muitas tentativas com este e-mail agora. Espere alguns minutos.');
+  let rk = '';
+  try { rk = Array.from(sorteio(20), x => B32[x & 31]).join(''); await api(`/cofre/${k.id}/rec`, { metodo: 'PUT', auth: k.auth, corpo: { rec: await cifrar(mestre, await chaveDoRec(email, rk)), recK: await cifrar(rk, k.chave) } }); }
+  catch (e) { rk = ''; } // sem a chave agora: o painel pede para criar depois
+  return (CONTA = { email, ...k, versao: r.versao, dados, rk });
+}
+// depois do cartão: a liberação e a assinatura vão para dentro da conta, e o painel abre liberado em qualquer aparelho
+async function gravarLiberacao(extra) {
+  const dados = { ...CONTA.dados, ...extra };
+  for (let i = 0; i < 3; i++) {
+    const r = await api(`/cofre/${CONTA.id}`, { metodo: 'PUT', auth: CONTA.auth, corpo: { base: CONTA.versao, dados: await cifrar(JSON.stringify(dados), CONTA.chave) }, aceitar: [409] }).catch(e => ({ status: 0 }));
+    if (r.status === 200 || r.versao) { CONTA.versao = r.versao; CONTA.dados = dados; return true; }
+    if (r.status === 409 && r.versao) CONTA.versao = r.versao;
+    await new Promise(ok => setTimeout(ok, 800 * (i + 1)));
+  }
+  return false;
+}
+
+/* ---------- passo 1 → passo 2 ---------- */
+function irPasso(n) {
+  passo = n; $('f1').hidden = n !== 1; $('f2').hidden = n !== 2;
+  $('pp1').className = n === 1 ? 'at' : 'ok'; $('pp2').className = n === 2 ? 'at' : '';
+  if (n === 2) { $('c-mostra').textContent = $('email').value.trim().toLowerCase(); evento('cartao_visto'); montarCartao(); const alvo = $('f2'); alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { const f = CFG && CFG.modo === 'teste' ? null : $('d-num'); f && f.focus({ preventScroll: true }); }, 350); }
+  else { evento('voltou_conta', {}, false); $('email').focus(); }
+}
+$('alterar').onclick = () => { if (CONTA) { $('email').readOnly = true; $('c-senha').hidden = true; } irPasso(1); };
+$('f1').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const e = $('email').value.trim().toLowerCase(), sn = $('senha').value, z = $('zap').value.replace(/\D/g, '');
+  const sug = sugestao(e), ruim = senhaRuim(sn, e);
+  $('ja-existe').hidden = true;
+  let ok = estado('c-plano', !!PLANO);
+  ok = estado('c-email', emailOk(e) && !sug, sug ? `Você quis dizer ${sug}?` : 'Confira o e-mail. Exemplo: maria@gmail.com') && ok;
+  if (!CONTA) ok = estado('c-senha', !ruim, ruim || undefined) && ok;
+  if (!$('c-zap').hidden && z) ok = estado('c-zap', z.length >= 10) && ok;
+  if (!ok) { const c = document.querySelector('#f1 .tem-erro'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus({ preventScroll: true }); return; }
+  const b = $('b1'); b.disabled = true; b.classList.add('ocupado'); $('sob-b1').textContent = 'Criando a sua conta…';
+  try { await criarConta(e, sn); }
+  catch (er) {
+    b.disabled = false; b.classList.remove('ocupado'); $('sob-b1').textContent = 'Falta só o cartão. Nada é cobrado hoje.';
+    if (er.ja) { $('ja-existe-link').href = PAINEL + '?entrar=1&email=' + encodeURIComponent(e); $('ja-existe').hidden = false; estado('c-email', false, 'Este e-mail já tem conta.'); evento('ja_tinha_conta', {}, false); return; }
+    return estado('c-senha', false, er.message);
+  }
+  b.disabled = false; b.classList.remove('ocupado'); $('sob-b1').textContent = 'Falta só o cartão. Nada é cobrado hoje.';
+  $('senha').value = ''; // a senha já virou o segredo da conta: não fica na página
+  evento('conta_ok'); px('track', 'Lead');
+  if (CFG && CFG.modo === 'fechado') { location.href = PAINEL + '?entrar=1&email=' + encodeURIComponent(e) + (PLANO ? '&plano=' + PLANO : ''); return; } // sem o cartão por aqui: termina no painel
+  irPasso(2);
+});
+
+/* ---------- cartão: formulário do Mercado Pago (teste) ou simulado (demonstração) ---------- */
+function bandeira(num) { const n = num.replace(/\D/g, ''); if (/^4/.test(n)) return 'visa'; if (/^(5[1-5]|2[2-7])/.test(n)) return 'master'; if (/^3[47]/.test(n)) return 'amex'; if (/^(606282|3841)/.test(n)) return 'hiper'; if (/^(4011|4312|4389|4514|4576|5041|5066|5067|509|6277|6362|6363|650|6516|6550)/.test(n)) return 'elo'; return ''; }
+const luhn = n => { let s = 0, d = false; for (let i = n.length - 1; i >= 0; i--) { let x = +n[i]; if (d) { x *= 2; if (x > 9) x -= 9; } s += x; d = !d; } return n.length >= 13 && s % 10 === 0; };
+const cpfOk = c => { c = c.replace(/\D/g, ''); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false; const dv = k => { let s = 0; for (let i = 0; i < k; i++) s += +c[i] * (k + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; }; return dv(9) === +c[9] && dv(10) === +c[10]; };
+const validadeOk = v => { const m = v.match(/^(\d{2})\/(\d{2})$/); if (!m || +m[1] < 1 || +m[1] > 12) return false; const fim = new Date(2000 + +m[2], +m[1], 0, 23, 59); return fim >= new Date(); };
+$('d-num').addEventListener('input', e => { const b = bandeira(e.target.value), max = b === 'amex' ? 15 : 16; const d = e.target.value.replace(/\D/g, '').slice(0, max); e.target.value = b === 'amex' ? d.replace(/^(\d{4})(\d{0,6})(\d{0,5}).*/, (m, a, c, f) => [a, c, f].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '); document.querySelectorAll('#bandeiras span').forEach(s => s.classList.toggle('sel', s.dataset.b === b)); if (d.length === max && luhn(d)) $('d-val').focus(); });
+$('d-num').addEventListener('blur', e => { const d = e.target.value.replace(/\D/g, ''); if (!d) return estado('c-num', null); if (!luhn(d)) return estado('c-num', false, d.length < 13 ? 'O número está incompleto.' : 'Este número não confere. Confira os dígitos.'); estado('c-num', CARTOES_TESTE.includes(d), 'Na demonstração, use o cartão de teste abaixo.'); });
+$('d-val').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; if (d.length === 4 && validadeOk(e.target.value)) $('d-cvv').focus(); });
+$('d-val').addEventListener('blur', e => { if (!e.target.value) return estado('c-val', null); estado('c-val', validadeOk(e.target.value), /^\d{2}\/\d{2}$/.test(e.target.value) ? 'Este cartão está vencido ou o mês não existe.' : 'Use mês e ano: 11/30.'); });
+$('d-cvv').addEventListener('input', e => { const n = bandeira($('d-num').value) === 'amex' ? 4 : 3; e.target.value = e.target.value.replace(/\D/g, '').slice(0, n); if (e.target.value.length === n) $('d-tit').focus(); });
+$('d-cvv').addEventListener('blur', e => { if (!e.target.value) return estado('c-cvv', null); const n = bandeira($('d-num').value) === 'amex' ? 4 : 3; estado('c-cvv', e.target.value.length === n, `São os ${n} números ${n === 4 ? 'na frente' : 'atrás'} do cartão.`); });
+$('d-tit').addEventListener('blur', e => { if (!e.target.value) return estado('c-tit', null); estado('c-tit', e.target.value.trim().length >= 2); });
+$('d-cpf').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2'); if (d.length === 11) estado('c-cpf', cpfOk(d)); });
+$('d-cpf').addEventListener('blur', e => { if (!e.target.value) return estado('c-cpf', null); estado('c-cpf', cpfOk(e.target.value)); });
+
+function carregarSDK() { if (carregarSDK.p) return carregarSDK.p; return (carregarSDK.p = new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'https://sdk.mercadopago.com/js/v2'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); })); }
+async function montarCartao() {
+  if (!CFG || CFG.modo !== 'teste') { $('demo').hidden = false; return; }
+  $('brick').hidden = false; if (brick) return;
+  try {
+    await carregarSDK();
+    const mp = new MercadoPago(CFG.publicKey, { locale: 'pt-BR' });
+    $('brick').innerHTML = '';
+    brick = await mp.bricks().create('cardPayment', 'brick', {
+      initialization: { amount: PLANOS[PLANO].valor, payer: { email: $('email').value.trim().toLowerCase() } },
+      customization: {
+        paymentMethods: { maxInstallments: 1, minInstallments: 1, types: { excluded: ['debit_card', 'prepaid_card'] } },
+        visual: { hidePaymentButton: true, hideFormTitle: true, style: { theme: 'dark', customVariables: { baseColor: '#F5C96B', formBackgroundColor: '#121210', inputBackgroundColor: '#0B0B0A', borderRadiusMedium: '12px', borderRadiusLarge: '14px', fontSizeMedium: '16px', errorColor: '#ff9b93', successColor: '#00B894' } } }
+      },
+      callbacks: { onReady: () => { brickPronto = true; }, onSubmit: () => Promise.resolve(), onBinChange: b => evento('cartao_pronto'), onError: e => { evento('erro_tecnico', { detalhe: 'brick ' + (e && e.type) }, false); if (e && e.type === 'critical') recusa('O formulário do cartão não carregou. Recarregue a página. Seus dados da conta continuam aqui.'); } }
+    });
+  } catch (e) { evento('erro_tecnico', { detalhe: 'sdk' }, false); $('brick').innerHTML = '<div class="carregando">Não consegui abrir o formulário seguro do Mercado Pago. Confira a internet e recarregue a página.</div>'; }
+}
+
+function recusa(t) { $('recusa-txt').textContent = t; $('recusa').style.display = 'block'; $('recusa-zap').href = zapLink(`Oi! Tentei começar os 15 dias grátis do Chave com o e-mail ${$('email').value.trim()} e o cartão não passou. Pode me ajudar?`); $('recusa').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+$('outro-cartao').onclick = () => { $('recusa').style.display = 'none'; if (CFG.modo === 'teste') { brick && brick.unmount && brick.unmount(); brick = null; $('brick').innerHTML = '<div class="carregando">Carregando…</div>'; montarCartao(); } else { ['d-num', 'd-val', 'd-cvv'].forEach(i => { $(i).value = ''; }); ['c-num', 'c-val', 'c-cvv'].forEach(c => estado(c, null)); $('d-num').focus(); } };
+function ocupado(s) { const b = $('b2'); b.disabled = s; b.classList.toggle('ocupado', s); $('b2-txt').textContent = s ? 'Liberando seu painel…' : 'Começar meus 15 dias grátis'; }
+
+$('f2').addEventListener('submit', async ev => {
+  ev.preventDefault(); $('recusa').style.display = 'none';
+  const email = $('email').value.trim().toLowerCase();
+  const corpo = { sessao, email, whatsapp: $('zap').value.replace(/\D/g, ''), origem, plano: PLANO }; // a senha não vai para o servidor
+  if (CFG.modo === 'teste') {
+    if (!brick) return recusa('O formulário do cartão ainda está carregando. Espere um instante.');
+    ocupado(true);
+    try { const d = await brick.getFormData(); if (!d || !d.token) throw 0; corpo.card_token_id = d.token; }
+    catch { ocupado(false); return; } // o próprio formulário do Mercado Pago marca o campo com erro
+  } else {
+    const num = $('d-num').value.replace(/\D/g, '');
+    let ok = estado('c-num', luhn(num) && CARTOES_TESTE.includes(num), !luhn(num) ? 'Confira o número do cartão.' : 'Na demonstração, use o cartão de teste abaixo.');
+    ok = estado('c-val', validadeOk($('d-val').value)) && ok;
+    const n = bandeira(num) === 'amex' ? 4 : 3; ok = estado('c-cvv', $('d-cvv').value.length === n) && ok;
+    ok = estado('c-tit', $('d-tit').value.trim().length >= 2) && ok;
+    ok = estado('c-cpf', cpfOk($('d-cpf').value)) && ok;
+    if (!ok) { document.querySelector('#f2 .tem-erro input').focus(); return; }
+    evento('cartao_pronto');
+    corpo.demo_titular = $('d-tit').value.trim(); // o número do cartão nunca sai do navegador
+    ocupado(true);
+  }
+  evento('enviou', {}, false); px('track', 'AddPaymentInfo');
+  if (!CONTA) { ocupado(false); return irPasso(1); }
+  let r;
+  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
+  catch (e) { ocupado(false); return recusa('Sem conexão agora. Nada foi cobrado. Confira a internet e toque de novo.'); }
+  if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
+  const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });
+  evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6 });
+  $('fluxo').hidden = true; $('pronto').style.display = 'block'; document.body.classList.add('assinado');
+  const ate = new Date(r.ate + 'T12:00:00'), pc = r.dias > 0 ? ate : new Date();
+  $('p-email').textContent = CONTA.email; $('p-ate').textContent = r.dias > 0 ? dataBR(addDias(ate, -1)) : 'sem dias grátis';
+  $('p-cobra').textContent = `${dataBR(pc)} · ${reais(PLANOS[PLANO].valor)}`;
+  $('abrir').href = PAINEL + '?entrar=1&email=' + encodeURIComponent(CONTA.email);
+  if (CONTA.rk) { $('p-rk').textContent = CONTA.rk.match(/.{1,4}/g).join('-'); $('zap-rk').href = 'https://wa.me/?text=' + encodeURIComponent(`Chave de recuperação do meu painel Chave (${CONTA.email}): ${CONTA.rk}`); }
+  else document.querySelector('.chave-rec').hidden = true;
+  $('pronto-zap').href = zapLink(`Oi! Acabei de começar os 15 dias grátis do Chave (${CONTA.email}, plano ${PLANOS[PLANO].nome.toLowerCase()}). Me ajuda a colocar as minhas casas?`);
+  $('p-obs').textContent = salvo ? (CFG.modo === 'demonstracao' ? 'Prévia: o cartão e o Mercado Pago são de mentira. Nada foi cobrado.' : '') : 'A assinatura foi feita, mas a liberação ainda não chegou na sua conta. Se o painel pedir pagamento, chame no WhatsApp que a gente resolve na hora.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+$('copiar-rk').onclick = async () => { try { await navigator.clipboard.writeText(CONTA.rk); $('copiar-rk').textContent = 'Copiada'; } catch (e) { $('copiar-rk').textContent = 'Selecione e copie'; } };
+
+/* ---------- início: o formulário do cartão começa a carregar enquanto a pessoa digita a conta ---------- */
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+fetch(SERVIDOR + '/ping', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})).then(c => {
+  // teste = formulário do Mercado Pago de verdade; demonstracao = cartão de mentira (só no computador); fechado = termina no painel
+  CFG = { modo: c.checkout && c.mpPublica ? 'teste' : LOCAL && c.checkout ? 'demonstracao' : 'fechado', publicKey: c.mpPublica || '' };
+  if (CFG.modo === 'demonstracao') { $('faixa').hidden = false; $('faixa').textContent = 'Prévia no computador · cartão e Mercado Pago de mentira'; }
+  if (CFG.modo === 'teste') carregarSDK().catch(() => {});
+  if (CFG.modo === 'fechado') $('pp2').innerHTML = '<i>2</i>Cartão, no painel';
+});
+})();
+</script>
+</body>
+</html>
