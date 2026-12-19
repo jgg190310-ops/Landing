@@ -316,6 +316,23 @@ html,body{overflow-x:clip}
 @media(max-width:900px){.of-hero{padding:18px 20px!important;border-radius:20px!important}.of-hero>span:last-child{text-align:left}}
 .oferta h2{line-height:.92!important;padding-bottom:.14em}
 .oferta h2 span{line-height:1.02;margin-top:.04em;padding-bottom:.08em}
+.c3d{position:relative;margin:40px auto 0;max-width:1100px;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#e7eef0 0%,#d6e2e5 55%,#c4d3d6 100%);border:1px solid rgba(245,201,107,.25);box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:grab;touch-action:pan-y}
+.c3d:active{cursor:grabbing}.c3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3d-capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}.c3d.pronto .c3d-capa{opacity:0;pointer-events:none}
+.c3d-rot{position:absolute;left:0;top:0;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#1b1a17;font:600 13px/1 var(--f, system-ui);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;transition:opacity .3s;will-change:transform}
+.c3d-selo{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:999px;background:rgba(11,11,11,.72);color:#F4F1EA;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.c3d-nota{text-align:center;color:var(--c2);font-size:14.5px;margin:16px auto 0;max-width:640px}
+@media(max-width:700px){.c3d{aspect-ratio:4/5;border-radius:22px;margin-top:28px}.c3d-rot{font-size:11.5px;padding:5px 10px}}
+.c3d-hero{margin:0;max-width:none;aspect-ratio:1/1;border-radius:32px;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 140px -30px rgba(245,201,107,.25)}
+.c3d-passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:40px auto 0;padding:0}
+.c3d-passos li{display:flex;gap:14px;padding:22px;border:1px solid var(--linha);border-radius:20px;background:rgba(255,255,255,.025)}
+.c3d-passos b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:#111;font-weight:700}
+.c3d-passos strong{display:block;color:var(--clara);font-size:16.5px;margin-bottom:6px}.c3d-passos span{color:var(--c2);font-size:14.5px;line-height:1.5}
+.m3d-bonus{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;max-width:1100px;margin:0 auto;padding:28px;border:1px solid var(--linha);border-radius:28px;background:rgba(255,255,255,.02)}
+.m3d-bonus h3{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 12px;color:var(--clara)}
+.m3d-bonus p{color:var(--c2);font-size:16px;line-height:1.55}
+.c3d-bonus{margin:0!important;aspect-ratio:4/3!important;border-radius:20px!important;box-shadow:none!important}
+@media(max-width:900px){.m3d-bonus{grid-template-columns:1fr;gap:22px;padding:20px}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -517,6 +534,27 @@ fbq('track','PageView');
     </div>
   </div>
 </section>
+
+<section class="sec" id="modelo-3d" style="padding-top:0">
+  <div class="w">
+    <div class="m3d-bonus rv">
+      <div class="m3d-bonus-txt">
+        <span class="kick">E tem mais: de presente</span>
+        <h3>O modelo 3D da sua casa.</h3>
+        <p>Quem assina ganha uma maquete 3D de cada casa do plano, fiel à planta, para mostrar no anúncio e no WhatsApp. Vale R$ 479,90 e chega em até 2 dias úteis depois da 1ª mensalidade.</p>
+      </div>
+      <div class="c3d c3d-bonus" id="casa3d" aria-label="Exemplo de modelo 3D de uma casa de temporada, girando">
+        <canvas></canvas>
+        <img class="c3d-capa" src="/img/casa3d-capa.webp" alt="Modelo 3D de exemplo de uma casa de temporada com piscina" width="1100" height="688" loading="lazy">
+        <span class="c3d-selo">Casa de exemplo</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var h=document.getElementById('casa3d');if(!h)return;var ok=false;function go(){if(ok)return;ok=true;var s=document.createElement('script');s.type='module';s.src='/assets/casa3d.js';document.body.appendChild(s);}
+if(!('IntersectionObserver' in window))return go();new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'600px'}).observe(h);})();
+</script>
 
 <section class="sec" id="preco" style="padding-top:0" data-esconde-barra>
   <div class="w">
