@@ -26,6 +26,11 @@
   document.querySelectorAll('a[href^="https://painelchave.com.br/#exemplo"]').forEach(function(a){
     a.href = 'https://painelchave.com.br/?'+qs.toString()+'#exemplo';
   });
+  /* Começar grátis e os planos: abrem o painel direto no Criar conta (e no plano tocado), levando a origem do anúncio */
+  document.querySelectorAll('a[data-mp]').forEach(function(a){
+    var p = new URLSearchParams(qs); p.set('criar', '1'); if(a.dataset.plano) p.set('plano', a.dataset.plano);
+    a.href = 'https://painelchave.com.br/?'+p.toString();
+  });
 
   /* Eventos para Pixel e GA4 (só contam quando instalados) */
   document.addEventListener('click', function(e){
