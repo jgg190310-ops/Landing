@@ -1,5 +1,5 @@
 // Casa de exemplo em 3D, girando sozinha, para a landing da oferta do modelo 3D (/3d).
-// Casa genérica (não é de cliente), no estilo dos modelos que entregamos. three.js r160 (MIT) em /assets/vendor.
+// Casa genérica de alto padrão (não é de cliente). three.js r160 (MIT) em /assets/vendor.
 import * as THREE from '/assets/vendor/three.module.min.js';
 
 const host = document.getElementById('casa3d');
@@ -12,158 +12,180 @@ function iniciar(host) {
   catch (e) { host.classList.add('sem-3d'); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 300);
-  const alvo = new THREE.Vector3(0, 1.2, 0);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+  const alvo = new THREE.Vector3(0, 1.4, 0);
 
-  scene.add(new THREE.HemisphereLight('#eef5ff', '#6b7a52', 1.2));
-  const sol = new THREE.DirectionalLight('#fff1da', 2.6);
-  sol.position.set(-18, 30, 14); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
-  Object.assign(sol.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 80 });
-  sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.03;
+  // luz de fim de tarde: céu azul claro, sol baixo e quente
+  scene.add(new THREE.HemisphereLight('#dfeeff', '#5f6b47', 1.05));
+  const sol = new THREE.DirectionalLight('#ffd9a8', 3.1);
+  sol.position.set(-26, 22, 16); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 });
+  sol.shadow.bias = -0.0003; sol.shadow.normalBias = 0.025; sol.shadow.radius = 4;
   scene.add(sol);
+  const contra = new THREE.DirectionalLight('#9fc4ff', 0.5); contra.position.set(20, 12, -18); scene.add(contra);
 
-  const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0 });
+  const std = (c, r = 0.85, extra = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...extra });
   const M = {
-    grama: mat('#7fa35a'), terra: mat('#6d5a3e'), parede: mat('#efe7d8'), parede2: mat('#e4d7c1'),
-    telha: mat('#c0603c'), telha2: mat('#a94f31'), vidro: new THREE.MeshStandardMaterial({ color: '#2f4f63', roughness: 0.15, metalness: 0.3 }),
-    madeira: mat('#9a6a43'), deck: mat('#b88a5e'), piso: mat('#d9d3c7'), branco: mat('#fbfaf6'), ferro: mat('#2b2b2b'),
-    agua: new THREE.MeshStandardMaterial({ color: '#3fa7d6', roughness: 0.08, metalness: 0.1, emissive: '#0b4a6b', emissiveIntensity: 0.25 }),
+    grama: std('#86a95f', 0.95), terra: std('#5b4a35'), pedraBorda: std('#a59b8b', 0.9),
+    branco: std('#f4f1ea', 0.7), concreto: std('#cfc8bb', 0.9), pedra: std('#9c907e', 0.95), pedraEsc: std('#6f665a', 0.95),
+    madeira: std('#a8754a', 0.75), madeiraEsc: std('#7a5233', 0.8), deck: std('#b98a5c', 0.8),
+    preto: std('#1f2022', 0.5, { metalness: 0.4 }),
+    vidro: new THREE.MeshStandardMaterial({ color: '#cfe3ea', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22 }),
+    luzDentro: new THREE.MeshStandardMaterial({ color: '#ffe2b0', emissive: '#ffb45a', emissiveIntensity: 1.25, roughness: 1 }),
+    agua: new THREE.MeshStandardMaterial({ color: '#4cc3e6', roughness: 0.05, metalness: 0.15, emissive: '#0f6f93', emissiveIntensity: 0.35 }),
+    azulejo: std('#2c6f86', 0.4),
+    almofada: std('#f3eee3', 0.95), almofada2: std('#d9c7a6', 0.95),
     folha: new THREE.MeshStandardMaterial({ color: '#4f8a3c', roughness: 0.9, flatShading: true }),
-    folha2: new THREE.MeshStandardMaterial({ color: '#3f7a35', roughness: 0.9, flatShading: true }),
-    tronco: mat('#6b4a2f'), pedra: mat('#b9b2a5'), lona: mat('#f2efe7'),
+    folha2: new THREE.MeshStandardMaterial({ color: '#3d7432', roughness: 0.9, flatShading: true }),
+    folha3: new THREE.MeshStandardMaterial({ color: '#6c9c46', roughness: 0.9, flatShading: true }),
+    palma: new THREE.MeshStandardMaterial({ color: '#4f8f3a', roughness: 0.85, flatShading: true, side: THREE.DoubleSide }),
+    tronco: std('#8a6b4a'), lampada: new THREE.MeshStandardMaterial({ color: '#fff3d6', emissive: '#ffc977', emissiveIntensity: 1.6 }),
+    fogo: new THREE.MeshStandardMaterial({ color: '#ffb24a', emissive: '#ff7a1a', emissiveIntensity: 2.2 }),
   };
   const casa = new THREE.Group(); scene.add(casa);
-  const caixa = (w, h, d, m, x, y, z, g = casa) => {
-    const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z);
-    o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
-  };
-  const cil = (r1, r2, h, m, x, y, z, seg = 10, g = casa) => {
-    const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), m); o.position.set(x, y, z);
-    o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
-  };
-  // telhado de duas águas: prisma ao longo de x
-  const telhado = (w, d, h, m, x, y, z, beiral = 0.5) => {
-    const s = new THREE.Shape(); const hd = d / 2 + beiral;
-    s.moveTo(-hd, 0); s.lineTo(hd, 0); s.lineTo(0, h); s.closePath();
-    const geo = new THREE.ExtrudeGeometry(s, { depth: w + beiral * 2, bevelEnabled: false });
-    geo.translate(0, 0, -(w + beiral * 2) / 2);
-    const o = new THREE.Mesh(geo, m); o.rotation.y = Math.PI / 2; o.position.set(x, y, z);
-    o.castShadow = true; o.receiveShadow = true; casa.add(o);
-    caixa(w + beiral * 2, 0.12, d + beiral * 2, M.telha2, x, y - 0.02, z); // beiral
-    return o;
-  };
+  const pos = (o, x, y, z, g = casa, sombra = true) => { o.position.set(x, y, z); o.castShadow = sombra; o.receiveShadow = true; g.add(o); return o; };
+  const caixa = (w, h, d, m, x, y, z, g, sombra) => pos(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m), x, y, z, g, sombra);
+  const cil = (r1, r2, h, m, x, y, z, seg = 12, g, sombra) => pos(new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), m), x, y, z, g, sombra);
 
-  // terreno
-  const chao = new THREE.Mesh(new THREE.CylinderGeometry(17, 17.4, 0.8, 64), M.grama);
-  chao.position.y = -0.4; chao.receiveShadow = true; casa.add(chao);
-  const borda = new THREE.Mesh(new THREE.CylinderGeometry(17.4, 16.6, 1.6, 64), M.terra);
-  borda.position.y = -1.6; casa.add(borda);
+  // terreno: ilha com borda de pedra
+  pos(new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 0.6, 72), M.grama), 0, -0.3, 0);
+  pos(new THREE.Mesh(new THREE.CylinderGeometry(17.6, 16.8, 1.2, 72), M.pedraBorda), 0, -1.2, 0, casa, false);
+  pos(new THREE.Mesh(new THREE.CylinderGeometry(16.8, 14.5, 1.6, 72), M.terra), 0, -2.6, 0, casa, false);
 
-  // casa principal: dois andares
-  const HX = -2.5, HZ = -3.2, W = 10, D = 7, H1 = 3.2;
-  caixa(W, H1, D, M.parede, HX, H1 / 2, HZ);
-  caixa(W, H1, D, M.parede, HX, H1 * 1.5, HZ);
-  caixa(W + 0.3, 0.25, D + 0.3, M.parede2, HX, H1, HZ); // faixa entre andares
-  caixa(W + 0.4, 0.4, D + 0.4, M.pedra, HX, 0.2, HZ); // base
-  telhado(W, D, 2.6, M.telha, HX, H1 * 2 + 0.06, HZ);
-  caixa(0.9, 2, 0.9, M.parede2, HX + 3, H1 * 2 + 2, HZ - 1); // chaminé
-  // janelas e porta (frente = +z)
-  const fz = HZ + D / 2 + 0.03;
-  const janela = (x, y, w = 1.4, h = 1.5, z = fz) => {
-    caixa(w + 0.2, h + 0.2, 0.08, M.branco, x, y, z);
-    caixa(w, h, 0.1, M.vidro, x, y, z + 0.02);
-  };
-  [-4.5, -1.2].forEach(x => janela(HX + x + 2.5, 1.7));
-  caixa(2.4, 2.5, 0.1, M.vidro, HX + 2.6, 1.3, fz + 0.02); caixa(2.6, 2.7, 0.08, M.branco, HX + 2.6, 1.35, fz);
-  [-3, 0, 3].forEach(x => janela(HX + x, H1 + 1.7, 1.6, 1.6));
-  // janelas laterais
-  [-1.5, 1.5].forEach(z => { [1.7, H1 + 1.7].forEach(y => { const j = caixa(0.1, 1.4, 1.3, M.vidro, HX + W / 2 + 0.04, y, HZ + z); j.castShadow = false; }); });
-  // varanda do andar de cima
-  const VZ = fz + 1.1;
-  caixa(W - 1, 0.2, 2.2, M.deck, HX, H1 + 0.1, VZ);
-  for (let i = 0; i <= 18; i++) caixa(0.06, 0.9, 0.06, M.ferro, HX - (W - 1) / 2 + i * (W - 1) / 18, H1 + 0.65, VZ + 1.05);
-  caixa(W - 1, 0.07, 0.1, M.ferro, HX, H1 + 1.1, VZ + 1.05);
-  [-(W - 1) / 2 + 0.2, (W - 1) / 2 - 0.2].forEach(x => cil(0.14, 0.14, H1, M.branco, HX + x, H1 / 2, VZ + 0.9));
-  // telhadinho da varanda de baixo
-  const tv = new THREE.Mesh(new THREE.BoxGeometry(W - 1, 0.14, 2.4), M.telha); tv.position.set(HX, H1 - 0.15, VZ); tv.castShadow = true; casa.add(tv);
+  /* ---------- casa principal (moderna) ---------- */
+  const HX = -2.6, HZ = -3.6;
+  const W1 = 13, D1 = 7.5, H1 = 3.1;
+  caixa(W1 + 0.6, 0.3, D1 + 0.6, M.concreto, HX, 0.15, HZ);                      // base
+  caixa(3, H1, D1, M.pedra, HX - W1 / 2 + 1.5, 0.3 + H1 / 2, HZ);               // bloco de pedra
+  caixa(2.2, H1, D1, M.branco, HX + W1 / 2 - 1.1, 0.3 + H1 / 2, HZ);            // bloco branco
+  caixa(W1 - 5.2, H1, D1 - 0.6, M.luzDentro, HX - 0.4, 0.3 + H1 / 2, HZ - 0.4, casa, false); // interior iluminado
+  const fz = HZ + D1 / 2;
+  caixa(W1 - 5.2, H1, 0.06, M.vidro, HX - 0.4, 0.3 + H1 / 2, fz - 0.1, casa, false);
+  for (let i = 0; i <= 5; i++) caixa(0.07, H1, 0.1, M.preto, HX - 0.4 - (W1 - 5.2) / 2 + i * (W1 - 5.2) / 5, 0.3 + H1 / 2, fz - 0.08);
+  caixa(W1 + 1.6, 0.35, D1 + 2.4, M.branco, HX, 0.3 + H1 + 0.17, HZ + 0.9);   // laje com beiral
+  // andar de cima: caixa revestida de madeira, em balanço
+  const W2 = 9, D2 = 6.2, H2 = 2.9, X2 = HX + 2.2, Y2 = 0.3 + H1 + 0.35, f2 = HZ - 0.4 + D2 / 2;
+  caixa(W2, H2, D2, M.madeira, X2, Y2 + H2 / 2, HZ - 0.4);
+  for (let i = 0; i < 30; i++) caixa(0.08, H2, 0.06, M.madeiraEsc, X2 - W2 / 2 + 0.15 + i * (W2 - 0.3) / 29, Y2 + H2 / 2, f2 + 0.03, casa, false); // ripado
+  caixa(5.2, 1.9, 0.12, M.luzDentro, X2 - 1.2, Y2 + 1.35, f2 + 0.08, casa, false);
+  caixa(5.2, 1.9, 0.06, M.vidro, X2 - 1.2, Y2 + 1.35, f2 + 0.14, casa, false);
+  caixa(5.4, 0.08, 0.12, M.preto, X2 - 1.2, Y2 + 2.33, f2 + 0.12);
+  caixa(0.1, 1.8, 3.6, M.luzDentro, X2 + W2 / 2 + 0.04, Y2 + 1.4, HZ - 0.4, casa, false);
+  caixa(W2 + 1, 0.28, D2 + 1, M.branco, X2, Y2 + H2 + 0.14, HZ - 0.4);         // cobertura
+  // terraço sobre a laje, com guarda-corpo de vidro
+  const TX = HX - 4.2;
+  caixa(4.6, 0.05, 0.05, M.preto, TX, Y2 + 1.05, fz + 1.95);
+  caixa(4.6, 1, 0.04, M.vidro, TX, Y2 + 0.55, fz + 1.95, casa, false);
+  caixa(0.04, 1, 7.2, M.vidro, TX - 2.3, Y2 + 0.55, HZ + 1.3, casa, false);
+  [-1, 0.4].forEach(dx => caixa(0.75, 0.18, 1.6, M.almofada, TX + dx, Y2 + 0.15, fz + 0.4));
+  cil(0.35, 0.28, 0.6, M.concreto, TX + 1.6, Y2 + 0.3, fz + 1.3);
+  pos(new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), M.folha), TX + 1.6, Y2 + 0.95, fz + 1.3);
+  [-W1 / 2 - 0.4, W1 / 2 + 0.4].forEach(dx => caixa(0.16, H1, 0.16, M.preto, HX + dx, 0.3 + H1 / 2, fz + 1.9));
 
-  // deck e piscina
-  const PX = 3.6, PZ = 5.2;
-  caixa(11, 0.25, 7, M.piso, PX - 1.5, 0.12, PZ + 0.3);
-  const agua = caixa(6.4, 0.12, 3, M.agua, PX - 1.3, 0.2, PZ - 0.2); agua.castShadow = false;
-  caixa(6.8, 0.18, 0.2, M.branco, PX - 1.3, 0.28, PZ - 1.8); caixa(6.8, 0.18, 0.2, M.branco, PX - 1.3, 0.28, PZ + 1.4);
-  caixa(0.2, 0.18, 3.4, M.branco, PX - 4.6, 0.28, PZ - 0.2); caixa(0.2, 0.18, 3.4, M.branco, PX + 2, 0.28, PZ - 0.2);
-  // espreguiçadeiras
-  [-3.6, -1.8, 0].forEach(x => {
-    caixa(0.8, 0.12, 1.5, M.lona, PX + x, 0.42, PZ + 2.35);
-    const enc = caixa(0.8, 0.12, 0.7, M.lona, PX + x, 0.62, PZ + 3.15); enc.rotation.x = 0.7;
+  /* ---------- deck e piscina de borda infinita ---------- */
+  const PZ = fz + 5.2;
+  caixa(17, 0.25, 7.2, M.deck, HX + 1, 0.12, PZ - 0.6);
+  for (let i = 0; i < 34; i++) caixa(0.03, 0.02, 7.2, M.madeiraEsc, HX + 1 - 8.5 + i * 0.5, 0.255, PZ - 0.6, casa, false);
+  const PW = 10, PD = 3.4, PX = HX + 2.2;
+  caixa(PW + 0.5, 0.3, PD + 0.5, M.concreto, PX, 0.2, PZ, casa, false);
+  caixa(PW, 0.3, PD, M.azulejo, PX, 0.22, PZ, casa, false);
+  const agua = caixa(PW - 0.05, 0.05, PD - 0.05, M.agua, PX, 0.37, PZ, casa, false);
+  caixa(PW, 0.55, 0.08, M.agua, PX, 0.05, PZ + PD / 2 + 0.28, casa, false);     // lâmina da borda infinita
+  caixa(PW + 0.6, 0.15, 0.6, M.pedraEsc, PX, -0.2, PZ + PD / 2 + 0.55, casa, false);
+  for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.CircleGeometry(0.14, 12), M.lampada); l.rotation.x = -Math.PI / 2; pos(l, PX - 3.6 + i * 2.4, 0.4, PZ - PD / 2 + 0.25, casa, false); }
+  [-4.6, -3.2, -1.8].forEach(dx => {
+    const g = new THREE.Group(); g.position.set(HX + dx - 1.4, 0.25, PZ - PD / 2 - 1.35); casa.add(g);
+    caixa(0.85, 0.22, 1.9, M.madeira, 0, 0.18, 0, g); caixa(0.75, 0.12, 1.3, M.almofada, 0, 0.35, 0.25, g);
+    const enc = caixa(0.75, 0.12, 0.7, M.almofada, 0, 0.6, -0.75, g); enc.rotation.x = 0.85;
   });
-  // guarda-sol
-  cil(0.05, 0.05, 2.2, M.ferro, PX + 2.2, 1.35, PZ + 2.1);
-  const gs = new THREE.Mesh(new THREE.ConeGeometry(1.4, 0.6, 8), M.lona); gs.position.set(PX + 2.2, 2.5, PZ + 2.1); gs.castShadow = true; casa.add(gs);
+  cil(0.04, 0.04, 2.4, M.preto, HX - 6.6, 1.4, PZ - PD / 2 - 1.1, 6);
+  pos(new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.5, 10), M.almofada), HX - 6.6, 2.65, PZ - PD / 2 - 1.1);
 
-  // área gourmet
-  const GX = 8.6, GZ = -1.8;
-  caixa(5, 0.25, 4.4, M.deck, GX, 0.12, GZ);
-  caixa(4.4, 1, 0.8, M.pedra, GX, 0.75, GZ - 1.6); // bancada
-  caixa(1, 2.6, 0.9, M.parede2, GX + 1.8, 1.5, GZ - 1.6); // churrasqueira
-  caixa(0.7, 1, 0.7, M.parede2, GX + 1.8, 3.2, GZ - 1.6);
-  [[-2.2, -2], [2.2, -2], [-2.2, 2], [2.2, 2]].forEach(([x, z]) => cil(0.12, 0.12, 2.8, M.madeira, GX + x, 1.6, GZ + z));
-  telhado(5, 4.4, 1.3, M.telha, GX, 3, GZ, 0.35);
-  caixa(2.2, 0.1, 1.2, M.madeira, GX - 0.4, 0.95, GZ + 0.4); // mesa
-  [-1, 0.2].forEach(x => { caixa(0.4, 0.5, 0.4, M.madeira, GX + x, 0.5, GZ - 0.4); caixa(0.4, 0.5, 0.4, M.madeira, GX + x, 0.5, GZ + 1.2); });
+  /* ---------- pérgola com área gourmet ---------- */
+  const GX = 8.2, GZ = -0.6;
+  caixa(5.6, 0.25, 5, M.concreto, GX, 0.12, GZ);
+  [[-2.5, -2.2], [2.5, -2.2], [-2.5, 2.2], [2.5, 2.2]].forEach(([x, z]) => caixa(0.18, 2.9, 0.18, M.preto, GX + x, 1.7, GZ + z));
+  caixa(5.6, 0.16, 0.16, M.preto, GX, 3.15, GZ - 2.2); caixa(5.6, 0.16, 0.16, M.preto, GX, 3.15, GZ + 2.2);
+  for (let i = 0; i < 13; i++) caixa(0.12, 0.2, 4.8, M.madeira, GX - 2.6 + i * 0.43, 3.32, GZ);
+  caixa(4.4, 0.95, 0.8, M.pedraEsc, GX, 0.72, GZ - 1.7);
+  caixa(4.4, 0.08, 0.85, M.branco, GX, 1.22, GZ - 1.7);
+  caixa(2.4, 0.08, 1.1, M.madeira, GX - 0.3, 1.02, GZ + 0.5); caixa(0.12, 0.8, 0.12, M.preto, GX - 0.3, 0.62, GZ + 0.5);
+  [-1.2, -0.3, 0.6].forEach(dx => [-0.35, 1.35].forEach(dz => caixa(0.42, 0.55, 0.42, M.almofada2, GX + dx, 0.52, GZ + dz)));
+  for (let i = 0; i < 9; i++) pos(new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), M.lampada), GX - 2.4 + i * 0.6, 2.95 - Math.sin(i / 8 * Math.PI) * 0.25, GZ + 2.2, casa, false);
 
-  // caminho até a porta
-  for (let i = 0; i < 6; i++) caixa(1.3, 0.08, 0.8, M.pedra, HX + 2.6 + Math.sin(i) * 0.3, 0.04, fz + 2.6 + i * 1.3);
+  /* ---------- lareira externa com sofá curvo ---------- */
+  const FX = 7.5, FZ = 7.5;
+  pos(new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.12, 40), M.concreto), FX, 0.06, FZ, casa, false);
+  cil(0.6, 0.65, 0.45, M.pedraEsc, FX, 0.33, FZ, 16);
+  pos(new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.6, 7), M.fogo), FX, 0.82, FZ, casa, false);
+  const sofa = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.32, 8, 32, Math.PI * 1.1), M.almofada);
+  sofa.rotation.x = -Math.PI / 2; sofa.rotation.z = Math.PI * 0.95; pos(sofa, FX, 0.38, FZ);
+  const fogoLuz = new THREE.PointLight('#ff9a3c', 6, 6, 2); fogoLuz.position.set(FX, 1.1, FZ); casa.add(fogoLuz);
 
-  // árvores e arbustos
+  /* ---------- paisagismo ---------- */
   const arvore = (x, z, s = 1, m = M.folha) => {
-    cil(0.18 * s, 0.25 * s, 2 * s, M.tronco, x, s, z, 7);
-    const copa = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5 * s, 0), m); copa.position.set(x, 2.7 * s, z); copa.castShadow = true; casa.add(copa);
-    const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 * s, 0), m); c2.position.set(x + 0.6 * s, 3.4 * s, z - 0.3 * s); c2.castShadow = true; casa.add(c2);
+    cil(0.15 * s, 0.22 * s, 2 * s, M.tronco, x, s, z, 7);
+    pos(new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 * s, 1), m), x, 2.6 * s, z);
+    pos(new THREE.Mesh(new THREE.IcosahedronGeometry(1 * s, 1), m), x + 0.7 * s, 3.2 * s, z - 0.4 * s);
   };
-  [[-12, -6, 1.2], [-11, 3, 1], [-8, -11, 1.3], [2, -11.5, 1.1], [11, -9, 1.2], [13, 2, 1], [-13, 9, 0.9], [11.5, 9.5, 1], [-6, 11, 0.8]]
-    .forEach(([x, z, s], i) => arvore(x, z, s, i % 2 ? M.folha2 : M.folha));
-  const arbusto = (x, z, s = 0.6) => { const o = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), M.folha2); o.position.set(x, s * 0.7, z); o.castShadow = true; casa.add(o); };
-  for (let i = 0; i < 7; i++) arbusto(HX - 4.6 + i * 1.55, fz + 0.7 + (i % 2) * 0.15, 0.45);
-  [[-9, 6], [-10, -1], [9, 6.5], [4, -8], [-4, -8.5]].forEach(([x, z]) => arbusto(x, z, 0.7));
+  const palmeira = (x, z, s = 1, inc = 0.2) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.z = inc; g.rotation.y = x * 0.7; casa.add(g);
+    for (let i = 0; i < 8; i++) { const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * s, 0.2 * s, 0.62 * s, 7), M.tronco); seg.position.set(Math.sin(i / 8) * 0.25 * s, (0.3 + i * 0.6) * s, 0); seg.castShadow = true; g.add(seg); }
+    const topo = new THREE.Vector3(Math.sin(1) * 0.25 * s, 5 * s, 0);
+    for (let i = 0; i < 9; i++) {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(0.55 * s, 2.8 * s, 4, 1, true), M.palma);
+      f.geometry.translate(0, 1.4 * s, 0); f.scale.z = 0.12;
+      f.position.copy(topo); f.rotation.set(0, (i / 9) * Math.PI * 2, 1.75 + (i % 3) * 0.18, 'YXZ'); f.castShadow = true; g.add(f);
+    }
+  };
+  [[-13, -5, 1.1, M.folha], [-9.5, -11.5, 1.2, M.folha2], [1, -12.5, 1, M.folha3], [10.5, -9.5, 1.15, M.folha2], [14, 1.5, 0.9, M.folha], [-14, 4, 0.9, M.folha3]]
+    .forEach(([x, z, s, m]) => arvore(x, z, s, m));
+  palmeira(-11.5, 9.5, 1.05, 0.18); palmeira(-12.8, 7, 0.85, -0.12); palmeira(12.5, 5.5, 1, -0.2); palmeira(2.5, 13, 0.9, 0.15);
+  const arbusto = (x, z, s = 0.6, m = M.folha2) => pos(new THREE.Mesh(new THREE.IcosahedronGeometry(s, 1), m), x, s * 0.65, z);
+  for (let i = 0; i < 8; i++) arbusto(HX - 6.6 + i * 1.9, HZ - D1 / 2 - 0.8, 0.55, i % 2 ? M.folha : M.folha2);
+  [[-9, 1], [-9.2, -2], [4.5, -7.6], [-3, -9], [12.5, -4], [5, 9.8], [-6, 12]].forEach(([x, z], i) => arbusto(x, z, 0.7, i % 2 ? M.folha3 : M.folha));
+  for (let i = 0; i < 6; i++) caixa(1, 0.06, 0.7, M.concreto, 3.6 + i * 0.6, 0.03, PZ - 2.4 + i * 0.55, casa, false);
+  [[-8.5, 6], [1.5, 10], [11, 3], [-9, -6]].forEach(([x, z]) => { cil(0.05, 0.05, 1, M.preto, x, 0.5, z, 6); pos(new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), M.lampada), x, 1.05, z, casa, false); });
 
   // rótulos que acompanham a casa girando
   const rotulos = [
-    ['Casa', new THREE.Vector3(HX, H1 * 2 + 3.1, HZ)],
-    ['Varanda', new THREE.Vector3(HX - 2, H1 + 1.4, VZ + 1.2)],
-    ['Piscina', new THREE.Vector3(PX - 1.3, 0.6, PZ - 0.2)],
-    ['Área gourmet', new THREE.Vector3(GX, 4.6, GZ)],
+    ['Suíte com vista', new THREE.Vector3(X2 - 1.2, Y2 + 3.4, HZ)],
+    ['Sala integrada', new THREE.Vector3(HX - 0.4, 2.4, fz)],
+    ['Piscina de borda infinita', new THREE.Vector3(PX, 0.6, PZ)],
+    ['Área gourmet', new THREE.Vector3(GX, 4, GZ)],
+    ['Lareira externa', new THREE.Vector3(FX, 1.4, FZ)],
   ].map(([t, p]) => { const el = document.createElement('span'); el.className = 'c3d-rot'; el.textContent = t; host.appendChild(el); return { el, p }; });
 
   // câmera girando em volta
-  let ang = 0.6, ultimo = performance.now(), visivel = false, arrasto = null;
-  const raio = () => (host.clientWidth < 600 ? 50 : 41);
+  let ang = 0.55, ultimo = performance.now(), visivel = false, arrasto = null, tempo = 0;
+  const raio = () => (host.clientWidth < 600 ? 45 : 43);
   function tamanho() {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   const v = new THREE.Vector3();
   function quadro(t) {
-    const dt = Math.min(0.05, (t - ultimo) / 1000); ultimo = t;
-    if (!arrasto) ang += dt * 0.22;
+    const dt = Math.min(0.05, (t - ultimo) / 1000); ultimo = t; tempo += dt;
+    if (!arrasto) ang += dt * 0.2;
     const r = raio();
-    camera.position.set(Math.sin(ang) * r, r * 0.55, Math.cos(ang) * r);
+    camera.position.set(Math.sin(ang) * r, r * 0.5, Math.cos(ang) * r);
     camera.lookAt(alvo);
+    agua.material.emissiveIntensity = 0.32 + Math.sin(tempo * 1.6) * 0.05;
+    fogoLuz.intensity = 5.5 + Math.sin(tempo * 9) * 0.8 + Math.sin(tempo * 13) * 0.5;
     renderer.render(scene, camera);
-    const w = host.clientWidth, h = host.clientHeight;
-    for (const { el, p } of rotulos) {
+    const w = host.clientWidth, h = host.clientHeight, pequeno = w < 600;
+    rotulos.forEach(({ el, p }, i) => {
       v.copy(p).project(camera);
-      const frente = v.z < 1 && (p.x * camera.position.x + p.z * camera.position.z) / raio() > -3; // some quando o ponto fica atrás da casa
+      const frente = v.z < 1 && (p.x * camera.position.x + p.z * camera.position.z) / r > -4 && !(pequeno && i === 1);
       el.style.transform = `translate(${(v.x * 0.5 + 0.5) * w}px, ${(-v.y * 0.5 + 0.5) * h}px) translate(-50%, -130%)`;
       el.style.opacity = frente ? 1 : 0;
-    }
+    });
     if (visivel) requestAnimationFrame(quadro);
   }
-  // arrastar para girar no computador; no celular a rolagem da página continua livre
   host.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { arrasto = { x: e.clientX, a: ang }; host.setPointerCapture(e.pointerId); } });
   host.addEventListener('pointermove', e => { if (arrasto) ang = arrasto.a - (e.clientX - arrasto.x) * 0.008; });
   host.addEventListener('pointerup', () => { arrasto = null; });
