@@ -141,15 +141,26 @@
     var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ el.classList.add('visto'); o.disconnect(); } },{threshold:.3}); o.observe(el);
   });
 
-  /* Vídeo que só carrega no toque */
+  /* Vídeo: carrega e toca sozinho (sem som, em repetição) quando chega perto da tela */
   var player = document.getElementById('player');
   if(player){
-    player.querySelector('button').addEventListener('click', function(){
-      var v = document.createElement('video');
-      v.src='/video/chave.mp4'; v.controls=true; v.playsInline=true; v.autoplay=true; v.setAttribute('playsinline','');
-      player.innerHTML=''; player.appendChild(v); if(v.play) v.play().catch(function(){});
-      if(window.fbq) fbq('trackCustom','AssistiuVideo',{lp:LP});
-    });
+    var tocou=false, v=null;
+    var montar=function(){
+      if(v) return v;
+      v=document.createElement('video');
+      v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.autoplay=true; v.preload='auto';
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('loop','');
+      v.poster='/img/video-capa.webp'; v.src='/video/chave.mp4';
+      v.addEventListener('playing', function(){ if(!tocou){ tocou=true; if(window.fbq) fbq('trackCustom','AssistiuVideo',{lp:LP}); } });
+      player.innerHTML=''; player.appendChild(v); return v;
+    };
+    var tocar=function(){ var x=montar(); if(x.play) x.play().catch(function(){}); };
+    player.querySelector('button').addEventListener('click', tocar);
+    if(IO){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting) tocar(); else if(v && v.pause) v.pause();
+      }); },{rootMargin:'200px 0px'}).observe(player);
+    }
   }
 
   /* Calculadora de preço */
