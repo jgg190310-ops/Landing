@@ -421,7 +421,7 @@ $('email').addEventListener('input', () => $('c-email').classList.contains('tem-
 $('c-email').querySelector('.erro-msg').addEventListener('click', () => { const s = sugestao($('email').value); if (s) { $('email').value = s; estado('c-email', true); evento('email_ok'); } });
 $('senha').addEventListener('blur', e => { if (!e.target.value) return estado('c-senha', null); if (estado('c-senha', e.target.value.length >= 8)) evento('senha_ok'); });
 $('senha').addEventListener('input', e => { if ($('c-senha').classList.contains('tem-erro') && e.target.value.length >= 8) estado('c-senha', true); });
-$('ver-senha').onclick = () => { const i = $('senha'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; $('ver-senha').textContent = v ? 'Esconder' : 'Mostrar'; $('ver-senha').setAttribute('aria-label', v ? 'Esconder senha' : 'Mostrar senha'); };
+$('ver-senha').onclick = () => { const i = $('senha'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; if (v) { const x = i.value; i.value = ''; i.value = x; } /* senha forte do iPhone fica escondida até o valor ser regravado */ $('ver-senha').textContent = v ? 'Esconder' : 'Mostrar'; $('ver-senha').setAttribute('aria-label', v ? 'Esconder senha' : 'Mostrar senha'); };
 $('add-zap').onclick = () => { $('c-zap').hidden = false; $('add-zap').hidden = true; $('zap').focus(); };
 $('zap').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11); e.target.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; });
 
