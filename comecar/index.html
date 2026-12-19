@@ -308,7 +308,7 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
         <details><summary>Por que pedem o cartão se é grátis?</summary><p>Para o painel seguir funcionando sem interrupção depois do teste, sem você ter que voltar aqui. Hoje não é cobrado nada, e o cartão fica com o Mercado Pago, não com a Chave.</p></details>
         <details><summary>Como eu cancelo?</summary><p>Pelo app do Mercado Pago, em Assinaturas, ou mandando uma mensagem no WhatsApp (31) 2181-0827. Sem ligação, sem multa e sem fidelidade.</p></details>
         <details><summary>Vou precisar da senha do Airbnb ou do Booking?</summary><p>Não. O Chave usa só o link do calendário que o Airbnb e o Booking oferecem, que serve só para ler as datas.</p></details>
-        <details><summary>E se eu esquecer a senha?</summary><p>Ao criar a conta você recebe uma chave de recuperação. Guarde-a: com ela você escolhe uma senha nova sem perder nada. A senha cifra os seus dados, por isso nem a Chave consegue abri-los.</p></details>
+        <details><summary>E se eu esquecer a senha?</summary><p>Na tela de entrar, toque em Esqueci a senha. Se não tiver a chave de recuperação (ela fica em Ajustes, no painel), chame no WhatsApp: a gente confere que a conta é sua e te ajuda a escolher uma senha nova, sem perder nada.</p></details>
         <details><summary>E se eu tiver mais casas depois?</summary><p>Você troca de plano no próprio painel, em Ajustes, ou pelo WhatsApp (31) 2181-0827. O novo valor vale a partir da cobrança seguinte. Os planos: 1 casa R$ 49,90, 2 a 5 R$ 79,90, 6 a 10 R$ 109,90 e mais de 10 R$ 119,90 por mês.</p></details>
       </div>
     </div>
@@ -322,12 +322,6 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
         <div><span>Grátis até</span><b id="p-ate">—</b></div>
         <div><span>1ª mensalidade</span><b id="p-cobra">—</b></div>
         
-      </div>
-      <div class="chave-rec">
-        <b>Guarde a sua chave de recuperação</b>
-        <p>Se esquecer a senha, é com ela que você entra de novo sem perder nada. Ninguém mais tem esta chave, nem a Chave.</p>
-        <code id="p-rk">—</code>
-        <div class="chave-acoes"><button type="button" id="copiar-rk">Copiar a chave</button><a id="zap-rk" href="#" target="_blank" rel="noopener">Mandar para o meu WhatsApp</a></div>
       </div>
       <a class="btn" href="https://painelchave.com.br/?entrar=1" id="abrir">Abrir meu painel</a>
       <p class="sob-btn">No painel, entre com o seu e-mail e a senha que você acabou de criar.</p>
@@ -426,7 +420,7 @@ $('zap').addEventListener('input', e => { let d = e.target.value.replace(/\D/g, 
    cifrar ou chaveDoRec no painel.js? Mude aqui também, senão a conta criada aqui não abre no painel. */
 const SERVIDOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://painel-servidor.jgg190310.workers.dev';
 const PAINEL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8802/' : 'https://painelchave.com.br/';
-const TERMOS_V = '2026-12-19a'; // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita esta
+const TERMOS_V = '2026-12-19b'; // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita esta
 const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const b64url = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -447,6 +441,18 @@ async function cifrar(txt, chave) {
   if (typeof CompressionStream === 'function') { try { bytes = await passaPor(bytes, new CompressionStream('gzip')); tipo = 'g1'; } catch (e) { /* vai sem comprimir */ } }
   const iv = sorteio(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, chave, bytes));
   return `${tipo}.${b64(iv)}.${b64(ct)}`;
+}
+// cópia do suporte (recAdm): a mesma do painel.js (copiaSuporte, ADM_PUB). Só o arquivo da chave mestra do suporte abre.
+const ADM_PUB = { kty: 'EC', crv: 'P-256', x: 'WkhPwj_Tfnk8sabGeUzfu_IY35aFhU0TFLPLZsAsX7w', y: 'NLQ3yWR3DEfH8q3ZuDd2EeSkocBGxNHjnaJEd5eGnNQ' };
+async function copiaSuporte(email, rk) {
+  try {
+    const pub = await crypto.subtle.importKey('jwk', ADM_PUB, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: pub }, eph.privateKey, 256));
+    const k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new Uint8Array([...new TextEncoder().encode('painel:adm:'), ...bits])), 'AES-GCM', false, ['encrypt']);
+    const iv = sorteio(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify({ e: email, k: rk }))));
+    return `a1.${b64(new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey)))}.${b64(iv)}.${b64(ct)}`;
+  } catch (e) { return ''; }
 }
 async function chaveDoRec(email, rk) { return crypto.subtle.importKey('raw', await dig(`painel:rec:${email}:${rk}`), 'AES-GCM', false, ['encrypt', 'decrypt']); }
 async function api(caminho, { metodo = 'GET', auth, corpo, aceitar = [] } = {}) {
@@ -478,7 +484,7 @@ async function criarConta(email, senha) {
   if (r.status === 403 || r.status === 409) throw Object.assign(new Error('ja'), { ja: true });
   if (r.status === 429) throw new Error('Muitas tentativas com este e-mail agora. Espere alguns minutos.');
   let rk = '';
-  try { rk = Array.from(sorteio(20), x => B32[x & 31]).join(''); await api(`/cofre/${k.id}/rec`, { metodo: 'PUT', auth: k.auth, corpo: { rec: await cifrar(mestre, await chaveDoRec(email, rk)), recK: await cifrar(rk, k.chave) } }); }
+  try { rk = Array.from(sorteio(20), x => B32[x & 31]).join(''); await api(`/cofre/${k.id}/rec`, { metodo: 'PUT', auth: k.auth, corpo: { rec: await cifrar(mestre, await chaveDoRec(email, rk)), recK: await cifrar(rk, k.chave), recAdm: await copiaSuporte(email, rk) } }); }
   catch (e) { rk = ''; } // sem a chave agora: o painel pede para criar depois
   return (CONTA = { email, ...k, versao: r.versao, dados, rk });
 }
@@ -598,14 +604,11 @@ $('f2').addEventListener('submit', async ev => {
   $('p-email').textContent = CONTA.email; $('p-ate').textContent = r.dias > 0 ? dataBR(addDias(ate, -1)) : 'sem dias grátis';
   $('p-cobra').textContent = `${dataBR(pc)} · ${reais(PLANOS[PLANO].valor)}`;
   $('abrir').href = PAINEL + '?entrar=1&email=' + encodeURIComponent(CONTA.email);
-  if (CONTA.rk) { $('p-rk').textContent = CONTA.rk.match(/.{1,4}/g).join('-'); $('zap-rk').href = 'https://wa.me/?text=' + encodeURIComponent(`Chave de recuperação do meu painel Chave (${CONTA.email}): ${CONTA.rk}`); }
-  else document.querySelector('.chave-rec').hidden = true;
   $('pronto-zap').href = zapLink(`Oi! Acabei de começar os 15 dias grátis do Chave (${CONTA.email}, plano ${PLANOS[PLANO].nome.toLowerCase()}). Me ajuda a colocar as minhas casas?`);
   $('p-obs').textContent = salvo ? (CFG.modo === 'demonstracao' ? 'Prévia: o cartão e o Mercado Pago são de mentira. Nada foi cobrado.' : '') : 'A assinatura foi feita, mas a liberação ainda não chegou na sua conta. Se o painel pedir pagamento, chame no WhatsApp que a gente resolve na hora.';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-$('copiar-rk').onclick = async () => { try { await navigator.clipboard.writeText(CONTA.rk); $('copiar-rk').textContent = 'Copiada'; } catch (e) { $('copiar-rk').textContent = 'Selecione e copie'; } };
 
 /* ---------- início: o formulário do cartão começa a carregar enquanto a pessoa digita a conta ---------- */
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
