@@ -497,6 +497,8 @@ async function criarConta(email, senha) {
   const r = await api(`/cofre/${k.id}`, { metodo: 'PUT', auth: k.auth, corpo: { base: 0, dados: await cifrar(JSON.stringify(dados), k.chave) }, aceitar: [403, 409, 429] });
   if (r.status === 403 || r.status === 409) throw Object.assign(new Error('ja'), { ja: true });
   if (r.status === 429) throw new Error('Muitas tentativas com este e-mail agora. Espere alguns minutos.');
+  // a chave da conta vai para o servidor: assim a pessoa entra no painel só com o código do e-mail (sem a senha). Se o servidor ainda não entra por código, ele recusa e nada muda.
+  api(`/cofre/${k.id}/mestre`, { metodo: 'PUT', auth: k.auth, corpo: { mestre }, aceitar: [503] }).catch(() => {});
   let rk = '';
   try { rk = Array.from(sorteio(20), x => B32[x & 31]).join(''); await api(`/cofre/${k.id}/rec`, { metodo: 'PUT', auth: k.auth, corpo: { rec: await cifrar(mestre, await chaveDoRec(email, rk)), recK: await cifrar(rk, k.chave), recAdm: await copiaSuporte(email, rk) } }); }
   catch (e) { rk = ''; } // sem a chave agora: o painel pede para criar depois
