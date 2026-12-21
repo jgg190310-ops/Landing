@@ -355,6 +355,8 @@ const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(
 const sessao = ss('ck:s') || (ss('ck:s', (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2))), ss('ck:s'));
 const q = new URLSearchParams(location.search), origem = JSON.parse(ss('ck:o') || '{}');
 ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ref'].forEach(k => { if (q.get(k)) origem[k] = q.get(k); });
+// veio pelo link de indicação de alguém (?ind=CÓDIGO): o código vai no checkout e dá um mês grátis a quem indicou
+if (/^[A-Za-z0-9]{6,10}$/.test(q.get('ind') || '')) ss('ck:ind', q.get('ind').toUpperCase());
 ss('ck:o', JSON.stringify(origem));
 // oferta da landing do modelo 3D (/3d): só quem veio de lá vê o presente aqui, para comparar as duas ofertas com números limpos
 if (q.get('oferta') === '3d') ss('ck:of', '3d');
@@ -606,7 +608,7 @@ $('f2').addEventListener('submit', async ev => {
   evento('enviou', {}, false); px('track', 'AddPaymentInfo');
   if (!CONTA) { ocupado(false); return irPasso(1); }
   let r;
-  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, oferta: OF3D ? '3d' : 'base', card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
+  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, oferta: OF3D ? '3d' : 'base', ...(ss('ck:ind') ? { ind: ss('ck:ind') } : {}), card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
   catch (e) { ocupado(false); return recusa('Sem conexão agora. Nada foi cobrado. Confira a internet e toque de novo.'); }
   if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
   const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });

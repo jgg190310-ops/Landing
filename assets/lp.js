@@ -23,6 +23,7 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
   var qs = new URLSearchParams(utm); qs.set('lp', LP);
+  if(/^[A-Za-z0-9]{6,10}$/.test(q.get('ind')||'')) qs.set('ind', q.get('ind').toUpperCase()); /* link de indicação: o código segue até o checkout */
   document.querySelectorAll('a[href^="https://painelchave.com.br/#exemplo"]').forEach(function(a){
     a.href = 'https://painelchave.com.br/?'+qs.toString()+'#exemplo';
   });
