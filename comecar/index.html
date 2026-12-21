@@ -584,7 +584,8 @@ async function montarCartao() {
 
 function recusa(t) { $('recusa-txt').textContent = t; $('recusa').style.display = 'block'; $('recusa-zap').href = zapLink(`Oi! Tentei começar os 15 dias grátis do Chave com o e-mail ${$('email').value.trim()} e o cartão não passou. Pode me ajudar?`); $('recusa').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 $('outro-cartao').onclick = () => { $('recusa').style.display = 'none'; if (CFG.modo === 'teste') { brick && brick.unmount && brick.unmount(); brick = null; $('brick').innerHTML = '<div class="carregando">Carregando…</div>'; montarCartao(); } else { ['d-num', 'd-val', 'd-cvv'].forEach(i => { $(i).value = ''; }); ['c-num', 'c-val', 'c-cvv'].forEach(c => estado(c, null)); $('d-num').focus(); } };
-function ocupado(s) { const b = $('b2'); b.disabled = s; b.classList.toggle('ocupado', s); $('b2-txt').textContent = s ? 'Liberando seu painel…' : 'Começar meus 15 dias grátis'; }
+let SEM_GRATIS = false; // esse e-mail já usou os dias grátis e a pessoa topou assinar com a cobrança hoje
+function ocupado(s) { const b = $('b2'); b.disabled = s; b.classList.toggle('ocupado', s); $('b2-txt').textContent = s ? 'Liberando seu painel…' : SEM_GRATIS ? `Assinar: ${reais(PLANOS[PLANO].valor)} hoje` : 'Começar meus 15 dias grátis'; }
 
 $('f2').addEventListener('submit', async ev => {
   ev.preventDefault(); $('recusa').style.display = 'none';
@@ -610,8 +611,15 @@ $('f2').addEventListener('submit', async ev => {
   evento('enviou', {}, false); px('track', 'AddPaymentInfo');
   if (!CONTA) { ocupado(false); return irPasso(1); }
   let r;
-  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, oferta: OF3D ? '3d' : 'base', ...(ss('ck:ind') ? { ind: ss('ck:ind') } : {}), card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 429, 502, 503] }); }
+  try { r = await api('/checkout', { metodo: 'POST', corpo: { pid: CONTA.dados.pid, email: CONTA.email, plano: PLANO, oferta: OF3D ? '3d' : 'base', ...(ss('ck:ind') ? { ind: ss('ck:ind') } : {}), ...(SEM_GRATIS ? { semGratis: true } : {}), card_token_id: corpo.card_token_id || 'DEMO-' + String(corpo.demo_titular).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) + '-' + Date.now() }, aceitar: [400, 402, 409, 429, 502, 503] }); }
   catch (e) { ocupado(false); return recusa('Sem conexão agora. Nada foi cobrado. Confira a internet e toque de novo.'); }
+  if (r.status === 409 && r.gratisUsado && !SEM_GRATIS) { // conta apagada e criada de novo com o mesmo e-mail: os dias grátis já foram usados. Nada foi cobrado.
+    SEM_GRATIS = true; ocupado(false); evento('gratis_usado', {}, false);
+    $('sob-b2').textContent = `Hoje: ${reais(PLANOS[PLANO].valor)}. Depois, todo mês no mesmo valor. Cancele quando quiser.`; $('outro-cartao').hidden = true;
+    $('recusa-txt').textContent = `${r.erro} Toque de novo em "Assinar" para cobrar ${reais(PLANOS[PLANO].valor)} hoje, ou use outro e-mail. Nada foi cobrado até agora.`;
+    $('recusa').style.display = 'block'; $('recusa').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
   const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });
   evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6, content_name: OF3D ? 'oferta-3d' : 'oferta-base', content_category: PLANO });
@@ -620,7 +628,7 @@ $('f2').addEventListener('submit', async ev => {
   $('p-email').textContent = CONTA.email; $('p-ate').textContent = r.dias > 0 ? dataBR(addDias(ate, -1)) : 'sem dias grátis';
   $('p-cobra').textContent = `${dataBR(pc)} · ${reais(PLANOS[PLANO].valor)}`;
   $('abrir').href = PAINEL + '?entrar=1&email=' + encodeURIComponent(CONTA.email);
-  $('pronto-zap').href = zapLink(`Oi! Acabei de começar os 15 dias grátis do Chave (${CONTA.email}, plano ${PLANOS[PLANO].nome.toLowerCase()}). Me ajuda a colocar as minhas casas?`);
+  $('pronto-zap').href = zapLink(`Oi! Acabei de ${r.dias > 0 ? 'começar os 15 dias grátis do' : 'assinar o'} Chave (${CONTA.email}, plano ${PLANOS[PLANO].nome.toLowerCase()}). Me ajuda a colocar as minhas casas?`);
   $('p-obs').textContent = salvo ? (CFG.modo === 'demonstracao' ? 'Prévia: o cartão e o Mercado Pago são de mentira. Nada foi cobrado.' : '') : 'A assinatura foi feita, mas a liberação ainda não chegou na sua conta. Se o painel pedir pagamento, chame no WhatsApp que a gente resolve na hora.';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
