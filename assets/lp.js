@@ -33,9 +33,9 @@
   document.querySelectorAll('a[href^="https://painelchave.com.br/#exemplo"]').forEach(function(a){
     a.href = 'https://painelchave.com.br/?'+qs.toString()+'#exemplo';
   });
-  /* Começar grátis e os planos: abrem o checkout da landing (/comecar), no plano tocado, levando a origem do anúncio */
+  /* Começar grátis e os planos: abrem o checkout da landing (/comecar), no plano tocado (ou no de 1 casa), levando a origem do anúncio */
   document.querySelectorAll('a[data-mp]').forEach(function(a){
-    var p = new URLSearchParams(qs); if(a.dataset.plano) p.set('plano', a.dataset.plano); if(LP === '3d') p.set('oferta', '3d');
+    var p = new URLSearchParams(qs); p.set('plano', a.dataset.plano || 'c1'); /* sem plano no botão: o de 1 casa, que a pessoa troca no checkout */ if(LP === '3d') p.set('oferta', '3d');
     a.href = '/comecar/?'+p.toString();
   });
 

@@ -229,7 +229,7 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
 @media(min-width:861px) and (min-height:1000px){.resumo{position:sticky;top:20px}}
 @media(max-width:860px){
   .grade{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:4px;padding-bottom:48px}
-  /* no celular o resumo é curto (hoje e a mensalidade, lado a lado): o resto abre em "Como funciona a cobrança" */
+  /* no celular o resumo é curto (hoje e a mensalidade, lado a lado): o resto abre em "O que vem no Chave e como funciona a cobrança" */
   .resumo{padding:16px 18px 4px;border-radius:20px}
   .resumo>.kick{display:none}
   h1{margin-top:0;font-size:24px;line-height:1.12}
@@ -310,7 +310,7 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem taxa por reserva: o preço é fixo, em real</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Não pede a senha do Airbnb: usa só o link do calendário</div>
     </div>
-    <button class="abre-resumo" type="button" id="abre-resumo" aria-expanded="false">Como funciona a cobrança</button>
+    <button class="abre-resumo" type="button" id="abre-resumo" aria-expanded="false">O que vem no Chave e como funciona a cobrança</button>
   </aside>
 
   <section class="caixa" aria-live="polite">
@@ -515,7 +515,7 @@ document.querySelectorAll('.d-cobra').forEach(e => e.textContent = dataBR(cobra)
 // plano no link: fica numa linha só, e "Trocar" abre a grade. Sem plano no link: a grade aberta, com 1 casa já marcado (dá para trocar)
 { const q = new URLSearchParams(location.search).get('plano'), doLink = Object.keys(PLANOS).includes(q); escolher(doLink ? q : 'c1', false); $('c-plano').classList.toggle('so-linha', doLink); }
 $('trocar-plano').onclick = () => { $('c-plano').classList.remove('so-linha'); const r = document.querySelector('input[name=plano]:checked'); if (r) r.focus({ preventScroll: true }); evento('abriu_planos'); };
-$('abre-resumo').onclick = e => { const a = $('resumo').classList.toggle('aberto'); e.target.setAttribute('aria-expanded', a); e.target.textContent = a ? 'Esconder' : 'Como funciona a cobrança'; };
+$('abre-resumo').onclick = e => { const a = $('resumo').classList.toggle('aberto'); e.target.setAttribute('aria-expanded', a); e.target.textContent = a ? 'Esconder' : 'O que vem no Chave e como funciona a cobrança'; };
 $('ver-termos').onclick = () => { const b = $('termos-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; evento('abriu_termos'); };
 document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => d.open && evento('abriu_duvida', { detalhe: d.querySelector('summary').textContent }, false)));
 const zapLink = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
