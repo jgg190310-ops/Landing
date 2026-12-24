@@ -6,7 +6,7 @@
     padrao: B.dataset.waTexto || 'Olá! Vi o Chave e quero juntar o Airbnb e o Booking num calendário só.',
     mais10: 'Olá! Tenho mais de 10 imóveis e quero saber do Chave.',
     duvida: 'Olá! Tenho uma dúvida sobre o Chave:',
-    oferta: 'Olá! Quero começar o Chave com 15 dias grátis (condição de fim de ano).'
+    oferta: 'Olá! Quero começar o Chave com 15 dias grátis (condição de lançamento).'
   };
 
   /* UTM: guarda na sessão e leva para o WhatsApp e para o painel */
