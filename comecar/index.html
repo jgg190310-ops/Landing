@@ -15,8 +15,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fontes/sora-400.woff2" crossorigin>
 <style>
 /* Checkout no visual das páginas v2 (/assets/v2.css): mesmas cores, fontes, botão pílula de ouro, cantos e espaços.
-   Ids, campos, passos e textos legais são os mesmos de antes. No <script>, só entrou a medição da página de origem (lp no Lead e no StartTrial),
-   o subtítulo por página e o "vale R$ 479,90 cada" do Modelo 3D. */
+   Só aparência: ids, campos, passos e textos legais são os mesmos de antes. No <script>, o pagamento (conta, cartão, Mercado Pago,
+   mensagens de erro) é o mesmo; mudaram só o plano do link numa linha (Trocar), a data do aviso do cartão, as etapas no Pixel (Ck_*),
+   a página de origem (lp) no Lead e no StartTrial, o subtítulo por página e o "vale R$ 479,90 cada" do Modelo 3D. */
 @font-face{font-family:"Sora";src:url(/assets/fontes/sora-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fontes/inter-tight-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fontes/inter-tight-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -68,7 +69,6 @@ h1 .ouro{color:var(--ouro)}
 .contas b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .contas .hoje b{font:400 34px/1 var(--f-titulo);letter-spacing:-.04em}
 .pilha-ck{margin-top:24px}
-.pk-curto{display:none}
 .pk-tit{font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--creme-texto-3)}
 .pilha-ck ul{list-style:none;margin-top:10px;border-top:1px dashed var(--noite-linha-2)}
 .pilha-ck li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--noite-linha-2);font-size:16px;line-height:1.35}
@@ -134,6 +134,16 @@ input[readonly]{color:var(--creme-texto-2)}
 .plano:has(input:focus-visible){box-shadow:inset 0 0 0 1.5px var(--ouro),0 0 0 4px rgba(245,201,107,.25)}
 .campo.tem-erro .plano{box-shadow:inset 0 0 0 1px var(--alerta)}
 .campo .planos+small{margin-top:10px}
+/* veio com o plano no link: o plano numa linha só, e "Trocar" abre a grade */
+.plano-linha{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 4px 4px 14px;border-radius:16px;background:rgba(245,201,107,.08);box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.plano-linha::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1508' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.pl-txt{flex:1;min-width:0;font:400 16px/1.35 var(--f-texto);color:var(--creme-texto-2);font-variant-numeric:tabular-nums}
+.pl-txt b{display:inline-block;font-weight:600;color:var(--creme)}
+.pl-txt b::first-letter{text-transform:uppercase}
+.pl-preco{white-space:nowrap}
+.plano-linha button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ouro);font:600 15px/1 var(--f-texto);cursor:pointer}
+.plano-linha button:hover{background:rgba(245,201,107,.10)}
+#c-plano.so-linha .plano-grade,#c-plano:not(.so-linha) .plano-linha{display:none}
 .link-op{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 10px;padding:0;background:none;border:0;color:var(--ouro);font:600 15px/1 var(--f-texto);cursor:pointer}
 .btn{width:100%;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--ouro);color:var(--ouro-tinta);font:600 17px/1 var(--f-texto);letter-spacing:-.005em;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(245,201,107,.5);transition:transform .18s var(--curva),background-color .18s,opacity .2s}
 .btn:hover{background:#F8D483}
@@ -144,6 +154,10 @@ input[readonly]{color:var(--creme-texto-2)}
 .btn.ocupado .giro{display:block}.btn.ocupado svg{display:none}
 @keyframes g{to{transform:rotate(360deg)}}
 .sob-btn{margin-top:12px;text-align:center;font-size:14px;line-height:1.45;color:var(--creme-texto-2)}
+#b1:not(.ocupado)+#sob-b1{display:none} /* no passo 1, o texto debaixo do botão só aparece enquanto a conta é criada */
+.aviso-cartao{margin-top:12px;text-align:center;font-size:14px;line-height:1.5;color:var(--creme-texto-2);text-wrap:pretty}
+.aviso-cartao b{color:var(--creme);font-weight:600}
+.aviso-cartao .aviso-mp{margin-top:4px;color:var(--creme-texto-3)}
 .aviso-conta{margin-top:10px;font-size:14px;line-height:1.45;color:#ffc2bd}
 .aviso-conta a{color:var(--ouro);font-weight:600}
 
@@ -215,26 +229,29 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
 @media(min-width:861px) and (min-height:1000px){.resumo{position:sticky;top:20px}}
 @media(max-width:860px){
   .grade{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:4px;padding-bottom:48px}
-  .resumo{padding:18px 18px 6px;border-radius:20px}
-  h1{margin-top:10px;font-size:28px}
-  .sub,.linha-tempo,.garantias{display:none}
-  .contas{margin-top:14px}
-  .contas div{padding:9px 0;font-size:15px}
-  .contas .hoje b{font-size:28px}
-  .pilha-ck{margin-top:12px}
-  .pk-curto{display:block;font-size:14px;line-height:1.5;color:var(--creme-texto-2)}
-  .pk-curto b{color:var(--creme);font-weight:600}
-  .pilha-ck .pk-tit,.pilha-ck ul,.pilha-ck .pk-soma,.pilha-ck small{display:none}
-  .abre-resumo{display:inline-flex}
-  .resumo.aberto .sub,.resumo.aberto .pilha-ck .pk-tit,.resumo.aberto .pilha-ck ul,.resumo.aberto .pilha-ck small{display:block}
-  .resumo.aberto .pilha-ck .pk-soma{display:flex}
-  .resumo.aberto .pk-curto{display:none}
+  /* no celular o resumo é curto (hoje e a mensalidade, lado a lado): o resto abre em "Como funciona a cobrança" */
+  .resumo{padding:16px 18px 4px;border-radius:20px}
+  .resumo>.kick{display:none}
+  h1{margin-top:0;font-size:24px;line-height:1.12}
+  .sub,.pilha-ck,.linha-tempo,.garantias{display:none}
+  .contas{display:flex;margin-top:12px;border-top:0}
+  .contas div{flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;gap:4px;padding:0;border-bottom:0}
+  .contas div+div{min-width:0;margin-left:16px;padding-left:16px;border-left:1px dashed var(--noite-linha-2)}
+  .contas span{font:500 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--creme-texto-3)}
+  .contas b,.contas .hoje b{font:400 22px/1.1 var(--f-titulo);letter-spacing:-.03em;text-align:left}
+  .abre-resumo{display:inline-flex;margin-top:4px}
+  .resumo.aberto .sub{display:block}
+  .resumo.aberto .pilha-ck{display:block;margin-top:20px}
   .resumo.aberto .linha-tempo,.resumo.aberto .garantias{display:grid}
   .resumo.aberto .linha-tempo{margin-top:20px}
   .resumo.aberto .garantias{margin:18px 0 6px}
   .caixa{padding:4px 0 0;border-radius:0;background:none;box-shadow:none}
+  .passos{margin-bottom:16px}
+  .passos span{min-height:40px}
+  .plano{min-height:0;padding:11px 12px 10px 14px}
+  .plano em{margin-top:0}
   #f1 .h2-sub{display:none}
-  #f1 h2{margin-bottom:16px}
+  #f1 h2{margin-bottom:14px}
   h2{font-size:25px}
   .cofre{padding:16px 14px}
   .cofre .campo{margin-bottom:16px}
@@ -258,7 +275,7 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
 
 <main class="grade">
   <aside class="resumo" id="resumo" aria-label="Resumo da assinatura">
-    <div class="kick">Condição de lançamento</div>
+    <div class="kick">Teste grátis</div>
     <h1>15 dias <span class="ouro">grátis</span> no Chave.</h1>
     <p class="sub" id="r-sub">As reservas do Airbnb, do Booking e do WhatsApp num calendário só, e quanto sobrou no fim do mês.</p>
     <script>/* subtítulo de acordo com a página de onde a pessoa veio (lp=...), para não perder o fio da promessa */
@@ -269,11 +286,10 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
       assistente:'Pergunte por texto ou voz e a Assistente responde com os dados das suas casas.'}[l];if(t)document.getElementById('r-sub').textContent=t;}catch(e){}})();
     </script>
     <div class="contas">
-      <div class="hoje"><span>Você paga hoje</span><b>R$ 0,00</b></div>
-      <div><span id="r-depois">Depois do teste</span><b id="r-valor">a partir de R$&nbsp;49,90/mês</b></div>
+      <div class="hoje"><span>Hoje</span><b>R$ 0</b></div>
+      <div><span id="r-depois">Depois do teste</span><b id="r-valor">R$&nbsp;49,90/mês</b></div>
     </div>
     <div class="pilha-ck">
-      <p class="pk-curto"><b>Na assinatura:</b> Assistente com IA, Modelo 3D, Gestão de Airbnb e Booking e a Escola Chave de brinde. Somando, passa de R$&nbsp;800.</p>
       <p class="pk-tit">O que vem na assinatura</p>
       <ul>
         <li><span>Assistente com IA</span><em>vale R$ 120/mês</em></li>
@@ -305,15 +321,18 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
       <form id="f1" novalidate>
         <h2>Crie sua conta</h2>
         <p class="h2-sub">É com ela que você entra no painel, no celular e no computador.</p>
-        <div class="campo" id="c-plano" role="radiogroup" aria-labelledby="l-plano">
+        <div class="campo" id="c-plano">
+          <div class="plano-linha"><span class="pl-txt"><b class="n-plano">1 casa</b> · <span class="pl-preco"><span class="v-plano">R$ 49,90</span>/mês</span></span><button type="button" id="trocar-plano">Trocar</button></div>
+          <div class="plano-grade">
           <label id="l-plano">Quantas casas você aluga?</label>
-          <div class="planos">
+          <div class="planos" role="radiogroup" aria-labelledby="l-plano">
             <label class="plano"><input type="radio" name="plano" value="c1"><b>1 casa</b><span>R$ 49,90/mês</span><em class="so3d">+ 1 modelo 3D</em></label>
             <label class="plano"><input type="radio" name="plano" value="c5"><b>2 a 5 casas</b><span>R$ 79,90/mês</span><em class="so3d">+ 5 modelos 3D</em></label>
             <label class="plano"><input type="radio" name="plano" value="c10"><b>6 a 10 casas</b><span>R$ 109,90/mês</span><em class="so3d">+ 10 modelos 3D</em></label>
             <label class="plano"><input type="radio" name="plano" value="c99"><b>Mais de 10</b><span>R$ 119,90/mês</span><em class="so3d">+ 1 modelo 3D por casa</em></label>
           </div>
-          <small>Os 15 dias são grátis em qualquer plano<span class="so3d">, e cada plano ganha um modelo 3D por casa</span>. Dá para trocar depois.</small>
+          <small>Os 15 dias são grátis em qualquer plano.<span class="so3d"> O Modelo 3D libera com a 1ª mensalidade: 1 modelo no plano de 1 casa, 5 no de 2 a 5, 10 no de 6 a 10 e 1 por casa acima de 10.</span> Dá para trocar de plano depois.</small>
+          </div>
           <div class="erro-msg">Escolha quantas casas você aluga.</div>
         </div>
         <div class="campo" id="c-email">
@@ -336,7 +355,11 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
           <div class="erro-msg">Confira o número com DDD.</div>
         </div>
         <button class="btn" type="submit" id="b1"><span class="giro"></span>Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="sob-btn" id="sob-b1">Falta só o cartão. Nada é cobrado hoje.</p>
+        <p class="sob-btn" id="sob-b1"></p>
+        <div class="aviso-cartao">
+          <p>Depois da conta, o cartão, para liberar os 15 dias. <b>Nada é cobrado hoje.</b> Cancele antes de <span class="d-cobra">acabar o teste</span> e não paga nada.</p>
+          <p class="aviso-mp">Pagamento pelo Mercado Pago</p>
+        </div>
       </form>
 
       <!-- PASSO 2: cartão, com a área reforçada -->
@@ -443,11 +466,12 @@ document.body.classList.toggle('of3d', OF3D);
 
 const ua = navigator.userAgent, app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /musical_ly|TikTok/i.test(ua) ? 'tiktok' : 'navegador';
 const disp = matchMedia('(pointer:coarse)').matches ? 'celular' : 'computador';
-const feitas = new Set();
+const feitas = new Set(), noPixel = new Set();
 function evento(etapa, extra = {}, umaVez = true) {
   if (umaVez && feitas.has(etapa)) return; feitas.add(etapa);
   const b = JSON.stringify({ sessao, etapa, disp, app, origem, ...extra });
   if (!NO_AR) console.log('[funil]', b); // na landing não há servidor de funil: o Meta mede pelo Pixel
+  if (!noPixel.has(etapa)) { noPixel.add(etapa); px('trackCustom', 'Ck_' + etapa, { app, disp }); } // cada etapa vai 1x por visita ao Pixel, só com o app e o aparelho: mostra onde a pessoa para
 }
 // Pixel só no domínio de verdade, para o teste local não sujar os dados do Meta
 const NO_AR = /(^|\.)(chavetemporada|painelchave)\.com\.br$/.test(location.hostname);
@@ -487,7 +511,10 @@ $('t-cobra').textContent = 'Dia ' + dataBR(cobra);
 $('r-depois').textContent = 'De ' + dataBR(cobra) + ' em diante';
 $('h-cobra').textContent = diaLongo(cobra);
 $('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: o valor do seu plano. Cancele antes, se não quiser seguir.`;
-{ const q = new URLSearchParams(location.search).get('plano'); if (q) escolher(q, false); }
+document.querySelectorAll('.d-cobra').forEach(e => e.textContent = dataBR(cobra)); // o aviso do cartão no passo 1: o mesmo dia da 1ª mensalidade
+// plano no link: fica numa linha só, e "Trocar" abre a grade. Sem plano no link: a grade aberta, com 1 casa já marcado (dá para trocar)
+{ const q = new URLSearchParams(location.search).get('plano'), doLink = Object.keys(PLANOS).includes(q); escolher(doLink ? q : 'c1', false); $('c-plano').classList.toggle('so-linha', doLink); }
+$('trocar-plano').onclick = () => { $('c-plano').classList.remove('so-linha'); const r = document.querySelector('input[name=plano]:checked'); if (r) r.focus({ preventScroll: true }); evento('abriu_planos'); };
 $('abre-resumo').onclick = e => { const a = $('resumo').classList.toggle('aberto'); e.target.setAttribute('aria-expanded', a); e.target.textContent = a ? 'Esconder' : 'Como funciona a cobrança'; };
 $('ver-termos').onclick = () => { const b = $('termos-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; evento('abriu_termos'); };
 document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => d.open && evento('abriu_duvida', { detalhe: d.querySelector('summary').textContent }, false)));
@@ -617,6 +644,7 @@ $('f1').addEventListener('submit', async ev => {
   if (!CONTA) ok = estado('c-senha', !ruim, ruim || undefined) && ok;
   if (!$('c-zap').hidden && z) ok = estado('c-zap', z.length >= 10) && ok;
   if (!ok) { const c = document.querySelector('#f1 .tem-erro'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus({ preventScroll: true }); return; }
+  evento('email_ok'); evento('senha_ok'); // quem tocou em "ir" no teclado (ou usou o preenchimento automático) não saiu do campo: a etapa conta aqui
   const b = $('b1'); b.disabled = true; b.classList.add('ocupado'); $('sob-b1').textContent = 'Criando a sua conta…';
   try { await criarConta(e, sn); }
   catch (er) {
