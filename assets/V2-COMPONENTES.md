@@ -21,7 +21,7 @@ Esqueleto da página: herói, como funciona, o que você ganha, preço, dúvidas
 <meta name="description" content="...">
 <meta name="theme-color" content="#0B0B0A">
 <meta property="og:title" content="..."><meta property="og:description" content="...">
-<meta property="og:image" content="https://chavetemporada.com.br/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://chavetemporada.com.br/img/v2/PAGINA/og.jpg"><!-- og própria, 1200x630, sem foto de IA e sem data; a da home é /img/v2/og-home.jpg. Nunca use /img/og.jpg (antiga, com "só até 31/12") --><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chavetemporada.com.br/PAGINA/">
 <link rel="canonical" href="https://chavetemporada.com.br/PAGINA/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -144,7 +144,9 @@ Use só telas reais do painel (versões leves em `/img/v2/`, geradas com `conv-t
   </div>
 </div>
 ```
-`.aviso` é o cartão de vidro: aparece subindo, por cima do celular. `.ic` usa a cor do Booking; para outro ícone, acrescente uma variação no `v2.css`.
+`.aviso` é o cartão de vidro: aparece subindo, por cima do celular. `.ic` usa a cor do Booking; `.ic ouro` é o ícone dourado com um desenho dentro (`<span class="ic ouro"><svg ...></svg></span>`, usado na /escola/ e na /3d/). Para outro ícone, acrescente uma variação no `v2.css`.
+
+Tela sem data escrita: nada de "dezembro", "25/12" ou "amanhã, 25/12" em tela, cartão ou demonstração (a página envelhece). Escreva "este mês", "amanhã", ou preencha a data por JS (ex.: o certificado da /escola/).
 
 ## 7. Três passos
 
@@ -191,7 +193,7 @@ Feito para fundo claro (`.dia`). No computador vira 3 colunas.
   </div>
 </section>
 ```
-Feito para fundo escuro. `.mini` é um recorte quadrado 200x200 de tela real; `.tile-escola` é o quadrado de número (serve para qualquer número + palavra curta). Valores oficiais: Assistente R$ 120/mês, Modelo 3D R$ 479,90, Gestão de Airbnb e Booking R$ 129,90/mês, Escola Chave R$ 96,50 de brinde. Sempre "vale R$ X", nunca riscado nem "de R$ X por R$ Y".
+Feito para fundo escuro; dentro de `.sec dia` (fundo claro) o mesmo HTML troca as cores sozinho (variante no fim do `v2.css`, usada na /oferta/). Use este componente em toda página de venda; a lista compacta (só nome e valor) fica para o checkout e para a /escola/, que já está no limite de altura. `.mini` é um recorte quadrado 200x200 de tela real; `.tile-escola` é o quadrado de número (serve para qualquer número + palavra curta). Valores oficiais: Assistente R$ 120/mês, Modelo 3D R$ 479,90, Gestão de Airbnb e Booking R$ 129,90/mês, Escola Chave R$ 96,50 de brinde. Sempre "vale R$ X", nunca riscado nem "de R$ X por R$ Y".
 
 ## 9. Faixa de preço dos planos
 
@@ -279,7 +281,8 @@ Fica escondida enquanto o botão do herói está na tela e nas seções com `dat
 
 - Seções: `.sec` (escura, `--noite`), `.sec noite-2` (escura um tom acima), `.sec dia` (creme, texto escuro), `.sec final` (escura com brilho dourado embaixo). Alterne escuro e claro.
 - Largura: `.w` (até 1120 px) e `.w estreito` (até 760 px, para texto e listas).
-- Variáveis em `:root`: `--noite`, `--noite-2`, `--noite-3`, `--creme`, `--creme-texto-2`, `--creme-texto-3`, `--ouro`, `--ouro-metal`, `--tinta`, `--tinta-2`, `--latao`, `--latao-texto`, `--airbnb`, `--booking`, `--direto`, `--zap`. Fontes: `--f-titulo` (Sora), `--f-texto` (Inter Tight 400 e 600), `--f-mono` (JetBrains Mono 500). Fraunces só no logo.
+- Variáveis em `:root`: `--noite`, `--noite-2`, `--noite-3`, `--creme`, `--creme-texto-2`, `--creme-texto-3`, `--ouro`, `--ouro-metal`, `--tinta`, `--tinta-2`, `--latao`, `--latao-texto`, `--airbnb`, `--booking`, `--direto`, `--zap`. Fontes: `--f-titulo` (Sora), `--f-texto` (Inter Tight 400 e 600), `--f-mono` (JetBrains Mono 500). Fraunces só no logo. Logo depois da Sora e da Inter Tight vêm as reservas `"Sora fb"` e `"Inter Tight fb"`: a fonte do aparelho (Arial, Helvetica ou Roboto) ajustada às medidas delas, para o texto quebrar nas mesmas linhas enquanto a fonte da marca chega (a tela não pula no 4G lento). Medido no navegador com o texto das páginas: a Sora é 10,5% mais larga que a Arial (size-adjust 110,5%) e a Inter Tight, 5% mais estreita (95%); ascent e descent vêm da Sora e da Inter Tight divididos pelo size-adjust. Se um título ficar na divisa e quebrar diferente, ajuste o tamanho dele no celular, não a reserva.
+- `.nw`: não deixa quebrar a linha no meio ("R$ 479,90", "15 dias grátis").
 
 ## 15. Como conferir
 
@@ -288,5 +291,9 @@ Fica escondida enquanto o botão do herói está na tela e nas seções com `dat
 CAMINHO=/minha-pagina/ HTML=/private/tmp/claude-501/s/123270903891/scratchpad/wt-conv/minha-pagina/index.html LP=minha-pagina node /private/tmp/claude-501/s/123270903891/scratchpad/conv-tools/teste-v2.mjs
 # CSS crítico: <style> igual ao trecho do v2.css, primeira tela igual sem o v2.css, e CLS
 CAMINHO=/minha-pagina/ node /private/tmp/claude-501/s/123270903891/scratchpad/conv-tools/critico.mjs
+# mudou o trecho crítico do v2.css? copie para o <style> de todas as páginas de uma vez
+python3 /private/tmp/claude-501/s/123270903891/scratchpad/corretor-conv/sincroniza-critico.py
 ```
+
+Rede de segurança: `/404.html` manda endereço que não existe para a página certa (`/painel/` para a home, `/ferramentas/` para a /escola/, `/assistente-imposto/` para a /assistente/), levando as UTMs. Não é destino de anúncio: use sempre uma página que existe.
 Metas: zero erro de JS, botão do herói visível sem rolar em 360x800 e 390x844, `PageView` ao abrir e `InitiateCheckout` no clique, UTMs nos links do checkout, até ~150 KB até o load, LCP abaixo de 1,5 s nos dois 4G lentos, CLS 0, primeira tela sem o `v2.css` igual à final (0 pixel diferente; no 1366 pode dar uns 100 pixels de antialias na borda do celular, que acontece até com uma folha de estilo vazia).

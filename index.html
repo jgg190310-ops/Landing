@@ -9,8 +9,8 @@
 <meta name="description" content="O painel do dono de casa de temporada: reservas, dinheiro e faxina num lugar só. Teste 15 dias grátis. Depois, a partir de R$ 49,90 por mês.">
 <meta name="theme-color" content="#0B0B0A">
 <meta property="og:title" content="Airbnb e Booking num calendário só, sem reserva dupla.">
-<meta property="og:description" content="Teste 15 dias grátis na condição de lançamento. Depois, a partir de R$ 49,90 por mês.">
-<meta property="og:image" content="https://chavetemporada.com.br/img/og.jpg">
+<meta property="og:description" content="Teste 15 dias grátis. Depois, a partir de R$ 49,90 por mês.">
+<meta property="og:image" content="https://chavetemporada.com.br/img/v2/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chavetemporada.com.br/">
@@ -28,6 +28,9 @@
 @font-face{font-family:"Inter Tight";src:url(/assets/fontes/inter-tight-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fontes/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url(/assets/fontes/fraunces-500-logo.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+/* reservas com as medidas da Sora e da Inter Tight: a tela não pula quando a fonte chega (ver V2-COMPONENTES.md, 14) */
+@font-face{font-family:"Sora fb";src:local("Arial"),local("Helvetica"),local("Roboto Regular"),local("Roboto-Regular");size-adjust:110.5%;ascent-override:87.8%;descent-override:26.2%;line-gap-override:0%}
+@font-face{font-family:"Inter Tight fb";src:local("Arial"),local("Helvetica"),local("Roboto Regular"),local("Roboto-Regular");size-adjust:95%;ascent-override:102%;descent-override:25.3%;line-gap-override:0%}
 
 :root{
   --noite:#0B0B0A; --noite-2:#141412; --noite-3:#1E1D1A;
@@ -39,8 +42,8 @@
   --tinta:#191813; --tinta-2:#5C594F; --tinta-3:#6B675E; --latao:#9A7420; --latao-texto:#80601A;
   --dia-linha:#E5E1D8; --dia-linha-2:#D3CFC4;
   --airbnb:#F47230; --booking:#2C86EA; --direto:#00B894; --zap:#25D366;
-  --f-titulo:"Sora","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-texto:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-titulo:"Sora","Sora fb","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-texto:"Inter Tight","Inter Tight fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --curva:cubic-bezier(.2,.8,.2,1);
   --margem:20px; --secao:56px;
@@ -77,6 +80,7 @@ h2 em{font-style:normal;color:var(--ouro)}
 .botao.largo{width:100%}
 .miudo{font-size:14px;line-height:1.45;color:var(--creme-texto-2)}
 .dia .miudo{color:var(--tinta-2)}
+.nw{white-space:nowrap}
 
 /* ---------- primeira tela ---------- */
 .heroi{position:relative;overflow:hidden;background:radial-gradient(90% 55% at 85% 8%,rgba(245,201,107,.10),transparent 70%),var(--noite)}
@@ -100,6 +104,8 @@ h2 em{font-style:normal;color:var(--ouro)}
 .exemplo{position:absolute;right:2px;top:-22px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--creme-texto-3)}
 .aviso{position:absolute;left:-34px;top:268px;width:236px;display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(40,38,33,.86),rgba(20,19,17,.84));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,248,230,.16),inset 0 1px 0 rgba(255,248,230,.10),0 24px 48px -16px rgba(0,0,0,.7);animation:sobe .7s var(--curva) .5s both}
 .aviso .ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--booking);color:#fff;font:600 14px/1 var(--f-texto)}
+.aviso .ic.ouro{background:var(--ouro);color:var(--ouro-tinta)}
+.aviso .ic svg{width:18px;height:18px}
 .aviso b{display:block;font:600 14.5px/1.25 var(--f-texto);color:var(--creme)}
 .aviso span{display:block;font-size:13px;line-height:1.3;color:var(--creme-texto-2);margin-top:2px}
 @keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

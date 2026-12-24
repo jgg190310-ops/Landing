@@ -10,183 +10,243 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://sdk.mercadopago.com">
 <link rel="preconnect" href="https://api.mercadopago.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fontes/inter-tight-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fontes/inter-tight-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fontes/sora-400.woff2" crossorigin>
 <style>
+/* Checkout no visual das páginas v2 (/assets/v2.css): mesmas cores, fontes, botão pílula de ouro, cantos e espaços.
+   Ids, campos, passos e textos legais são os mesmos de antes. No <script>, só entrou a medição da página de origem (lp no Lead e no StartTrial),
+   o subtítulo por página e o "vale R$ 479,90 cada" do Modelo 3D. */
+@font-face{font-family:"Sora";src:url(/assets/fontes/sora-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/assets/fontes/inter-tight-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/assets/fontes/inter-tight-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/assets/fontes/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/assets/fontes/fraunces-500-logo.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Sora fb";src:local("Arial"),local("Helvetica"),local("Roboto Regular"),local("Roboto-Regular");size-adjust:110.5%;ascent-override:87.8%;descent-override:26.2%;line-gap-override:0%} /* reservas com as medidas das fontes da marca (iguais às do /assets/v2.css) */
+@font-face{font-family:"Inter Tight fb";src:local("Arial"),local("Helvetica"),local("Roboto Regular"),local("Roboto-Regular");size-adjust:95%;ascent-override:102%;descent-override:25.3%;line-gap-override:0%}
 :root{
-  --preto:#0B0B0A; --p2:#121210; --p3:#1A1916; --linha:#26241F; --linha-2:#33312B;
-  --clara:#F4F1EA; --c2:#B5B1A6; --c3:#8A867C;
-  --ouro:#F5C96B; --verde:#00B894; --alerta:#E5483E; --zap:#25D366;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --noite:#0B0B0A; --noite-2:#141412; --noite-3:#1E1D1A;
+  --noite-linha:rgba(255,248,230,.10); --noite-linha-2:rgba(255,248,230,.18);
+  --creme:#F4F1EA; --creme-texto-2:#B5B1A6; --creme-texto-3:#8E8A80;
+  --ouro:#F5C96B; --ouro-tinta:#1A1508; --tinta:#191813;
+  --direto:#00B894; --zap:#25D366; --alerta:#E5483E;
+  --cofre:#121210; /* o mesmo fundo que o formulário do Mercado Pago usa (formBackgroundColor) */
+  --f-titulo:"Sora","Sora fb","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-texto:"Inter Tight","Inter Tight fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --margem:20px;
 }
+@media(min-width:640px){:root{--margem:40px}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--preto);-webkit-text-size-adjust:100%}
-body{font:400 16px/1.5 "Inter Tight",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--clara);background:var(--preto);-webkit-font-smoothing:antialiased;min-height:100vh}
+html{-webkit-text-size-adjust:100%;background:var(--noite)}
+html,body{overflow-x:clip}
+body{font:400 17px/1.55 var(--f-texto);color:var(--creme);background:radial-gradient(90% 480px at 85% 0%,rgba(245,201,107,.08),transparent 70%),var(--noite);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.faixa{text-align:center;padding:7px 12px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#2a2210;color:var(--ouro);border-bottom:1px solid rgba(245,201,107,.25)}
-.topo{max-width:1040px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none}
-.logo img{width:30px;height:30px}
-.entrar{font-size:14px;color:var(--c2);text-decoration:none;padding:10px 0}
-.entrar b{color:var(--clara);font-weight:600}
-.grade{max-width:1040px;margin:0 auto;padding:4px 20px 56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
-@media(max-width:860px){.grade{grid-template-columns:1fr;gap:14px;padding-top:0}}
-
-/* resumo da oferta: o custo total visível do começo ao fim */
-.resumo{position:sticky;top:20px;padding:28px;border:1px solid var(--linha);border-radius:22px;background:radial-gradient(120% 90% at 0% 0%,rgba(245,201,107,.10),transparent 60%),var(--p2)}
-.kick{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ouro)}
-.kick::before{content:"";width:20px;height:1.5px;background:var(--ouro)}
-h1{margin-top:14px;font-size:clamp(30px,4.2vw,46px);line-height:1;letter-spacing:-.05em;font-weight:700}
-h1 .ouro{color:var(--ouro)}
-.sub{margin-top:12px;color:var(--c2);font-size:16px}
-.contas{margin-top:20px;border-top:1px solid var(--linha)}
-.contas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15px}
-.contas span{color:var(--c2)}
-.contas .hoje b{font-size:26px;letter-spacing:-.03em}
-.linha-tempo{list-style:none;margin-top:20px}
-.linha-tempo li{position:relative;display:grid;grid-template-columns:22px 1fr;gap:12px;padding-bottom:16px}
-.linha-tempo li:last-child{padding-bottom:0}
-.linha-tempo li::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--linha-2)}
-.linha-tempo li:last-child::before{display:none}
-.ponto{width:22px;height:22px;border-radius:50%;border:2px solid var(--linha-2);background:var(--p2);display:grid;place-items:center;margin-top:1px}
-.ponto.on{border-color:var(--ouro);background:var(--ouro)}
-.ponto.on::after{content:"";width:7px;height:7px;border-radius:50%;background:#151410}
-.linha-tempo b{display:block;font-weight:600;font-size:15px}
-.linha-tempo small{color:var(--c2);font-size:14px}
-.garantias{margin-top:20px;display:grid;gap:8px;font-size:14.5px;color:var(--c2)}
-.garantias div{display:flex;gap:10px}
-.garantias svg{width:17px;height:17px;flex:none;color:var(--ouro);margin-top:2px}
-.abre-resumo{display:none;margin-top:12px;background:none;border:0;color:var(--ouro);font-size:14px;cursor:pointer;padding:8px 0;min-height:44px}
-@media(max-width:860px){
-  .resumo{position:static;padding:18px 18px 8px}
-  h1{font-size:28px;margin-top:10px}.sub{display:none}
-  .linha-tempo,.garantias{display:none}
-  .resumo.aberto .linha-tempo,.resumo.aberto .garantias{display:grid}
-  .resumo.aberto .sub{display:block}
-  .abre-resumo{display:inline-block}
-}
-
-/* formulário */
-.caixa{padding:28px;border:1px solid var(--linha);border-radius:22px;background:var(--p2)}
-@media(max-width:860px){.caixa{padding:20px 16px}}
-.passos{display:flex;gap:8px;margin-bottom:22px;font-size:13.5px}
-.passos span{flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:var(--p3);color:var(--c3);border:1px solid transparent}
-.passos span i{font:500 11px/1 var(--mono);font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha-2)}
-.passos span.at{color:var(--clara);border-color:rgba(245,201,107,.35)}
-.passos span.at i{background:var(--ouro);color:#151410;border-color:var(--ouro)}
-.passos span.ok i{background:var(--verde);border-color:var(--verde);color:#062b23}
-h2{font-size:22px;letter-spacing:-.03em;font-weight:650;margin-bottom:6px}
-.h2-sub{color:var(--c2);font-size:14.5px;margin-bottom:20px}
-label{display:block;font-size:14.5px;font-weight:500;margin-bottom:7px}
-label .op{color:var(--c3);font-weight:400}
-.campo{margin-bottom:18px}
-.campo small{display:block;margin-top:6px;font-size:13px;color:var(--c3)}
-input{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--linha-2);background:var(--preto);color:var(--clara);font:500 17px "Inter Tight",sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
-input::placeholder{color:#55524a;font-weight:400}
-input:focus{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(245,201,107,.14)}
-.campo.tem-erro input{border-color:var(--alerta)}
-.campo.certo input{border-color:rgba(0,184,148,.55)}
-.erro-msg{display:none;color:#ff9b93;font-size:13.5px;margin-top:6px}
-.campo.tem-erro .erro-msg{display:block}
-.senha{position:relative}
-.senha input{padding-right:92px}
-.senha button{position:absolute;right:6px;top:6px;height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--p3);color:var(--c2);font-size:14px;cursor:pointer}
-.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
-.plano{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 14px 13px;border-radius:12px;border:1px solid var(--linha-2);background:var(--preto);cursor:pointer;min-height:72px;transition:border-color .15s,background .15s}
-.plano input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-.plano b{font-size:16px;font-weight:600}.plano span{font-size:14px;color:var(--c2)}.plano em{font-style:normal;font-size:12.5px;color:var(--ouro);margin-top:2px}
-.presente{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(245,201,107,.35);background:rgba(245,201,107,.07)}
-.presente b{display:block;font-size:14.5px;font-weight:600;color:var(--clara)}.presente small{display:block;margin-top:3px;font-size:13px;color:var(--c2)}
-.plano:has(input:checked){border-color:var(--ouro);background:rgba(245,201,107,.07);box-shadow:0 0 0 3px rgba(245,201,107,.12)}
-.plano:has(input:focus-visible){box-shadow:0 0 0 4px rgba(245,201,107,.25)}
-.campo.tem-erro .plano{border-color:var(--alerta)}
-.link-op{background:none;border:0;color:var(--ouro);font-size:14.5px;cursor:pointer;padding:6px 0;min-height:44px;margin:-4px 0 8px}
-.btn{width:100%;height:58px;border-radius:14px;border:0;background:var(--ouro);color:#151410;font:700 17px/1 "Inter Tight",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 40px -12px rgba(245,201,107,.6);transition:transform .15s,box-shadow .2s,opacity .2s;text-decoration:none}
-.btn:hover{box-shadow:0 0 0 4px rgba(245,201,107,.18),0 10px 40px -8px rgba(245,201,107,.7)}
-.btn:active{transform:scale(.99)}
-.btn[disabled]{opacity:.65;cursor:wait}
-.btn svg{width:18px;height:18px}
-.giro{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(21,20,16,.25);border-top-color:#151410;animation:g .7s linear infinite;display:none}
-.btn.ocupado .giro{display:block}.btn.ocupado svg{display:none}
-@keyframes g{to{transform:rotate(360deg)}}
-.sob-btn{margin-top:10px;text-align:center;font-size:13.5px;color:var(--c2)}
-.conta-linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--p3);font-size:14.5px;margin-bottom:18px}
-.conta-linha span{color:var(--c2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conta-linha span b{color:var(--clara);font-weight:500}
-.conta-linha button{background:none;border:0;color:var(--ouro);cursor:pointer;font-size:14px;padding:8px 0;flex:none}
-
-/* área do cartão reforçada: moldura, cadeado e quem processa */
-.cofre{border:1px solid rgba(0,184,148,.28);border-radius:16px;background:linear-gradient(180deg,rgba(0,184,148,.06),rgba(0,184,148,0) 120px),var(--p2);padding:18px}
-@media(max-width:860px){.cofre{padding:14px 12px}}
-.cofre-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.cofre-topo b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.cofre-topo b svg{width:17px;height:17px;color:var(--verde)}
-.bandeiras{display:flex;gap:5px}
-.bandeiras span{font:600 10.5px/1 "Inter Tight";padding:5px 7px;border-radius:6px;background:var(--p3);border:1px solid var(--linha-2);color:var(--c2);transition:all .15s}
-.bandeiras span.sel{background:var(--clara);color:#151410;border-color:var(--clara)}
-.cofre-nota{font-size:13.5px;color:#bfe9dd;margin-bottom:14px;display:flex;gap:8px}
-.cofre-nota svg{width:16px;height:16px;flex:none;color:var(--verde);margin-top:2px}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#brick{min-height:300px}
-.carregando{color:var(--c3);font-size:14px;padding:40px 0;text-align:center}
-.demo-dica{font:500 12px/1.55 var(--mono);color:var(--c3);margin-top:4px;padding:10px 12px;border:1px dashed var(--linha-2);border-radius:10px}
-.demo-dica b{color:var(--ouro);font-weight:500}
-.recusa{display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(229,72,62,.09);border:1px solid rgba(229,72,62,.35)}
-.recusa p{color:#ffc2bd;font-size:15px}
-.recusa .acoes{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.recusa .acoes a,.recusa .acoes button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--linha-2);background:var(--p3)}
-.recusa .acoes a svg{width:16px;height:16px;color:var(--zap)}
-.confianca{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:var(--c3)}
-.confianca span{display:flex;align-items:center;gap:6px}
-.confianca svg{width:14px;height:14px}
-.termos-txt{margin-top:14px;text-align:center;font-size:12.5px;color:var(--c3)}
-.termos-txt button{background:none;border:0;color:var(--c2);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0}
-.termos-box{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--p3);font-size:13.5px;color:var(--c2);line-height:1.55}
-.termos-box ul{padding-left:18px;display:grid;gap:6px}
-.termos-box a{color:var(--clara)}
-
-/* dúvidas: as objeções respondidas onde surgem */
-.duvidas{margin-top:22px;border-top:1px solid var(--linha);padding-top:8px}
-.duvidas h3{font-size:14px;color:var(--c3);font-weight:500;margin:10px 0 4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em}
-details{border-bottom:1px solid var(--linha)}
-summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-size:15px;font-weight:500;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:12px;color:var(--ouro);font-size:20px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
-
-/* pronto */
-.pronto{display:none;text-align:center;padding:10px 2px}
-.selo{width:72px;height:72px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(245,201,107,.12);border:1px solid rgba(245,201,107,.4);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
-.selo svg{width:34px;height:34px;color:var(--ouro)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-.pronto h2{margin-top:18px;font-size:30px;letter-spacing:-.04em;line-height:1.05}
-.pronto>p{margin-top:8px;color:var(--c2)}
-.ficha{margin:20px auto 0;max-width:400px;text-align:left;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
-.ficha div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14.5px}
-.ficha div+div{border-top:1px solid var(--linha)}
-.ficha span{color:var(--c2)}
-.ficha b{font-weight:600;text-align:right;word-break:break-all}
-.ficha code{font:500 13px var(--mono);color:var(--ouro)}
-.pronto .btn{max-width:400px;margin:20px auto 0}
-.proximos{max-width:400px;margin:18px auto 0;text-align:left;font-size:14.5px;color:var(--c2);display:grid;gap:8px}
-.proximos div{display:flex;gap:10px}
-.proximos i{font:500 11px/20px var(--mono);font-style:normal;width:20px;height:20px;border-radius:50%;text-align:center;flex:none;background:var(--p3);color:var(--ouro)}
-.chave-rec{max-width:400px;margin:20px auto 0;text-align:left;padding:16px;border-radius:14px;border:1px solid rgba(245,201,107,.4);background:rgba(245,201,107,.06)}
-.chave-rec b{display:block;font-size:15.5px}
-.chave-rec p{margin-top:6px;font-size:14px;color:var(--c2)}
-.chave-rec code{display:block;margin-top:12px;font:500 19px/1.3 var(--mono);letter-spacing:.06em;color:var(--ouro);word-break:break-all}
-.chave-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chave-acoes button,.chave-acoes a{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--linha-2);background:var(--p3);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
-.aviso-conta{margin-top:12px;font-size:14px;color:#ffc2bd}
-.aviso-conta a{color:var(--ouro)}
-.pronto .obs{margin-top:16px;font-size:12.5px;color:var(--c3)}
 [hidden]{display:none!important}
 
-@media(max-width:860px){.assinado .resumo{display:none}}
+.faixa{text-align:center;padding:8px 14px;font:500 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:#211B0E;color:var(--ouro);border-bottom:1px solid rgba(245,201,107,.25)}
+.topo{max-width:1120px;height:58px;margin:0 auto;padding:0 var(--margem);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font:500 23px/1 "Fraunces",Georgia,serif;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+.entrar{font-size:14px;color:var(--creme-texto-2);text-decoration:none;padding:12px 0}
+.entrar b{color:var(--creme);font-weight:600}
+.grade{max-width:1120px;margin:0 auto;padding:12px var(--margem) 64px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:40px;align-items:start}
+
+/* ---------- resumo: o custo do começo ao fim e o que vem na assinatura ---------- */
+.resumo{padding:32px;border-radius:24px;background:linear-gradient(180deg,rgba(255,248,230,.05),rgba(255,248,230,.02));box-shadow:inset 0 0 0 1px var(--noite-linha-2)}
+.kick{display:inline-flex;align-items:center;gap:12px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro)}
+.kick::before{content:"";flex:none;width:28px;height:1px;background:currentColor;opacity:.8}
+h1{margin-top:14px;font:400 clamp(32px,3.4vw,44px)/1.06 var(--f-titulo);letter-spacing:-.04em;text-wrap:balance}
+h1 .ouro{color:var(--ouro)}
+.sub{margin-top:12px;font-size:17px;line-height:1.5;color:var(--creme-texto-2)}
+.contas{margin-top:22px;border-top:1px dashed var(--noite-linha-2)}
+.contas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px dashed var(--noite-linha-2);font-size:16px}
+.contas span{color:var(--creme-texto-2)}
+.contas b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.contas .hoje b{font:400 34px/1 var(--f-titulo);letter-spacing:-.04em}
+.pilha-ck{margin-top:24px}
+.pk-curto{display:none}
+.pk-tit{font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--creme-texto-3)}
+.pilha-ck ul{list-style:none;margin-top:10px;border-top:1px dashed var(--noite-linha-2)}
+.pilha-ck li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--noite-linha-2);font-size:16px;line-height:1.35}
+.pilha-ck li em{flex:none;font:500 13px/1.3 var(--f-mono);font-style:normal;color:var(--creme-texto-2);white-space:nowrap}
+.pilha-ck li.de-brinde em{color:var(--ouro)}
+.brinde{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:6px;border-radius:999px;font:500 10.5px/1 var(--f-mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);background:rgba(245,201,107,.10);box-shadow:inset 0 0 0 1px rgba(245,201,107,.45);vertical-align:2px;white-space:nowrap}
+.pk-soma{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;font:500 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--creme-texto-2)}
+.pk-soma b{font-weight:500;color:var(--ouro)}
+.pilha-ck small{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:var(--creme-texto-3)}
+.linha-tempo{list-style:none;margin-top:26px}
+.linha-tempo li{position:relative;display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:16px}
+.linha-tempo li:last-child{padding-bottom:0}
+.linha-tempo li::before{content:"";position:absolute;left:10px;top:25px;bottom:2px;width:2px;border-radius:2px;background:var(--noite-linha-2)}
+.linha-tempo li:last-child::before{display:none}
+.ponto{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--noite-linha-2);display:grid;place-items:center;margin-top:1px}
+.ponto.on{background:var(--ouro);box-shadow:none}
+.ponto.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ouro-tinta)}
+.linha-tempo b{display:block;font-weight:600;font-size:16px}
+.linha-tempo small{display:block;color:var(--creme-texto-2);font-size:15px;line-height:1.45}
+.garantias{margin-top:24px;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--creme-texto-2)}
+.garantias div{display:flex;gap:10px}
+.garantias svg{width:16px;height:16px;flex:none;color:var(--ouro);margin-top:3px}
+.abre-resumo{display:none;align-items:center;gap:10px;min-height:44px;padding:0;background:none;border:0;color:var(--ouro);font:600 15px/1 var(--f-texto);cursor:pointer}
+.abre-resumo::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s var(--curva)}
+.abre-resumo[aria-expanded="true"]::after{margin-top:3px;transform:rotate(-135deg)}
+
+/* ---------- formulário ---------- */
+.caixa{padding:32px;border-radius:24px;background:var(--noite-2);box-shadow:inset 0 0 0 1px var(--noite-linha)}
+.passos{display:flex;gap:8px;margin-bottom:24px}
+.passos span{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--noite-3);color:var(--creme-texto-3);font:600 14px/1.2 var(--f-texto)}
+.passos span i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:500 12px/1 var(--f-mono);font-style:normal;box-shadow:inset 0 0 0 1px var(--noite-linha-2)}
+.passos span.at{color:var(--creme);background:rgba(245,201,107,.07);box-shadow:inset 0 0 0 1px rgba(245,201,107,.45)}
+.passos span.at i{background:var(--ouro);color:var(--ouro-tinta);box-shadow:none}
+.passos span.ok{color:var(--creme-texto-2)}
+.passos span.ok i{background:var(--direto);color:#062b23;box-shadow:none}
+h2{margin-bottom:8px;font:400 27px/1.15 var(--f-titulo);letter-spacing:-.03em;text-wrap:balance}
+.h2-sub{margin-bottom:22px;font-size:15.5px;line-height:1.5;color:var(--creme-texto-2)}
+.h2-sub b{color:var(--creme);font-weight:600}
+label{display:block;margin-bottom:8px;font:600 15px/1.35 var(--f-texto)}
+label .op{color:var(--creme-texto-3);font-weight:400}
+.campo{margin-bottom:20px}
+.campo small{display:block;margin-top:7px;font-size:14px;line-height:1.45;color:var(--creme-texto-3)}
+input{width:100%;height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--noite-linha-2);background:var(--noite);color:var(--creme);font:400 17px var(--f-texto);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#77736A}
+input:focus{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(245,201,107,.16)}
+input[readonly]{color:var(--creme-texto-2)}
+.campo.tem-erro input{border-color:var(--alerta)}
+.campo.certo input{border-color:rgba(0,184,148,.6)}
+.erro-msg{display:none;margin-top:7px;font-size:14px;line-height:1.45;color:#ff9b93}
+.campo.tem-erro .erro-msg{display:block}
+.senha{position:relative}
+.senha input{padding-right:104px}
+.senha button{position:absolute;right:7px;top:7px;height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--noite-3);color:var(--creme-texto-2);font:600 14px/1 var(--f-texto);cursor:pointer}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plano{position:relative;display:flex;flex-direction:column;gap:2px;min-height:78px;margin:0;padding:14px 14px 13px 16px;border-radius:16px;background:var(--noite-3);box-shadow:inset 0 0 0 1px var(--noite-linha-2);cursor:pointer;transition:box-shadow .18s,background-color .18s}
+.plano input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.plano b{padding-right:24px;font:600 16px/1.3 var(--f-texto);color:var(--creme)}
+.plano span{font:400 15px/1.35 var(--f-texto);color:var(--creme-texto-2);font-variant-numeric:tabular-nums}
+.plano em{margin-top:2px;font-style:normal;font-weight:400;font-size:14px;line-height:1.35;color:var(--ouro)}
+.plano:hover{box-shadow:inset 0 0 0 1px rgba(245,201,107,.55)}
+.plano:has(input:checked){background:rgba(245,201,107,.08);box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.plano:has(input:checked)::after{content:"";position:absolute;right:12px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1508' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.plano:has(input:focus-visible){box-shadow:inset 0 0 0 1.5px var(--ouro),0 0 0 4px rgba(245,201,107,.25)}
+.campo.tem-erro .plano{box-shadow:inset 0 0 0 1px var(--alerta)}
+.campo .planos+small{margin-top:10px}
+.link-op{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 10px;padding:0;background:none;border:0;color:var(--ouro);font:600 15px/1 var(--f-texto);cursor:pointer}
+.btn{width:100%;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--ouro);color:var(--ouro-tinta);font:600 17px/1 var(--f-texto);letter-spacing:-.005em;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(245,201,107,.5);transition:transform .18s var(--curva),background-color .18s,opacity .2s}
+.btn:hover{background:#F8D483}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn svg{width:18px;height:18px;flex:none}
+.giro{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(26,21,8,.25);border-top-color:var(--ouro-tinta);animation:g .7s linear infinite}
+.btn.ocupado .giro{display:block}.btn.ocupado svg{display:none}
+@keyframes g{to{transform:rotate(360deg)}}
+.sob-btn{margin-top:12px;text-align:center;font-size:14px;line-height:1.45;color:var(--creme-texto-2)}
+.aviso-conta{margin-top:10px;font-size:14px;line-height:1.45;color:#ffc2bd}
+.aviso-conta a{color:var(--ouro);font-weight:600}
+
+/* passo 2: a conta e o plano escolhidos, à vista, logo acima do cartão */
+.conta-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;margin-bottom:16px;padding:4px 6px 12px 16px;border-radius:14px;background:var(--noite-3);font-size:15px;line-height:1.4}
+.conta-linha span{min-width:0;color:var(--creme-texto-2)}
+.cl-conta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-plano{grid-column:1/-1;padding-right:10px}
+.conta-linha b{color:var(--creme);font-weight:600}
+.conta-linha button{min-height:44px;padding:0 10px;background:none;border:0;color:var(--ouro);font:600 15px/1 var(--f-texto);cursor:pointer}
+.cofre{padding:20px;border-radius:20px;background:linear-gradient(180deg,rgba(0,184,148,.06),rgba(0,184,148,0) 120px),var(--cofre);box-shadow:inset 0 0 0 1px rgba(0,184,148,.30)}
+.cofre-topo{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:12px}
+.cofre-topo b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.cofre-topo b svg{width:18px;height:18px;color:var(--direto)}
+.bandeiras{display:flex;flex-wrap:wrap;gap:5px}
+.bandeiras span{padding:5px 8px;border-radius:8px;background:var(--noite-3);box-shadow:inset 0 0 0 1px var(--noite-linha-2);color:var(--creme-texto-2);font:600 11.5px/1 var(--f-texto);transition:background-color .15s,color .15s}
+.bandeiras span.sel{background:var(--creme);color:var(--tinta);box-shadow:none}
+.cofre-nota{display:flex;gap:8px;margin-bottom:16px;font-size:14px;line-height:1.45;color:#bfe9dd}
+.cofre-nota svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--direto)}
+.duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.duas label{font-size:14px;white-space:nowrap}
+#brick{min-height:300px}
+.carregando{padding:40px 0;text-align:center;font-size:15px;color:var(--creme-texto-3)}
+.demo-dica{margin-top:4px;padding:10px 12px;border-radius:12px;border:1px dashed var(--noite-linha-2);font:500 12px/1.55 var(--f-mono);color:var(--creme-texto-3)}
+.demo-dica b{color:var(--ouro);font-weight:500}
+.recusa{display:none;margin-top:16px;padding:16px;border-radius:16px;background:rgba(229,72,62,.09);box-shadow:inset 0 0 0 1px rgba(229,72,62,.38)}
+.recusa p{font-size:15px;line-height:1.5;color:#ffc2bd}
+.recusa .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.recusa .acoes a,.recusa .acoes button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--noite-3);box-shadow:inset 0 0 0 1px var(--noite-linha-2);color:var(--creme);font:600 15px/1 var(--f-texto);text-decoration:none;cursor:pointer}
+.recusa .acoes a svg{width:16px;height:16px;color:var(--zap)}
+.confianca{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--creme-texto-3)}
+.confianca span{display:flex;align-items:center;gap:6px}
+.confianca svg{width:15px;height:15px;flex:none}
+.termos-txt{margin-top:12px;text-align:center;font-size:14px;line-height:1.5;color:var(--creme-texto-3)}
+.termos-txt button{padding:0;background:none;border:0;color:var(--creme-texto-2);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.termos-box{display:none;margin-top:12px;padding:16px;border-radius:14px;background:var(--noite-3);font-size:14px;line-height:1.55;color:var(--creme-texto-2)}
+.termos-box ul{display:grid;gap:6px;padding-left:18px}
+.termos-box a{color:var(--creme)}
+
+/* dúvidas: as objeções respondidas onde surgem */
+.duvidas{margin-top:30px;padding-top:10px;border-top:1px solid var(--noite-linha)}
+.duvidas h3{margin:12px 0 4px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--creme-texto-3)}
+details{border-bottom:1px solid var(--noite-linha)}
+summary{position:relative;min-height:44px;padding:15px 36px 15px 0;list-style:none;font:600 16px/1.4 var(--f-texto);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-52%);font:400 26px/1 var(--f-texto);color:var(--ouro);transition:transform .2s}
+details[open] summary::after{transform:translateY(-52%) rotate(45deg)}
+details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-texto-2)}
+
+/* pronto: conta criada */
+.pronto{display:none;padding:12px 0 4px;text-align:center}
+.selo{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:var(--ouro-tinta);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 26px -14px rgba(245,201,107,.5)}
+.selo svg{width:30px;height:30px}
+.pronto h2{margin:20px 0 0;font-size:clamp(30px,7vw,40px);line-height:1.08;letter-spacing:-.035em}
+.pronto>h2+p{margin-top:8px;font-size:17px;color:var(--creme-texto-2)}
+.ficha{max-width:420px;margin:22px auto 0;text-align:left;border-radius:20px;background:linear-gradient(180deg,rgba(255,248,230,.05),rgba(255,248,230,.02));box-shadow:inset 0 0 0 1px var(--noite-linha-2)}
+.ficha div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 18px;font-size:15px}
+.ficha div+div{border-top:1px dashed var(--noite-linha-2)}
+.ficha span{flex:none;color:var(--creme-texto-2)}
+.ficha b{min-width:0;font-weight:600;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ficha code{font:500 13px var(--f-mono);color:var(--ouro)}
+.pronto .btn{max-width:420px;margin:22px auto 0}
+.proximos{display:grid;gap:10px;max-width:420px;margin:20px auto 0;text-align:left;font-size:15px;line-height:1.5;color:var(--creme-texto-2)}
+.proximos div{position:relative;padding-left:36px}
+.proximos i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--noite-3);box-shadow:inset 0 0 0 1px rgba(245,201,107,.4);color:var(--ouro);font:500 12px/24px var(--f-mono);font-style:normal;text-align:center}
+.proximos a{color:var(--creme);font-weight:600;text-underline-offset:3px}
+.pronto .obs{margin-top:18px;font-size:14px;line-height:1.45;color:var(--creme-texto-3)}
+
+@media(min-width:861px) and (min-height:1000px){.resumo{position:sticky;top:20px}}
+@media(max-width:860px){
+  .grade{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:4px;padding-bottom:48px}
+  .resumo{padding:18px 18px 6px;border-radius:20px}
+  h1{margin-top:10px;font-size:28px}
+  .sub,.linha-tempo,.garantias{display:none}
+  .contas{margin-top:14px}
+  .contas div{padding:9px 0;font-size:15px}
+  .contas .hoje b{font-size:28px}
+  .pilha-ck{margin-top:12px}
+  .pk-curto{display:block;font-size:14px;line-height:1.5;color:var(--creme-texto-2)}
+  .pk-curto b{color:var(--creme);font-weight:600}
+  .pilha-ck .pk-tit,.pilha-ck ul,.pilha-ck .pk-soma,.pilha-ck small{display:none}
+  .abre-resumo{display:inline-flex}
+  .resumo.aberto .sub,.resumo.aberto .pilha-ck .pk-tit,.resumo.aberto .pilha-ck ul,.resumo.aberto .pilha-ck small{display:block}
+  .resumo.aberto .pilha-ck .pk-soma{display:flex}
+  .resumo.aberto .pk-curto{display:none}
+  .resumo.aberto .linha-tempo,.resumo.aberto .garantias{display:grid}
+  .resumo.aberto .linha-tempo{margin-top:20px}
+  .resumo.aberto .garantias{margin:18px 0 6px}
+  .caixa{padding:4px 0 0;border-radius:0;background:none;box-shadow:none}
+  #f1 .h2-sub{display:none}
+  #f1 h2{margin-bottom:16px}
+  h2{font-size:25px}
+  .cofre{padding:16px 14px}
+  .cofre .campo{margin-bottom:16px}
+  #f2 .h2-sub{margin-bottom:16px}
+  .assinado .resumo{display:none}
+  .ficha div:first-child{flex-direction:column;gap:2px}
+  .ficha div:first-child b{text-align:left}
+}
+@media(max-width:480px){
+  .pilha-ck li{flex-direction:column;gap:2px}
+  .pilha-ck li .brinde{margin-left:8px}
+}
 </style>
 </head>
 <body>
@@ -200,21 +260,39 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
   <aside class="resumo" id="resumo" aria-label="Resumo da assinatura">
     <div class="kick">Condição de lançamento</div>
     <h1>15 dias <span class="ouro">grátis</span> no Chave.</h1>
-    <p class="sub">As reservas do Airbnb, do Booking e do WhatsApp num calendário só, e quanto sobrou no fim do mês.</p>
+    <p class="sub" id="r-sub">As reservas do Airbnb, do Booking e do WhatsApp num calendário só, e quanto sobrou no fim do mês.</p>
+    <script>/* subtítulo de acordo com a página de onde a pessoa veio (lp=...), para não perder o fio da promessa */
+    (function(){try{var l=new URLSearchParams(location.search).get('lp')||JSON.parse(sessionStorage.getItem('ck:o')||'{}').lp,t={
+      oferta:'Assistente com IA, Modelo 3D da casa, gestão do Airbnb e do Booking e a Escola Chave de brinde, numa assinatura só.',
+      escola:'A Escola Chave já vem nos 15 dias grátis, junto com o painel de quem aluga no Airbnb e no Booking.',
+      '3d':'O painel de quem aluga no Airbnb e no Booking. O modelo 3D da casa libera com a 1ª mensalidade.',
+      assistente:'Pergunte por texto ou voz e a Assistente responde com os dados das suas casas.'}[l];if(t)document.getElementById('r-sub').textContent=t;}catch(e){}})();
+    </script>
     <div class="contas">
       <div class="hoje"><span>Você paga hoje</span><b>R$ 0,00</b></div>
-      <div><span id="r-depois">Depois do teste</span><b id="r-valor">a partir de R$ 49,90/mês</b></div>
+      <div><span id="r-depois">Depois do teste</span><b id="r-valor">a partir de R$&nbsp;49,90/mês</b></div>
     </div>
-    <div class="presente so3d"><b>De presente: o modelo 3D <span id="r-m3d">de cada casa do plano</span></b><small>Vale R$ 479,90 cada. Libera com a 1ª mensalidade.</small></div>
+    <div class="pilha-ck">
+      <p class="pk-curto"><b>Na assinatura:</b> Assistente com IA, Modelo 3D, Gestão de Airbnb e Booking e a Escola Chave de brinde. Somando, passa de R$&nbsp;800.</p>
+      <p class="pk-tit">O que vem na assinatura</p>
+      <ul>
+        <li><span>Assistente com IA</span><em>vale R$ 120/mês</em></li>
+        <li class="so3d"><span>Modelo 3D <span id="r-m3d">de cada casa do plano</span></span><em id="r-m3d-v">vale R$ 479,90 cada</em></li>
+        <li><span>Gestão de Airbnb e Booking</span><em>vale R$ 129,90/mês</em></li>
+        <li class="de-brinde"><span>Escola Chave<i class="brinde">De brinde</i></span><em>vale R$ 96,50</em></li>
+      </ul>
+      <p class="pk-soma"><span>Somando</span><b>passa de R$ 800</b></p>
+      <small>A Escola Chave (6 cursos, 15 ferramentas e certificado de curso livre) já vem nos 15 dias grátis. O Modelo 3D vale R$&nbsp;479,90 cada, libera com a 1ª mensalidade e fica pronto em até 2 dias úteis.</small>
+    </div>
     <ol class="linha-tempo">
       <li><span class="ponto on"></span><div><b>Hoje</b><small>O painel abre na hora, com tudo liberado para as suas casas.</small></div></li>
-      <li><span class="ponto"></span><div><b id="t-aviso">—</b><small>O teste está acabando. Se não quiser seguir, cancele até esse dia pelo app do Mercado Pago.</small></div></li>
-      <li><span class="ponto"></span><div><b id="t-cobra">—</b><small id="t-cobra-txt">Primeira mensalidade do seu plano. Depois, uma vez por mês, no mesmo dia.</small><small class="so3d">Libera o seu modelo 3D.</small></div></li>
+      <li><span class="ponto"></span><div><b id="t-aviso"></b><small>O teste está acabando. Se não quiser seguir, cancele até esse dia pelo app do Mercado Pago.</small></div></li>
+      <li><span class="ponto"></span><div><b id="t-cobra"></b><small id="t-cobra-txt">Primeira mensalidade do seu plano. Depois, uma vez por mês, no mesmo dia.</small><small class="so3d">Libera o seu modelo 3D.</small></div></li>
     </ol>
     <div class="garantias">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem fidelidade e sem multa para cancelar</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem taxa por reserva: o preço é fixo, em real</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Não pede a senha do Airbnb: usa só o link do calendário</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem fidelidade e sem multa para cancelar</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem taxa por reserva: o preço é fixo, em real</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Não pede a senha do Airbnb: usa só o link do calendário</div>
     </div>
     <button class="abre-resumo" type="button" id="abre-resumo" aria-expanded="false">Como funciona a cobrança</button>
   </aside>
@@ -264,8 +342,8 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
       <!-- PASSO 2: cartão, com a área reforçada -->
       <form id="f2" novalidate hidden>
         <h2>Cartão para depois do teste</h2>
-        <p class="h2-sub">Nada é cobrado hoje. O cartão só é usado em <b id="h-cobra">—</b>, se você não cancelar.</p>
-        <div class="conta-linha"><span>Conta: <b id="c-mostra">—</b></span><button type="button" id="alterar">Alterar</button></div>
+        <p class="h2-sub">Nada é cobrado hoje. O cartão só é usado em <b id="h-cobra"></b>, se você não cancelar.</p>
+        <div class="conta-linha"><span class="cl-conta">Conta: <b id="c-mostra"></b></span><button type="button" id="alterar">Alterar</button><span class="cl-plano">Plano: <b class="n-plano">1 casa</b> · <b class="v-plano">R$ 49,90</b>/mês</span></div>
         <div class="cofre">
           <div class="cofre-topo">
             <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Cartão de crédito</b>
@@ -319,14 +397,14 @@ details p{padding:0 0 14px;color:var(--c2);font-size:14.5px}
     </div>
 
     <div class="pronto" id="pronto">
-      <div class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <div class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2>Sua conta está pronta.</h2>
       <p>Os 15 dias grátis começaram agora.</p>
       <div class="ficha">
-        <div><span>Conta</span><b id="p-email">—</b></div>
-        <div><span>Grátis até</span><b id="p-ate">—</b></div>
-        <div><span>1ª mensalidade</span><b id="p-cobra">—</b></div>
-        
+        <div><span>Conta</span><b id="p-email"></b></div>
+        <div><span>Grátis até</span><b id="p-ate"></b></div>
+        <div><span>1ª mensalidade</span><b id="p-cobra"></b></div>
+
       </div>
       <a class="btn" href="https://painelchave.com.br/?entrar=1" id="abrir">Abrir meu painel</a>
       <p class="sob-btn">No painel, entre com o seu e-mail e a senha que você acabou de criar.</p>
@@ -354,7 +432,7 @@ const CARTOES_TESTE = ['5031433215406351', '4235647728025682', '375365153556885'
 const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
 const sessao = ss('ck:s') || (ss('ck:s', (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2))), ss('ck:s'));
 const q = new URLSearchParams(location.search), origem = JSON.parse(ss('ck:o') || '{}');
-['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ref'].forEach(k => { if (q.get(k)) origem[k] = q.get(k); });
+['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'ref', 'lp'].forEach(k => { if (q.get(k)) origem[k] = q.get(k); }); // lp: a página de venda de onde a pessoa veio (home, oferta, escola, 3d, assistente)
 // veio pelo link de indicação de alguém (?ind=CÓDIGO): o código vai no checkout e dá um mês grátis a quem indicou
 if (/^[A-Za-z0-9]{6,10}$/.test(q.get('ind') || '')) ss('ck:ind', q.get('ind').toUpperCase());
 ss('ck:o', JSON.stringify(origem));
@@ -392,6 +470,7 @@ function escolher(id, registrar) {
   estado('c-plano', true);
   $('r-valor').textContent = v + '/mês';
   $('r-m3d').textContent = { c1: 'da sua casa', c5: 'de até 5 casas', c10: 'de até 10 casas', c99: 'de cada uma das suas casas' }[PLANO];
+  $('r-m3d-v').textContent = PLANO === 'c1' ? 'vale R$ 479,90' : 'vale R$ 479,90 cada';
   $('t-cobra-txt').textContent = `Primeira mensalidade de ${v} (${p.nome.toLowerCase()}). Depois, uma vez por mês, no mesmo dia.`;
   $('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: ${v}. Cancele antes, se não quiser seguir.`;
   document.querySelectorAll('.v-plano').forEach(e => e.textContent = v);
@@ -405,7 +484,7 @@ document.querySelectorAll('input[name=plano]').forEach(i => i.addEventListener('
 const hoje = new Date(), cobra = addDias(hoje, 15), aviso = addDias(hoje, 13);
 $('t-aviso').textContent = 'Dia ' + dataBR(aviso);
 $('t-cobra').textContent = 'Dia ' + dataBR(cobra);
-$('r-depois').textContent = 'A partir de ' + dataBR(cobra);
+$('r-depois').textContent = 'De ' + dataBR(cobra) + ' em diante';
 $('h-cobra').textContent = diaLongo(cobra);
 $('sob-b2').textContent = `Hoje: R$ 0,00. Em ${diaLongo(cobra)}: o valor do seu plano. Cancele antes, se não quiser seguir.`;
 { const q = new URLSearchParams(location.search).get('plano'); if (q) escolher(q, false); }
@@ -547,7 +626,7 @@ $('f1').addEventListener('submit', async ev => {
   }
   b.disabled = false; b.classList.remove('ocupado'); $('sob-b1').textContent = 'Falta só o cartão. Nada é cobrado hoje.';
   $('senha').value = ''; // a senha já virou o segredo da conta: não fica na página
-  evento('conta_ok'); px('track', 'Lead', { content_name: OF3D ? 'oferta-3d' : 'oferta-base' });
+  evento('conta_ok'); px('track', 'Lead', { content_name: OF3D ? 'oferta-3d' : 'oferta-base', lp: origem.lp || 'direto' });
   if (CFG && CFG.modo === 'fechado') { location.href = PAINEL + '?entrar=1&email=' + encodeURIComponent(e) + (PLANO ? '&plano=' + PLANO : ''); return; } // sem o cartão por aqui: termina no painel
   irPasso(2);
 });
@@ -626,7 +705,7 @@ $('f2').addEventListener('submit', async ev => {
   }
   if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
   const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });
-  evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6, content_name: OF3D ? 'oferta-3d' : 'oferta-base', content_category: PLANO });
+  evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6, content_name: OF3D ? 'oferta-3d' : 'oferta-base', content_category: PLANO, lp: origem.lp || 'direto' });
   $('fluxo').hidden = true; $('pronto').style.display = 'block'; document.body.classList.add('assinado');
   const ate = new Date(r.ate + 'T12:00:00'), pc = r.dias > 0 ? ate : new Date();
   $('p-email').textContent = CONTA.email; $('p-ate').textContent = r.dias > 0 ? dataBR(addDias(ate, -1)) : 'sem dias grátis';

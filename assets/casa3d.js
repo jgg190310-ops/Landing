@@ -177,12 +177,18 @@ function iniciar(host) {
     agua.material.emissiveIntensity = 0.32 + Math.sin(tempo * 1.6) * 0.05;
     fogoLuz.intensity = 5.5 + Math.sin(tempo * 9) * 0.8 + Math.sin(tempo * 13) * 0.5;
     renderer.render(scene, camera);
-    const w = host.clientWidth, h = host.clientHeight, pequeno = w < 600;
-    rotulos.forEach(({ el, p }, i) => {
+    const w = host.clientWidth, h = host.clientHeight, pequeno = w < 600, postos = [];
+    rotulos.forEach((o, i) => {
+      const { el, p } = o;
       v.copy(p).project(camera);
-      const frente = v.z < 1 && (p.x * camera.position.x + p.z * camera.position.z) / r > -4 && !(pequeno && i === 1);
-      const meia = (el.offsetWidth || 120) / 2 + 8, x = Math.min(w - meia, Math.max(meia, (v.x * 0.5 + 0.5) * w)); // não deixa o rótulo sair da moldura
-      el.style.transform = `translate(${x}px, ${(-v.y * 0.5 + 0.5) * h}px) translate(-50%, -130%)`;
+      let frente = v.z < 1 && (p.x * camera.position.x + p.z * camera.position.z) / r > -4 && !(pequeno && i === 1);
+      if (!o.w) { o.w = el.offsetWidth; o.h = el.offsetHeight; } // o tamanho do rótulo não muda: mede uma vez
+      const ew = o.w || 120, eh = o.h || 26, meia = ew / 2 + 8, x = Math.min(w - meia, Math.max(meia, (v.x * 0.5 + 0.5) * w)), y = (-v.y * 0.5 + 0.5) * h; // não deixa o rótulo sair da moldura
+      // não deixa um rótulo em cima do outro: o que vem antes na lista tem a vez; no celular, no máximo 3 ao mesmo tempo
+      const c = { l: x - ew / 2 - 6, r: x + ew / 2 + 6, t: y - 1.3 * eh - 4, b: y - 0.3 * eh + 4 };
+      if (frente && ((pequeno && postos.length >= 3) || postos.some(d => c.l < d.r && c.r > d.l && c.t < d.b && c.b > d.t))) frente = false;
+      if (frente) postos.push(c);
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -130%)`;
       el.style.opacity = frente ? 1 : 0;
     });
     if (visivel) requestAnimationFrame(quadro);
