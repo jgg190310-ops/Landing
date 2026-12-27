@@ -62,6 +62,7 @@ Por que assim: com o `v2.css` num `<link>` comum no `<head>`, a primeira tela at
 <footer> ... </footer>
 <div class="barra"> ... </div>
 
+<script src="/assets/medir.js" defer></script>
 <script src="/assets/lp.js" defer></script>
 <script src="/assets/v2.js" defer></script>
 </body>

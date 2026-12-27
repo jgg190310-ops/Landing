@@ -442,6 +442,7 @@ details p{padding:0 0 16px;font-size:15px;line-height:1.5;color:var(--creme-text
   </section>
 </main>
 
+<script src="/assets/medir.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -468,12 +469,15 @@ const ua = navigator.userAgent, app = /Instagram/i.test(ua) ? 'instagram' : /FBA
 const disp = matchMedia('(pointer:coarse)').matches ? 'celular' : 'computador';
 const feitas = new Set(), noPixel = new Set();
 function evento(etapa, extra = {}, umaVez = true) {
-  if (umaVez && feitas.has(etapa)) return; feitas.add(etapa);
+  if (umaVez && feitas.has(etapa)) return;
+  if (!feitas.has(etapa) && CONTA_DASH.includes(etapa) && window.chaveMedir) chaveMedir('checkout', etapa);
+  feitas.add(etapa);
   const b = JSON.stringify({ sessao, etapa, disp, app, origem, ...extra });
   if (!NO_AR) console.log('[funil]', b); // na landing não há servidor de funil: o Meta mede pelo Pixel
   if (!noPixel.has(etapa)) { noPixel.add(etapa); px('trackCustom', 'Ck_' + etapa, { app, disp }); } // cada etapa vai 1x por visita ao Pixel, só com o app e o aparelho: mostra onde a pessoa para
 }
 // Pixel só no domínio de verdade, para o teste local não sujar os dados do Meta
+const CONTA_DASH = ['abriu', 'email_ok', 'conta_ok', 'cartao_visto', 'enviou', 'recusado', 'assinou']; // as etapas que o dashboard interno mostra
 const NO_AR = /(^|\.)(chavetemporada|painelchave)\.com\.br$/.test(location.hostname);
 const px = (...a) => { if (NO_AR && window.fbq) fbq(...a); };
 if (NO_AR) { !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1867295224519431'); fbq('track', 'PageView'); }
@@ -543,7 +547,7 @@ const PAINEL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://lo
 // a versão dos termos no painel.js (TERMOS_V): quem assina aqui aceita o texto do link (painelchave.com.br/termos.html), que é
 // sempre o atual. A versão vem do próprio painel, para não ficar para trás quando os termos mudam: se ficasse, toda conta nova
 // já nasceria com o aviso "os termos mudaram". O número abaixo é só o de reserva, para quando o painel não responder.
-let TERMOS_V = '2026-12-21b';
+let TERMOS_V = '2026-12-27a';
 fetch(PAINEL + 'painel.js', { cache: 'no-cache' }).then(r => (r.ok ? r.text() : '')).then(t => { const m = /const TERMOS_V = '([0-9a-z-]+)'/.exec(t); if (m) TERMOS_V = m[1]; }).catch(() => {});
 const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
@@ -626,6 +630,13 @@ async function gravarLiberacao(extra) {
   return false;
 }
 
+// para o dashboard interno: por onde a pessoa chegou e, SÓ depois de assinar (é aí que ela aceita os termos), o contato.
+// Vai pela conta dela, com a senha conferida no servidor. Falha calada: não segura nem muda a assinatura.
+function contarConta(extra = {}) {
+  let interno = false; try { interno = !!localStorage.getItem('chave:nao-contar'); } catch (e) { /* bloqueado */ }
+  api(`/cofre/${CONTA.id}/medida`, { metodo: 'POST', auth: CONTA.auth, corpo: { painel: CONTA.dados.pid, origem: { ...(window.chaveOrigem || {}), ...(ss('ck:ind') ? { ind: true } : {}) }, ...(interno ? { interno: true } : {}), ...extra } }).catch(() => {});
+}
+
 /* ---------- passo 1 → passo 2 ---------- */
 function irPasso(n) {
   passo = n; $('f1').hidden = n !== 1; $('f2').hidden = n !== 2;
@@ -654,6 +665,7 @@ $('f1').addEventListener('submit', async ev => {
   }
   b.disabled = false; b.classList.remove('ocupado'); $('sob-b1').textContent = 'Falta só o cartão. Nada é cobrado hoje.';
   $('senha').value = ''; // a senha já virou o segredo da conta: não fica na página
+  contarConta();
   evento('conta_ok'); px('track', 'Lead', { content_name: OF3D ? 'oferta-3d' : 'oferta-base', lp: origem.lp || 'direto' });
   if (CFG && CFG.modo === 'fechado') { location.href = PAINEL + '?entrar=1&email=' + encodeURIComponent(e) + (PLANO ? '&plano=' + PLANO : ''); return; } // sem o cartão por aqui: termina no painel
   irPasso(2);
@@ -733,6 +745,7 @@ $('f2').addEventListener('submit', async ev => {
   }
   if (r.status !== 200) { ocupado(false); evento('recusado', { detalhe: r.status }, false); return recusa(r.erro || 'O cartão não passou. Tente outro cartão.'); }
   const salvo = await gravarLiberacao({ licenca: r.codigo, termos: { v: TERMOS_V, em: new Date().toISOString().slice(0, 10), ts: Date.now() }, assinaAuto: { id: r.assinatura, pid: CONTA.dados.pid, plano: PLANO } });
+  if (CFG.modo !== 'demonstracao') contarConta({ ref: r.assinatura, contato: { nome: '', email: CONTA.email, whatsapp: $('zap').value.replace(/\D/g, '') } });
   evento('assinou'); px('track', 'StartTrial', { value: 0, currency: 'BRL', predicted_ltv: PLANOS[PLANO].valor * 6, content_name: OF3D ? 'oferta-3d' : 'oferta-base', content_category: PLANO, lp: origem.lp || 'direto' });
   $('fluxo').hidden = true; $('pronto').style.display = 'block'; document.body.classList.add('assinado');
   const ate = new Date(r.ate + 'T12:00:00'), pc = r.dias > 0 ? ate : new Date();
