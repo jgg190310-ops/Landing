@@ -395,13 +395,29 @@ fbq('track','PageView');
     <h2>Sobre a Escola.</h2>
     <div class="faq">
       <details><summary>A Escola é cobrada à parte?</summary><p>Não. Ela vale R$ 96,50 e vem de brinde para quem assina o Chave, já nos 15 dias grátis. Você abre a Escola pelo painel, no celular ou no computador, sem instalar nada.</p></details>
-      <details><summary>As aulas são em vídeo?</summary><p>Seis dos nove cursos têm uma videoaula de cerca de 2 minutos, com uma pergunta no meio. As outras são aulas curtas de ler, com as contas, as mensagens prontas e os treinos nas telas do painel.</p></details>
+      <details><summary>As aulas são em vídeo?</summary><p id="faq-videos">Seis dos nove cursos têm uma videoaula de cerca de 2 minutos, com uma pergunta no meio. As outras são aulas curtas de ler, com as contas, as mensagens prontas e os treinos nas telas do painel.</p></details>
       <details><summary>O certificado é diploma?</summary><p>Não. A Escola Chave é um curso livre. O certificado mostra que você concluiu o curso e passou na prova, com o seu nome, a data e a nota. Não é diploma nem tem registro no MEC.</p></details>
       <details><summary>Preciso pagar alguma coisa agora?</summary><p>Não. Você cadastra o cartão no começo, mas nada é cobrado nos 15 dias grátis. Cancele quando quiser, sem multa e sem fidelidade.</p></details>
     </div>
     <p class="faq-zap">Ficou outra dúvida? <a href="#" data-wa="duvida" data-cta="whatsapp-duvida">Chame no WhatsApp</a>.</p>
   </div>
 </section>
+<script>
+/* A resposta sobre vídeos acompanha o painel sozinha: quando um vídeo novo sobe no servidor, a conta muda aqui. Sem resposta do servidor, fica o texto da página. */
+(function(){
+  var p=document.getElementById('faq-videos'),faq=document.getElementById('duvidas'),TOTAL=54,COMECO=['1-1','2-1','3-2','4-2','5-2','6-2'];
+  if(!p||!faq||!window.fetch||!window.IntersectionObserver)return;
+  var srv=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8787':'https://painel-servidor.jgg190310.workers.dev';
+  var ve=new IntersectionObserver(function(e){
+    if(!e.some(function(x){return x.isIntersecting;}))return;ve.disconnect();
+    fetch(srv+'/escola/lista').then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var tem={},n;COMECO.concat(Object.keys(d&&d.videos||{})).forEach(function(id){if(/^\d+-\d+$/.test(id))tem[id]=1;});n=Object.keys(tem).length;
+      if(n>=TOTAL)p.textContent='Sim, as '+TOTAL+'. Cada vídeo tem cerca de 2 minutos, com uma pergunta no meio. Se preferir ler, o texto fica embaixo do vídeo.';
+      else if(n>COMECO.length)p.textContent=n+' das '+TOTAL+' aulas já são em vídeo, de cerca de 2 minutos, com uma pergunta no meio. As outras são aulas curtas de ler, com as contas, as mensagens prontas e os treinos nas telas do painel.';
+    }).catch(function(){});
+  },{rootMargin:'600px 0px'});ve.observe(faq);
+})();
+</script>
 
 <section class="sec final" data-esconde-barra>
   <div class="w estreito">
